@@ -1,36 +1,42 @@
 {
-  // codebase (cb.databayt.org) on Cloudflare Containers — the same lane as hogwarts,
-  // mkan, kun and marketing. A thin Worker forwards every request to one container
-  // running the Next standalone server. cb.databayt.org is a proxied AAAA 100:: black
-  // hole in the databayt.org zone; the route below is what actually serves it.
+  // codebase (cb.databayt.org) on Cloudflare Workers via OpenNext — no container.
+  //
+  // The $0-incremental lane (same recipe as databayt/food, marketing, space and co): OpenNext bundles
+  // the whole Next server into one Worker. Build + deploy with scripts/deploy-cloudflare.sh, which
+  // builds in a throwaway directory so it can switch the Prisma generator to `runtime = "workerd"`
+  // without touching local `next dev`.
+  // cb.databayt.org is a proxied AAAA 100:: placeholder in the databayt.org zone; the route below
+  // is what actually serves it.
+  // History: this was a Cloudflare Container (basic) until 2026-10-24.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "codebase",
   "main": "cf/worker.js",
   "compatibility_date": "2026-09-01",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
   "observability": { "enabled": true },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
   "vars": {
-    // next-auth v5 builds its redirects from the request URL, and the standalone server
-    // reports that as 0.0.0.0:3000 (Next standalone quirk); AUTH_URL pins the real origin.
-    // Vercel never needed it — and the pulled prod env stores NEXTAUTH_URL without a
-    // scheme ("cb.databayt.org"), which next-auth cannot use as an origin either.
+    // Tells src/lib/db.ts to use the per-request Neon client.
+    "CF_WORKERS": "1",
+    // The pulled prod env stores NEXTAUTH_URL without a scheme ("cb.databayt.org"); pin the origin.
     "AUTH_URL": "https://cb.databayt.org"
   },
-  "containers": [
-    {
-      "class_name": "CodebaseContainer",
-      "image": "./Dockerfile.cf",
-      "max_instances": 1,
-      // basic = ¼ vCPU / 1 GiB. Provisioned standard-1 defensively for the registry and the
-      // four content trees, then measured: the smoke peaked at 416 MiB over every route.
-      // Bump back to standard-1 if the container restarts under real traffic.
-      "instance_type": "basic"
-    }
-  ],
+  // ISR incremental cache (open-next.config.ts).
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "44b3c06dc3354065b7c72135f629dd11" }],
+  // revalidatePath / revalidateTag tag cache (open-next.config.ts).
   "durable_objects": {
-    "bindings": [{ "name": "CODEBASE", "class_name": "CodebaseContainer" }]
+    "bindings": [{ "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CodebaseContainer"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["CodebaseContainer"] },
+    // The container is gone: drop its class and add the OpenNext tag cache.
+    { "tag": "v2", "deleted_classes": ["CodebaseContainer"], "new_sqlite_classes": ["DOShardedTagCache"] }
+  ],
+  // OpenNext calls back into its own Worker when revalidating.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "codebase" }],
   "routes": [{ "pattern": "cb.databayt.org/*", "zone_name": "databayt.org" }]
 }

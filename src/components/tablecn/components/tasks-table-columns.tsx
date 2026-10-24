@@ -27,7 +27,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { TablecnTask, TablecnTaskStatus, TablecnTaskPriority, TablecnTaskLabel } from "@prisma/client";
+import type { TablecnTask, TablecnTaskStatus, TablecnTaskPriority, TablecnTaskLabel } from "@/generated/prisma/client";
 import { formatDate } from "@/components/tablecn/lib/format";
 import { getErrorMessage } from "@/components/tablecn/lib/handle-error";
 import type { DataTableRowAction } from "@/components/tablecn/types/data-table";

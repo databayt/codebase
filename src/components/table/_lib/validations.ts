@@ -7,7 +7,7 @@ import {
 } from "nuqs/server";
 import * as z from "zod";
 import { flagConfig } from "@/components/table/config/flag";
-import type { Task, TaskStatus, TaskLabel, TaskPriority } from "@prisma/client";
+import type { Task, TaskStatus, TaskLabel, TaskPriority } from "@/generated/prisma/client";
 import {
   getFiltersStateParser,
   getSortingStateParser,

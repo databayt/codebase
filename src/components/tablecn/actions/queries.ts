@@ -1,7 +1,7 @@
 "use server";
 
 import { db } from "@/lib/db";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 import { filterColumns } from "@/components/tablecn/lib/filter-columns";
 import { getValidFilters } from "@/components/tablecn/lib/data-table";
 import type { GetTasksSchema } from "@/components/tablecn/lib/validations";

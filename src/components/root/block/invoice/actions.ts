@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { currentUser } from "@/lib/auth";
-import type { Invoice, InvoiceItem, InvoiceStatus } from "@prisma/client";
+import type { Invoice, InvoiceItem, InvoiceStatus } from "@/generated/prisma/client";
 
 // Types
 export interface InvoiceWithItems extends Invoice {

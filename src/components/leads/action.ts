@@ -11,7 +11,7 @@ import { db } from '@/lib/db';
 import { generateObject, generateText } from 'ai';
 import { selectProvider, providers } from '@/lib/ai/providers';
 import { z } from 'zod';
-import { LeadStatus, LeadSource } from '@prisma/client';
+import { LeadStatus, LeadSource } from '@/generated/prisma/client';
 
 // Global action counter for tracking
 let actionCounter = 0;

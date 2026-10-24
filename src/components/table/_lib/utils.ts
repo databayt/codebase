@@ -10,7 +10,7 @@ import {
   Timer,
 } from "lucide-react";
 import { customAlphabet } from "nanoid";
-import type { Task, TaskStatus, TaskLabel, TaskPriority } from "@prisma/client";
+import type { Task, TaskStatus, TaskLabel, TaskPriority } from "@/generated/prisma/client";
 
 import { generateId } from "@/components/table/lib/id";
 

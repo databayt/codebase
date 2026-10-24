@@ -1,17 +1,36 @@
+import path from "node:path";
+
 import type { NextConfig } from "next";
 import { createMDX } from 'fumadocs-mdx/next'
 
+// Cloudflare Workers lane (scripts/deploy-cloudflare.sh sets CF_WORKERS=1): OpenNext bundles the
+// server into one Worker, so Prisma stays bundled and the image optimizer is off. fumadocs-mdx
+// compiles content/** into .source/ at build time; the registry and ComponentSource disk reads
+// only run during prerender (their pages are force-static), never in the Worker.
+const CF_WORKERS = Boolean(process.env.CF_WORKERS);
+
 const nextConfig: NextConfig = {
-  // Cloudflare Containers run the standalone server (scripts/deploy-cloudflare.sh sets
-  // CF_CONTAINER=1). Vercel builds must NOT be standalone.
-  ...(process.env.CF_CONTAINER
+  // The image optimizer would need Cloudflare Images (paid) on Workers: serve originals.
+  ...(CF_WORKERS ? { images: { unoptimized: true } } : {}),
+  // Workers can't compile WebAssembly from bytes, so Prisma's workerd runtime imports its query
+  // compiler as `./query_compiler_fast_bg.wasm?module`. Keep that a runtime import with an
+  // absolute path so OpenNext marks it external and wrangler uploads the .wasm as a module.
+  ...(CF_WORKERS
     ? {
-        output: "standalone" as const,
-        // The app reads these off disk at request time — fumadocs sources (docs, docs-ar,
-        // atoms, templates) and the atom MDX loader — so tracing must carry them into
-        // .next/standalone or every docs route 404s in the container.
-        outputFileTracingIncludes: {
-          "/**": ["./content/**/*"],
+        webpack: (config: { externals?: unknown }, { isServer }: { isServer: boolean }) => {
+          if (!isServer) return config;
+          const existing = config.externals ? (Array.isArray(config.externals) ? config.externals : [config.externals]) : [];
+          config.externals = [
+            ...existing,
+            ({ request, context }: { request?: string; context?: string }, callback: (err?: Error | null, result?: string) => void) => {
+              if (request?.endsWith(".wasm?module") && context) {
+                const file = path.resolve(context, request.slice(0, -"?module".length));
+                return callback(null, `import ${file}?module`);
+              }
+              callback();
+            },
+          ];
+          return config;
         },
       }
     : {}),

@@ -25,7 +25,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import type { Task } from "@prisma/client";
+import type { Task } from "@/generated/prisma/client";
 import { useMediaQuery } from "@/components/table/hooks/use-media-query";
 
 import { deleteTasks } from "../_lib/actions";

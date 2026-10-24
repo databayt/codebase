@@ -28,7 +28,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { Task } from "@prisma/client";
+import type { Task } from "@/generated/prisma/client";
 import { formatDate } from "@/components/table/lib/format";
 import { getErrorMessage } from "@/components/table/lib/handle-error";
 import type { DataTableRowAction } from "@/components/table/types/data-table";

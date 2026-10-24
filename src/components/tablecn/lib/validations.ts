@@ -6,7 +6,7 @@ import {
   parseAsStringEnum,
 } from "nuqs/server";
 import * as z from "zod";
-import type { TablecnTask } from "@prisma/client";
+import type { TablecnTask } from "@/generated/prisma/client";
 import { flagConfig } from "@/components/tablecn/config/flag";
 import { getFiltersStateParser, getSortingStateParser } from "@/components/tablecn/lib/parsers";
 import {

@@ -17,7 +17,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import type { Task } from "@prisma/client";
+import type { Task } from "@/generated/prisma/client";
 import { exportTableToCSV } from "@/components/table/lib/export";
 import { deleteTasks, updateTasks } from "../_lib/actions";
 

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { customAlphabet } from "nanoid";
 import { db } from "@/lib/db";
-import type { TablecnTask, TablecnTaskLabel, TablecnTaskStatus, TablecnTaskPriority } from "@prisma/client";
+import type { TablecnTask, TablecnTaskLabel, TablecnTaskStatus, TablecnTaskPriority } from "@/generated/prisma/client";
 import { getErrorMessage } from "@/components/tablecn/lib/handle-error";
 import { generateRandomTask } from "@/components/tablecn/lib/utils";
 import type { CreateTaskSchema, UpdateTaskSchema } from "@/components/tablecn/lib/validations";

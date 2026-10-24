@@ -15,7 +15,7 @@ import type {
   TablecnTaskStatus,
   TablecnTaskLabel,
   TablecnTaskPriority,
-} from "@prisma/client";
+} from "@/generated/prisma/client";
 
 import { generateId } from "@/components/tablecn/lib/id";
 

@@ -7,7 +7,7 @@ import { DataTableFilterList } from "@/components/table/data-table/data-table-fi
 import { DataTableFilterMenu } from "@/components/table/data-table/data-table-filter-menu";
 import { DataTableSortList } from "@/components/table/data-table/data-table-sort-list";
 import { DataTableToolbar } from "@/components/table/data-table/data-table-toolbar";
-import type { Task } from "@prisma/client";
+import type { Task } from "@/generated/prisma/client";
 import { useDataTable } from "@/components/table/hooks/use-data-table";
 import type { DataTableRowAction } from "@/components/table/types/data-table";
 import type {

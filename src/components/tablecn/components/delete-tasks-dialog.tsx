@@ -25,7 +25,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import type { TablecnTask } from "@prisma/client";
+import type { TablecnTask } from "@/generated/prisma/client";
 import { useMediaQuery } from "@/components/tablecn/hooks/use-media-query";
 
 import { deleteTasks } from "@/components/tablecn/actions/actions";

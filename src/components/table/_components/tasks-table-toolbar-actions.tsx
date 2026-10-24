@@ -3,7 +3,7 @@
 import type { Table } from "@tanstack/react-table";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { Task } from "@prisma/client";
+import type { Task } from "@/generated/prisma/client";
 import { exportTableToCSV } from "@/components/table/lib/export";
 
 import { CreateTaskSheet } from "./create-task-sheet";

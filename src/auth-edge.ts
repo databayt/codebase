@@ -3,7 +3,7 @@
 
 import NextAuth from "next-auth"
 import type { NextAuthConfig } from "next-auth"
-import { UserRole } from "@prisma/client"
+import { UserRole } from "@/generated/prisma/enums"
 
 // Basic config without database or bcrypt dependencies
 const authConfig: NextAuthConfig = {

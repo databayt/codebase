@@ -17,7 +17,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import type { TablecnTask, TablecnTaskStatus, TablecnTaskPriority } from "@prisma/client";
+import type { TablecnTask, TablecnTaskStatus, TablecnTaskPriority } from "@/generated/prisma/client";
 import { exportTableToCSV } from "@/components/tablecn/lib/export";
 import { deleteTasks, updateTasks } from "@/components/tablecn/actions/actions";
 import {

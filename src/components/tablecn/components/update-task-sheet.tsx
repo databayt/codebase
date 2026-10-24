@@ -15,7 +15,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import type { TablecnTask } from "@prisma/client";
+import type { TablecnTask } from "@/generated/prisma/client";
 
 import { updateTask } from "@/components/tablecn/actions/actions";
 import {

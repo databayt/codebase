@@ -47,3 +47,11 @@ NUL
 
 # clone snapshots (scratch)
 .clone/
+
+# prisma generated client
+/src/generated/
+
+# cloudflare / opennext
+/.open-next/
+/.wrangler/
+.dev.vars

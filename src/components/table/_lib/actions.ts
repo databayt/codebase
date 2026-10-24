@@ -2,7 +2,7 @@
 
 import { customAlphabet } from "nanoid";
 import { revalidateTag, unstable_noStore } from "next/cache";
-import type { Task } from "@prisma/client";
+import type { Task } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { takeFirstOrThrow } from "@/components/table/lib/db-utils";
 

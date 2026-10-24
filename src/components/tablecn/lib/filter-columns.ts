@@ -1,5 +1,5 @@
 import { addDays, endOfDay, startOfDay } from "date-fns";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 import type { ExtendedColumnFilter, JoinOperator } from "@/components/tablecn/types/data-table";
 
 type TablecnTaskWhereInput = Prisma.TablecnTaskWhereInput;
