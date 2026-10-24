@@ -263,10 +263,7 @@ export function ChatInput({
 }
 
 // Export all components
-export {
-  Chat as ChatRoot,
-  ChatHeader,
-  ChatMessages,
-  ChatMessage,
-  ChatInput,
-}
+
+
+// Aliases (the plain names are exported inline above)
+export { Chat as ChatRoot }

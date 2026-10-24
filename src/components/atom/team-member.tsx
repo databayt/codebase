@@ -264,9 +264,7 @@ export function TeamMemberRoleSelect({
 }
 
 // Export all components
-export {
-  TeamMembers as TeamMembersRoot,
-  TeamMemberItem,
-  TeamMemberInfo,
-  TeamMemberRoleSelect,
-}
+
+
+// Aliases (the plain names are exported inline above)
+export { TeamMembers as TeamMembersRoot }

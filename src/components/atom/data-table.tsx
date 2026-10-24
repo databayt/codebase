@@ -363,12 +363,7 @@ export function DataTableColumnHeader<TData, TValue>({
 }
 
 // Export all components
-export {
-  DataTable as DataTableRoot,
-  DataTableHeader,
-  DataTableContent,
-  DataTableToolbar,
-  DataTableBody,
-  DataTablePagination,
-  DataTableColumnHeader,
-}
+
+
+// Aliases (the plain names are exported inline above)
+export { DataTable as DataTableRoot }
