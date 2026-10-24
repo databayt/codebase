@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { UserRole } from "@/generated/prisma/client";
+import { UserRole } from "@/generated/prisma/enums";
 
 export const SettingsSchema = z.object({
   name: z.optional(z.string()),

@@ -1,7 +1,7 @@
 "use server";
 
 import { currentRole } from "@/components/auth/auth";
-import { UserRole } from "@/generated/prisma/client";
+import { UserRole } from "@/generated/prisma/enums";
 
 export const admin = async () => {
   const role = await currentRole();
