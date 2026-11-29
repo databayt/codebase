@@ -2469,6 +2469,46 @@ export const Index: Record<string, Record<string, any>> = {
         "iframeHeight": "700px"
       }
     },
+    "header-06": {
+      "name": "header-06",
+      "title": "Header 06",
+      "description": "Floating centred pill that widens into a full-width blurred bar after 400px of scroll; optional hide-until-scroll reveals it only at the top after an upward push. A separate phone bar opens a full-screen popover menu.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/header-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/header-06/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/header-06/components/header-06.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/header-06/components/header-06-mobile-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/header-06/components/header-06-mode-switcher.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/header-06/header-06-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/header-06/header-06-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "header"
+      ],
+      "meta": {
+        "iframeHeight": "600px"
+      }
+    },
     "footer-03": {
       "name": "footer-03",
       "title": "Footer 03",

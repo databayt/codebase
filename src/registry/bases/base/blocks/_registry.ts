@@ -1207,6 +1207,43 @@ export const blocks: Registry["items"] = [
     },
   },
   {
+    name: "header-06",
+    title: "Header 06",
+    description:
+      "Floating centred pill that widens into a full-width blurred bar after 400px of scroll; optional hide-until-scroll reveals it only at the top after an upward push. A separate phone bar opens a full-screen popover menu.",
+    type: "registry:block",
+    dependencies: ["next-themes"],
+    registryDependencies: ["button", "popover"],
+    files: [
+      {
+        path: "blocks/header-06/page.tsx",
+        type: "registry:page",
+        target: "app/header-06/page.tsx",
+      },
+      {
+        path: "blocks/header-06/components/header-06.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/header-06/components/header-06-mobile-nav.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/header-06/components/header-06-mode-switcher.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/header-06/header-06-dictionary.ts",
+        type: "registry:file",
+        target: "app/header-06/header-06-dictionary.ts",
+      },
+    ],
+    categories: ["header"],
+    meta: {
+      iframeHeight: "600px",
+    },
+  },
+  {
     name: "footer-03",
     title: "Footer 03",
     description:

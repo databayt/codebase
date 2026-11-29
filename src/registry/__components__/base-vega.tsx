@@ -740,6 +740,14 @@ export const Components: Record<string, any> = {
       ) || "header-05"
     return { default: mod.default || mod[exportName] }
   }),
+  "header-06": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/header-06/page")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "header-06"
+    return { default: mod.default || mod[exportName] }
+  }),
   "footer-03": React.lazy(async () => {
     const mod = await import("@/registry/bases/base/blocks/footer-03/page")
     const exportName =

@@ -303,6 +303,13 @@
     ]
   },
   {
+    "name": "header-06",
+    "description": "Floating centred pill that widens into a full-width blurred bar after 400px of scroll; optional hide-until-scroll reveals it only at the top after an upward push. A separate phone bar opens a full-screen popover menu.",
+    "categories": [
+      "header"
+    ]
+  },
+  {
     "name": "footer-03",
     "description": "A tall rounded call-to-action card with a light and a black headline line and a pill button, over a quiet bar with the wordmark, links and legal line.",
     "categories": [
