@@ -12,19 +12,18 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
 
-  // "routes": [{ "pattern": "report.databayt.org", "custom_domain": true }],
+  "routes": [{ "pattern": "report.databayt.org", "custom_domain": true }],
 
-  // Placeholders — create with `wrangler d1 create databayt-report` / `wrangler r2 bucket create databayt-report-uploads`.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "databayt-report",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "669804fe-7162-4cca-8d49-f6bccd12ad2b",
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "databayt-report-uploads" }]
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "databayt-report-uploads" }],
 
   // Retry reports whose GitHub call failed (status "pending"):
-  // "triggers": { "crons": ["*/10 * * * *"] }
+  "triggers": { "crons": ["*/10 * * * *"] }
 }
