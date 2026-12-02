@@ -1,0 +1,1169 @@
+{
+  "activity-goal": {
+    "version": "1.0.0",
+    "hash": "1c7e896348f11e27464a4b4de3b567e524a9c01de486e8092f7a8bc4fc9a5b28",
+    "files": {
+      "src/components/atom/activity-goal.tsx": "95a9188197166dbde7340151079eabf255b0fd6ac51cfdc7a13390f2ce9099c7"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "agent-heading": {
+    "version": "1.0.0",
+    "hash": "56b37152d0cc7fc8fa4888c779dbe39227b0d47ede5ed1e62bd712e39439e606",
+    "files": {
+      "src/components/atom/agent-heading.tsx": "f718c5cf8c3984593b716c008948887d7c41b146321ee22f7ce9efb18162ba46"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "ai-prompt-input": {
+    "version": "1.0.0",
+    "hash": "6671b959469caddb762abc75d7e5f67555d6499920f435dcd4eac0af083724bc",
+    "files": {
+      "src/components/atom/ai/ai-prompt-input.tsx": "0cd894cbb6ed06a513649b6d01f825d383233182f89fb571015d4bbd91492c17"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "ai-response-display": {
+    "version": "1.0.0",
+    "hash": "ee9797955f851e814922eddfcf33ebe28c2792f3beff853252ac9cf7db7c4e06",
+    "files": {
+      "src/components/atom/ai-response-display.tsx": "12069124ca130a8b54c1cf7bb338ad513b81d9072a98a11f575fd57d12d60d51"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "ai-status-indicator": {
+    "version": "1.0.0",
+    "hash": "bb081872f506aaf06501eb6839c1206fc3c37f6f3dc263c6dedec81b5266780a",
+    "files": {
+      "src/components/atom/ai/ai-status-indicator.tsx": "00650a365ca54b5a915a4700d20dcacc77d66af2aacd5961c7079df9a62959b5"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "ai-streaming-text": {
+    "version": "1.0.0",
+    "hash": "f8272fab0fa9fe8b76a543f77a5074920ab578906125e75ec67ea00c9aad62d5",
+    "files": {
+      "src/components/atom/ai/ai-streaming-text.tsx": "076ce1b055a01ee7d6e0034f4a3131ebe5a24b17d4903bdb64997e527831171c"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "announcement": {
+    "version": "1.0.0",
+    "hash": "5a3417137f7509f50cf153584a399c03c922d25614e532d4373d46e9951eb124",
+    "files": {
+      "src/components/atom/announcement.tsx": "c683955f9a3522f059c588a62f76de75ae13e02cc720f2f0f9ed5da2a16f5df4"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "blog-01": {
+    "version": "1.0.0",
+    "hash": "c229b0b06e8d7d13b284efe0bb1c7c51111bcb02e1a8f9ba7e84ca5ec848406e",
+    "files": {
+      "src/registry/bases/base/blocks/blog-01/page.tsx": "e1a8cef9e49d2ee33f185ac3dd515894b211945aeb2adaa25c73f0212fbcf27e",
+      "src/registry/bases/base/blocks/blog-01/components/blog-01.tsx": "aa8f2a5aa02702c25e2796da92b70d80428e7c7d62a50ba91ce3911ee6a7f773",
+      "src/registry/bases/base/blocks/blog-01/components/blog-01-card.tsx": "8982d1bc94b09e33cd972eafb66dfedb457d86f15c6db3832f8947c55591cbe0",
+      "src/registry/bases/base/blocks/blog-01/blog-01-dictionary.ts": "e91129b5e3c4f9c51d81db8d8641a426a48cee1d821477057896d0c84ae5b57a"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "button-group": {
+    "version": "1.0.0",
+    "hash": "46025d01daf2450a717a849f50b71bc3054432a4e7cb5d012bc57e13ec3d9120",
+    "files": {
+      "src/components/atom/button-group.tsx": "f65fb8e3e20681830efaa34e9f0616f02e8055472e816d5f8a83f65e2bfb1e6f"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "calendar": {
+    "version": "1.0.0",
+    "hash": "519b0878cb1fa659f83db3997a5d275980c9f4d91f455a11aa9bd655b7e30ccb",
+    "files": {
+      "src/components/atom/calendar.tsx": "ba8a69928a71500ec27a31456852da6ebccab846fabf8ff4262e80d79ae73493"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "card": {
+    "version": "1.0.0",
+    "hash": "ce1edf584bd79870d0540abc89fc2fff1a18fe315ab0de8f596b1fb79e0ed044",
+    "files": {
+      "src/components/atom/card.tsx": "655ad0414e29b095f208b6f1f2b59084e426808cbf3aa7ad7e16a4af64bad8d0"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "card-form": {
+    "version": "1.0.0",
+    "hash": "c02e0c26e0aa90f08d5f7a3dd4d8b7748be9d98813f5d012e77df0a32265ff7c",
+    "files": {
+      "src/components/atom/card-form.tsx": "ec0990910cd8884a5f7ef12372a40dc1e006d2278f475a036a365c4934ebf5e5"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "card-hover-effect": {
+    "version": "1.0.0",
+    "hash": "64cae422a2d8479752b7840e0c770566694fc8113bd6c5645eea767ff327b704",
+    "files": {
+      "src/components/atom/card-hover-effect.tsx": "6ee5a43132ca1ac7c9354776389305c707c273e679288634348c51cde75d043b"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "cards-metric": {
+    "version": "1.0.0",
+    "hash": "2f0e3761aa6fdddb00c2e39ace21fcfa450ff05c234f9f95baf698c8f9438916",
+    "files": {
+      "src/components/atom/cards-metric.tsx": "470469f8c155fa5c56652c10d7b547bed196e2d6b4f311af0ca6efce99624c88"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "chat": {
+    "version": "1.0.0",
+    "hash": "03b9b21d1b5887721e8f5f50aa4a1206dcb681ae616ebbc9299590dfe433865b",
+    "files": {
+      "src/components/atom/chat.tsx": "073c9dbf2fcc9ff99d8979ecb2940a5d82dacde93252f53f3680da8be89a256a"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "contact-01": {
+    "version": "1.0.0",
+    "hash": "f3b9b961d60ed9ebb6e1b49d72950cdb8f0dac82043e361c536ed9e864b293fd",
+    "files": {
+      "src/registry/bases/base/blocks/contact-01/page.tsx": "af5cb1d32936850f36a5b6147a3266437ee6d251d984efc329f439f47c7e4ed3",
+      "src/registry/bases/base/blocks/contact-01/components/contact-01.tsx": "d0ec3238827e09b405c5b4009348cf962d1a67e3b398246d2072069e0a40663b",
+      "src/registry/bases/base/blocks/contact-01/components/contact-01-form.tsx": "bf3493f1c889d72b7e1606edfbcc5de10e8c29f3b5212b883a56bdc77b3b1a3c",
+      "src/registry/bases/base/blocks/contact-01/contact-01-dictionary.ts": "380f31ef223a32bc95661bbf9727f602104bc4f35bc087e659960f2b7dce604c"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "cta-01": {
+    "version": "1.0.0",
+    "hash": "df29b86f3ceb0c62818b6b41958ae2e51af7e99f5a1e84fecf405fccfe2f52a8",
+    "files": {
+      "src/registry/bases/base/blocks/cta-01/page.tsx": "cd27c4ef4a086cbadee3066b3ec72f644e91f08d3adbc58feabfb4d6f93684c1",
+      "src/registry/bases/base/blocks/cta-01/components/cta-01.tsx": "1c58a3e204657dc70be1d8152a21a20de07ae1ae97d00523bd2504e1d2bb8b70",
+      "src/registry/bases/base/blocks/cta-01/cta-01-dictionary.ts": "fbe1bddb16e6081d247c4686ddce4b56fc24818d0f1048846db37e4c1a9007cf"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "cta-02": {
+    "version": "1.0.0",
+    "hash": "7ec141851b47c93a4188c8a848de1ca49448e135d85b996f71c0a059f9856650",
+    "files": {
+      "src/registry/bases/base/blocks/cta-02/page.tsx": "6a13863c3ce904b5944c1afcf58ae7ca9dfa9d6397ab773c04ca951d1dd24220",
+      "src/registry/bases/base/blocks/cta-02/components/cta-02.tsx": "ccb972a4c6e7dcb028391c79eb2c7d621eb410bf502f99307102bcb0b55425d3",
+      "src/registry/bases/base/blocks/cta-02/cta-02-dictionary.ts": "c3b2f3fafa192ab23b3ab304c73cb5d5717b85858111f674758dbc62dc9cfa27"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "cta-03": {
+    "version": "1.0.0",
+    "hash": "84e08777799291bc16c03f9e684d0a2167546a8b6dbb2044e10f112d6db7b6a9",
+    "files": {
+      "src/registry/bases/base/blocks/cta-03/page.tsx": "509209d33e1789f776a2fa45f5070ab1b15663b1da0bca7ffb643c864c8514dd",
+      "src/registry/bases/base/blocks/cta-03/components/cta-03.tsx": "24ba1381441e051d117a1d41a9d865789f37a3309593c6456c06d8372ff3ba66",
+      "src/registry/bases/base/blocks/cta-03/cta-03-dictionary.ts": "34e23287ffb5d8f31e7318dfc97e37f0778a74352b7417d996d5fcacfd5aa7f9"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "dashboard-01": {
+    "version": "1.0.0",
+    "hash": "5cc53b6c048530ca9baceb67d0414e91e52a10b3d2a5227c9d640d986a2a2135",
+    "files": {
+      "src/registry/bases/base/blocks/dashboard-01/page.tsx": "7521b7e99af47c4c18535b45ef77cf826338a4ba168052fa350e7f473c5c1dab",
+      "src/registry/bases/base/blocks/dashboard-01/components/app-sidebar.tsx": "a8cf74e2a3c4a6e1119127d9960d8f9df818a63939a04809c224e8506a592b96",
+      "src/registry/bases/base/blocks/dashboard-01/components/chart-area-interactive.tsx": "fce69ded647634c09cd23ea62c00bc4b9d5c9325ab9ab06a5e6d875d33ebd4da",
+      "src/registry/bases/base/blocks/dashboard-01/components/data-table.tsx": "7be68fcc166e0110c4099689e12f428b6fbe61e4aece5e069a3269ecf9307f57",
+      "src/registry/bases/base/blocks/dashboard-01/components/nav-documents.tsx": "6108399020d4fd5226dbc209e88cb5a98955b88574d270f5fc6eec5dbbef9de8",
+      "src/registry/bases/base/blocks/dashboard-01/components/nav-main.tsx": "194a126e1bf2c37398efe749e66b4dbcd4cac9dd25ba5d1e4b1672efc9316633",
+      "src/registry/bases/base/blocks/dashboard-01/components/nav-secondary.tsx": "b09f208f68a4fc6cd5ae51eba27a7b38e3d32d8fd1f5d50f6bdf2a238b04c5cf",
+      "src/registry/bases/base/blocks/dashboard-01/components/nav-user.tsx": "7dc5dc5917dee501a3425c2f3b0a0d83948a78ddfd84c2be93503d1aac3b3635",
+      "src/registry/bases/base/blocks/dashboard-01/components/section-cards.tsx": "1d111f06cbe9572179deaefb98fa104c20b05a1c33756f98a0c9ee3380dcf1a1",
+      "src/registry/bases/base/blocks/dashboard-01/components/site-header.tsx": "dadaf9b0545871e701d7709724002ad0d90fe27c0fd97aad6181c0582ce09eea",
+      "src/registry/bases/base/blocks/dashboard-01/data.json": "a8dcfbe6d014ab33adb4be2ccc221313d0bbf5d1d69a06bc08527b66148e849a"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "data-table": {
+    "version": "1.0.0",
+    "hash": "a7ae96f84f4263ee4c6f1316b86158ca0defa7ba807ed268278c5e38c6daa7f4",
+    "files": {
+      "src/components/atom/data-table.tsx": "4bcdd68c9494a7f7d88913b063dcc23a563da3b171aebadcbb6cb4c418940fed"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "divider-with-text": {
+    "version": "1.0.0",
+    "hash": "99b8560847cefb604066f37302356e34ff6a82222e71a76be89a9fcd0943288c",
+    "files": {
+      "src/components/atom/divider-with-text.tsx": "1ca52eb8730bdf81bfdc33c19ec6b927bb2d96daa1d95fc45ce338265381a409"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "expand-button": {
+    "version": "1.0.0",
+    "hash": "1af303501b083c180cd0400e4cf5fe77286cc900c44597daa10239d0a1c97ab2",
+    "files": {
+      "src/components/atom/expand-button.tsx": "ed01b347905379ed959e8c7e75d0dfad9e0a756d8628247ef2023f2000ad43a6"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "faceted": {
+    "version": "1.0.0",
+    "hash": "2c9bbb8f930bd4eb92f80bc3ed83ad5623d9a88861109944f46c83c104b72bf3",
+    "files": {
+      "src/components/atom/faceted.tsx": "9af17182004a5282044d38030d53ce4fa8e6d48601ce57c172b1e61081e87fe9"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "faq-01": {
+    "version": "1.0.0",
+    "hash": "b234df4af8ae041c0b21c5f6895f0278622b83ac1b30b62fc744256f36ac2105",
+    "files": {
+      "src/registry/bases/base/blocks/faq-01/page.tsx": "e9c1e51cf87fe1e350ad8e1c96dcabd88184d9d7c4624405676724841b47f280",
+      "src/registry/bases/base/blocks/faq-01/components/faq-01.tsx": "beeeb26064314d092ab27b5e3d8aa2269d4f953c37af4701f1d580b6e5ba4e82",
+      "src/registry/bases/base/blocks/faq-01/faq-01-dictionary.ts": "a0e28bf3f1bdd0a0c33f83b6477478410a3682e438033da5d65840c408f35349"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "faq-02": {
+    "version": "1.0.0",
+    "hash": "b451a10f301599259086c7da0e4f5aa8eb9add3eacaf16782e2a2c6e7d420d23",
+    "files": {
+      "src/registry/bases/base/blocks/faq-02/page.tsx": "3b494afc693ffaf5a69fc65e3553cf4298f72e26ff5eeab6b327df6b49eb286b",
+      "src/registry/bases/base/blocks/faq-02/components/faq-02.tsx": "b279cf3fc3733da7621a0ab8f6b8917796a2893983d904059759674da10d0121",
+      "src/registry/bases/base/blocks/faq-02/faq-02-dictionary.ts": "04c72f46314183822b3fca66b727d53021843cbf67584ac1f9f374ba3a32d30a"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "features-01": {
+    "version": "1.0.0",
+    "hash": "101a5cf571257f823c5233e24cbb34d51fc2da8e61381c36b8b7127790061e90",
+    "files": {
+      "src/registry/bases/base/blocks/features-01/page.tsx": "efa79bcb1a392cfe771d5ad3c0d1dd3a34a8abcbf869ce97665f9218cddb3a79",
+      "src/registry/bases/base/blocks/features-01/components/features-01.tsx": "bf28697b73ca15b0efcab8b5b7961462c9d7357b5cda7e720f4fcd7f170fe069",
+      "src/registry/bases/base/blocks/features-01/features-01-dictionary.ts": "91ae63eb48dff20e2b6cbd805f874c2a7284819ae7b3fd5ce591e66fa63206c0"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "features-02": {
+    "version": "1.0.0",
+    "hash": "40fcfb93f0087a02823a888d1cbe98ab49b7c6237aef8d3f845b1a69aeb00e54",
+    "files": {
+      "src/registry/bases/base/blocks/features-02/page.tsx": "cbe92d21d438e84d851d65b3d4b9fec57cd4a7ffafe0e907253664e2972a2725",
+      "src/registry/bases/base/blocks/features-02/components/features-02.tsx": "12f65485342566c080a049345e1d869847ac1742ef091a113cf1a20838712e08",
+      "src/registry/bases/base/blocks/features-02/features-02-dictionary.ts": "87eae830bfb999ee3532b2fef2969c39f6e49d56c8ab74e1dc2b9fe357623945"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "features-03": {
+    "version": "1.0.0",
+    "hash": "40e854b44835767191fa021fc1b94a462919cd929bcbe40898b6a6de40476fd0",
+    "files": {
+      "src/registry/bases/base/blocks/features-03/page.tsx": "3638d37d74e1de42821d1f434d450ad343384d47b8440a0af677ff00951030f3",
+      "src/registry/bases/base/blocks/features-03/components/features-03.tsx": "f2f43ae32b365e4138830b5ce406b85031875136ebb560cdd03cfe4f81dcd888",
+      "src/registry/bases/base/blocks/features-03/features-03-dictionary.ts": "d8ffcf048458a08cc1f43684c0ad72fa95a80baa3602feea34faac4f63970e9c"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "features-04": {
+    "version": "1.0.0",
+    "hash": "50ef8e41f33e2c550aa76f1e8a56b5456295d3ec8445afc3089c47b61723d1fc",
+    "files": {
+      "src/registry/bases/base/blocks/features-04/page.tsx": "231423baf3e8607ea8bb47b700b625cf9b1fa3e2f80d7532319d69579b2d6cc2",
+      "src/registry/bases/base/blocks/features-04/components/features-04.tsx": "a7c201d0baf01552d93c616abab5f22b57fb896b9a852fa8eda7f4eaed99e6e2",
+      "src/registry/bases/base/blocks/features-04/features-04-dictionary.ts": "1909c1e65119e0cc6d9d60832528c1dba912b8fa9633e70f46d555a253954558"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "fonts": {
+    "version": "1.0.0",
+    "hash": "14ac365cdb1a78636138502231ffbb4647211a89e2a4d71379efb305bd50ed53",
+    "files": {
+      "src/components/atom/fonts.ts": "2d3a3b74a5aed832571d9bfa7b1dbc12407a8f56c5e565483a134f07c03a1265"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "footer-01": {
+    "version": "1.0.0",
+    "hash": "8f7050649e89eed17e6ca15a637f9ef311b0b0e7aa813199f169860f9deca69e",
+    "files": {
+      "src/registry/bases/base/blocks/footer-01/page.tsx": "1c70991f1594bad6a56015e294f1da592de41c51720ddd53f94f363b484edccf"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "footer-02": {
+    "version": "1.0.0",
+    "hash": "b8d42745228cf253e95ad7d03b4b7fae23841d4c1e4d58faf0a915c5e608bd4b",
+    "files": {
+      "src/registry/bases/base/blocks/footer-02/page.tsx": "da420defb30c10ed6ed1c4a48b46380f79b8ae2cf0b54e767f4c493ce2257eec"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "footer-03": {
+    "version": "1.0.0",
+    "hash": "2caaad961de7e7dcc226381debce5efe9df87373cf80b3a7051c552b37f59d21",
+    "files": {
+      "src/registry/bases/base/blocks/footer-03/page.tsx": "a7ad4c35f98cd6cba67f4ddb2e70fd93db036bf7a0058553b33564c3d0a4faad",
+      "src/registry/bases/base/blocks/footer-03/components/footer-03.tsx": "70e549151ec3db0a7895c3f41ce551d0c2567a25904c83768c9216cd3577bf79",
+      "src/registry/bases/base/blocks/footer-03/footer-03-dictionary.ts": "3271856d55b65acded9334d564ac9f015567a8251571c1013a291306d9440b41"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "footer-04": {
+    "version": "1.0.0",
+    "hash": "00131405ef9c80863f730d42a0ed7c693ab92781e5d178b80c1c3ed97d6a51c4",
+    "files": {
+      "src/registry/bases/base/blocks/footer-04/page.tsx": "5011d327c353e7eb5712d7250183a0ba619f604b3d2b57b580c09520a0ca51c4",
+      "src/registry/bases/base/blocks/footer-04/components/footer-04.tsx": "f83cb7dad3e9b91c0e962a9e155216ecbeb700285c10691b3cab1b73d23977c4",
+      "src/registry/bases/base/blocks/footer-04/components/footer-04-social-icons.tsx": "02861ca16cd0df542f640d30f1a15862f2fdaae4bced148d4d22496edc27ad43",
+      "src/registry/bases/base/blocks/footer-04/footer-04-dictionary.ts": "2893ec6f9e3a9537e4c1a602cfba4d3db8c40b7443167ad3f1e29148896f60c8"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "footer-05": {
+    "version": "1.0.0",
+    "hash": "10d7fc99784cab35d27609eea21d31838ee05f07380f25b1b3d6e96e473c86a9",
+    "files": {
+      "src/registry/bases/base/blocks/footer-05/page.tsx": "fd2084bb7f1498a6d031df9a9a8e2dbf94fdc966c6d56911ec29fa88b6e1ac12",
+      "src/registry/bases/base/blocks/footer-05/components/footer-05.tsx": "b6aa0c1eab534bd8268155a45447792b06e976f7e7220b58face06d6a0931562",
+      "src/registry/bases/base/blocks/footer-05/components/footer-05-newsletter.tsx": "deeb084e6a65a35f67540ff3b7304aea11b81e39a2579da1da39db05bd0d377e",
+      "src/registry/bases/base/blocks/footer-05/footer-05-dictionary.ts": "94971bbc8c770da86bb2ac3089e8f96aef2b7c24c4d2ec8ccc3842d9f26b4966"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "form-field": {
+    "version": "1.0.0",
+    "hash": "be6704049345dc294005771a86150bfdb12d9e1da6ce43cb359306e8a0d8a4a2",
+    "files": {
+      "src/components/atom/form-field.tsx": "29b259b371c66b92ff509b362b1df93910703f2563b02a9af46256048276bc5c"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "gradient-animation": {
+    "version": "1.0.0",
+    "hash": "bc357e6d6e93fe014f3197facfee6de5fd8e891cf23efbc5a4ffbc3d6f03bc62",
+    "files": {
+      "src/components/atom/gradient-animation.tsx": "9fffc532c810e4558f90e8b5373518d49fb4844218e78a90b52ec52d1b4e31f5"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "header-01": {
+    "version": "1.0.0",
+    "hash": "4f456c4617fe3d91217c4d3281328beb28b49bb73170acc200ee43bda74c90b4",
+    "files": {
+      "src/registry/bases/base/blocks/header-01/page.tsx": "cea4299847b3bfb384f8eb3634b3e48979c430eb3330056092f2a53f44cb11f4"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "header-02": {
+    "version": "1.0.0",
+    "hash": "0f138ea67d86a046d8408dd4a8e603d854c87fb6c7efcd499a6e54c1c70667da",
+    "files": {
+      "src/registry/bases/base/blocks/header-02/page.tsx": "28767450ba513a150d9966d5d17f92567744ce05ca0195c13c5ea3b45c138ce9"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "header-03": {
+    "version": "1.0.0",
+    "hash": "be9f7b580f13589333abc5485574475cfc651a4a5cd3dbfa45ceef5c1ee0c0df",
+    "files": {
+      "src/registry/bases/base/blocks/header-03/page.tsx": "a01230cc7f69d0ed2319f15a9a804e413e8c11384bcc597a5e72eb4badfd2644",
+      "src/registry/bases/base/blocks/header-03/components/header-03.tsx": "13cb13b4f4721df71c6acf8d3a2de3b7450709cdf312e3f29be90d4a39145ecd",
+      "src/registry/bases/base/blocks/header-03/components/header-03-mobile-nav.tsx": "0f5a63dad842da3b41330656217c8deca863b3845eb2b525d483e2543db5f74e",
+      "src/registry/bases/base/blocks/header-03/components/header-03-mode-switcher.tsx": "3ebb8335bb7fda6a0cb2f05a9c656004f21bc59778cd3b2ae53a1072534c782b",
+      "src/registry/bases/base/blocks/header-03/header-03-dictionary.ts": "93833039a388bb68e3c348fdd8b408075e2dc6da54952742b542c0a333a01d65"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "header-04": {
+    "version": "1.0.0",
+    "hash": "791209417e0acd70f127e2b765a7d402b31d7c804a0e3a82d6c951f6766a1c03",
+    "files": {
+      "src/registry/bases/base/blocks/header-04/page.tsx": "8d4f44f7492df42d9bdd81f5ce6d7b75bf05ff4bd14f8de2ba278a6e9aab1c95",
+      "src/registry/bases/base/blocks/header-04/components/header-04.tsx": "f2f78ab0fa713f0483e720e24cf7b769855494821e76862de483040e53ddda3d",
+      "src/registry/bases/base/blocks/header-04/components/header-04-mobile-nav.tsx": "af3b8e1006a14dd9a9e4ac66e19bb628f4907cb04515d401cb5f4847a12d01b2",
+      "src/registry/bases/base/blocks/header-04/header-04-dictionary.ts": "5d4e412b816416634010f0e186bf3e4e8039b8bb21f2cee0812ccb8dea16bda0"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "header-05": {
+    "version": "1.0.0",
+    "hash": "f8f319c9d8c62bfd0e7b60b29a5c0d9e9526a7f3117e683d22bb6fca4e61533d",
+    "files": {
+      "src/registry/bases/base/blocks/header-05/page.tsx": "fce3aa367f70a3b18c9fba1738fb309591baff2f47324f24e94ab2826b748648",
+      "src/registry/bases/base/blocks/header-05/components/header-05.tsx": "c8f32b09359352f07da505d8db366827503c95e2408a4a4c8dadf531aab8b320",
+      "src/registry/bases/base/blocks/header-05/components/header-05-search.tsx": "227712d70137cbe7aca966813d9d62224ff8d4f2e16bf1a80df79c144cdf4769",
+      "src/registry/bases/base/blocks/header-05/components/header-05-mobile-menu.tsx": "bff2cfc37d88583af3bf705133c6db4808c5812b15ff372cab757e63beb8e71c",
+      "src/registry/bases/base/blocks/header-05/header-05-dictionary.ts": "578500febb8337f6789164b4e8dd0d6857da20343595a466b6d8552bdcbb6770"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "header-06": {
+    "version": "1.0.0",
+    "hash": "b6a680ae4ff4ac04e0205683878019f73d2e50cf6cc9c2ef45aa5cd5df1b9fea",
+    "files": {
+      "src/registry/bases/base/blocks/header-06/page.tsx": "5bbcc8280629449e7a3d758e0be7d682541b8d48808b0a5a86922393172242a2",
+      "src/registry/bases/base/blocks/header-06/components/header-06.tsx": "02f6ebf7aaa8a03e3c9bfaeb24e24d27fd56626fd94e4ab82bbd3477c2b844d5",
+      "src/registry/bases/base/blocks/header-06/components/header-06-mobile-nav.tsx": "e26c723ac1d2f9c50d40502e290b4665193126540c9a6cac18cee51efc5d03d1",
+      "src/registry/bases/base/blocks/header-06/components/header-06-mode-switcher.tsx": "d2404b703d7c9c3dca1158a7c7725b010d5ee8a0380e158899e6be1f95086e79",
+      "src/registry/bases/base/blocks/header-06/header-06-dictionary.ts": "1c15b3d4f7578b0179dee54db19afc73aaf509b1f616eb82bfb9b30f141fa32f"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "header-section": {
+    "version": "1.0.0",
+    "hash": "a39a7013b13184c95cd55b351771c3adf7880cf2d03abf60ee50409869b7ad0b",
+    "files": {
+      "src/components/atom/header-section.tsx": "b7fa6870ea3108248dd5e33c2b95677e2fe259b22e170698671e9188432e8eae"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "hero-01": {
+    "version": "1.0.0",
+    "hash": "69a3eff740f0ae24f1178a5a9f9188d3d89805e9270f5e7a25b88ff46060c771",
+    "files": {
+      "src/registry/bases/base/blocks/hero-01/page.tsx": "4b06320a31ed924d22badf5a485e2cfbe414c8b9c6a2bdf3894ce804f98e33c8"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "hero-02": {
+    "version": "1.0.0",
+    "hash": "e9f50a53ff84228d9b7a6facfd2abe9d5446afb681d59cbb02aee3499564cc1c",
+    "files": {
+      "src/registry/bases/base/blocks/hero-02/page.tsx": "e982e37a91abbf6893b04ff04b2feccded5d2a86834d536b21ec9ce83641a5c5"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "hero-03": {
+    "version": "1.0.0",
+    "hash": "7f844a3273cf5858f2c24dd661db31a0d01e8a8a16221d3e22b07f263c98bb57",
+    "files": {
+      "src/registry/bases/base/blocks/hero-03/page.tsx": "dcafcdf5d73b7473780f1fa6c667b7514cce08df05e1e3d81b56ad17f2364227"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "hero-04": {
+    "version": "1.0.0",
+    "hash": "b8eeb8be39584d40821bcb59e48bc8555d575007ab01d20b00cc716dbc21844c",
+    "files": {
+      "src/registry/bases/base/blocks/hero-04/page.tsx": "c2a6ecda791a776879876f36f4272b1005631505b30caee33ed8d23815c0ed69"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "hero-05": {
+    "version": "1.0.0",
+    "hash": "aafc8fed23d75de28b12726a6ddad1a895650532b8ee8a5251003e9f006ed2cc",
+    "files": {
+      "src/registry/bases/base/blocks/hero-05/page.tsx": "18f5690ba0772235b54e493f24054c172f2bececa439863af7e64890c1c47f96",
+      "src/registry/bases/base/blocks/hero-05/components/hero-05.tsx": "548da05f6aab7e591e68dd895f89eb0cb6a3030fee27bf87be69f4677464a3c3",
+      "src/registry/bases/base/blocks/hero-05/hero-05-dictionary.ts": "6ab37e0f6e8f36fa90132fa710fc190b592e63b63e237d202c693b3e0404b443"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "hero-06": {
+    "version": "1.0.0",
+    "hash": "b0a9ca84edbbf71e2f2a257886097be2aaa7412abc9887792bc241fdc4027e8f",
+    "files": {
+      "src/registry/bases/base/blocks/hero-06/page.tsx": "100d126f92da9bb01a36407a84116af2278d59d5fcd0c2779e9cba5d3303ab89",
+      "src/registry/bases/base/blocks/hero-06/components/hero-06.tsx": "01e267366a7bdf07bc733ad7ba546bbbb3865db434c5b8c28892b90a6af3bb63",
+      "src/registry/bases/base/blocks/hero-06/hero-06-dictionary.ts": "db77ed3cdfd56fc9685724d71b92a04f356090bbc7425828cba733864391cea0"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "hero-07": {
+    "version": "1.0.0",
+    "hash": "66a476b48c9a9670127f53fd4282082797ddcec337325264ce3bec0515f02a78",
+    "files": {
+      "src/registry/bases/base/blocks/hero-07/page.tsx": "ac8a43ff99fcdbe7f1edeaf9178f08b5dd3aa28d17a7347cdb5609b7789b6ca9",
+      "src/registry/bases/base/blocks/hero-07/components/hero-07.tsx": "1e2c709d22761b152f3b0dc806f5ffec8ca4368dcad726ec9a129968beac2b67",
+      "src/registry/bases/base/blocks/hero-07/hero-07-dictionary.ts": "5a8fbee9c0bcceda2658623cf25d07824408ea741ce2fdd7ea9757de2ec76458"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "hero-08": {
+    "version": "1.0.0",
+    "hash": "9ae1fd208321418b3443507b04619a5210664b05a248fe84eb920d0e3aeba01a",
+    "files": {
+      "src/registry/bases/base/blocks/hero-08/page.tsx": "9d46c2c366ca051e64e2f62ae4f1eb8a660ade27dfb1d08a0a0a72b7ef166e83",
+      "src/registry/bases/base/blocks/hero-08/components/hero-08.tsx": "1b76044214426d31e6f1c3f8709b5327959d520f581f55ff58af4a30eae3503b",
+      "src/registry/bases/base/blocks/hero-08/hero-08-dictionary.ts": "1c3f73fb73daccbab22951dd2aec7010227f16848f2f981f02df8e0d969a83de"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "how-it-works-01": {
+    "version": "1.0.0",
+    "hash": "804cbc639d1b64e1f48cdbc53b277c78e9be38cd827f554ec5ba1af13577327f",
+    "files": {
+      "src/registry/bases/base/blocks/how-it-works-01/page.tsx": "2d0825d6e717dbe78566cb4b9807e4d7871c588eb8102e649cdb41d47eab7d78",
+      "src/registry/bases/base/blocks/how-it-works-01/components/how-it-works-01.tsx": "c61cf99a3166f4b8edd2de521f6c1bcfc6c506484a978aa3f7ffe9267f64a467",
+      "src/registry/bases/base/blocks/how-it-works-01/how-it-works-01-dictionary.ts": "7f2b6f8290613ac58f71b8b7a562aa3009be083d263b9bf0670b98940e5d1387"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "how-it-works-02": {
+    "version": "1.0.0",
+    "hash": "1e0a08f22df0e7dac27457a43c513eb19fc6910a71682b44a7644fcbf9e82b75",
+    "files": {
+      "src/registry/bases/base/blocks/how-it-works-02/page.tsx": "a3d12eb694954a71b01184710404538e42a39e335fedf5ec90d765d714311839",
+      "src/registry/bases/base/blocks/how-it-works-02/components/how-it-works-02.tsx": "6c79f4da0c8bfb245913a9bb40acad06d7653c5e350a81591dec2b110b20636f",
+      "src/registry/bases/base/blocks/how-it-works-02/how-it-works-02-dictionary.ts": "a852e15a5c1dd90b7a291a57fc49d9db14c565f63622beecb69124c09aff97c6"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "icons": {
+    "version": "1.0.0",
+    "hash": "5b9e30c4c6cd8066ace39d2eb3e3713fb9ccd5176403a3b5e12f07e692fed35b",
+    "files": {
+      "src/components/atom/icons.tsx": "44c5d217cd752474ebb0e195bc3e9e8142586c416df77cb689628c6c12e1e865"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "infinite-cards": {
+    "version": "1.0.0",
+    "hash": "89c6da1d2f29caa0dfab60b6a549cf96e2bf0dac8c400fe7aec58b1aafd0ad51",
+    "files": {
+      "src/components/atom/infinite-cards.tsx": "ea68cccbc2133044ed4f5b9e18ca488fb66736adc9a03037e64abb825dba8b57"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "infinite-slider": {
+    "version": "1.0.0",
+    "hash": "cbda43ed2160c6cb497528411d8a806209fb6e318f998a25bb3db84bb514b8a3",
+    "files": {
+      "src/components/atom/infinite-slider.tsx": "c5dcd80cfdd33a46e2f64f3aebff9e1a92e7e4a0e35638084a2ab1df2b3b4610"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "labeled-input": {
+    "version": "1.0.0",
+    "hash": "a8ae15d564170ac0cc5652aa18f94632d620cbaf71c15ec5508e817811ce8c12",
+    "files": {
+      "src/components/atom/labeled-input.tsx": "a5d9dda8bd4ecc55b7bb404ded649e840d95d708a94eb92b5a4f51407fd97dd0"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "labeled-select": {
+    "version": "1.0.0",
+    "hash": "0a4692f270eecc06be9c3ee24b02568965655d161e12f40c6a0b8b0084c77711",
+    "files": {
+      "src/components/atom/labeled-select.tsx": "d8447958692bd8b3d9cf29607f257fbf09a52b3747106ee10e912959ea6ee19c"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "labeled-textarea": {
+    "version": "1.0.0",
+    "hash": "179703affea3b9a84275d39e5230ae9eec3b6c5107e2678e6e018ce74f0da227",
+    "files": {
+      "src/components/atom/labeled-textarea.tsx": "11dd7eac5c283c2671dda31138a943d95f045b4b12ea43bc5bac669e83351b86"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "leads-01": {
+    "version": "1.0.0",
+    "hash": "8e4d0535e942abddef59a53658462f5c0875c21795aec68b120e8e1def4d3ff5",
+    "files": {
+      "src/registry/bases/base/blocks/leads-01/page.tsx": "0960632902827540836a3baad9239512ce5cb12dc54b8156aac95f498ae7213b",
+      "src/registry/bases/base/blocks/leads-01/components/content.tsx": "dab6876c93623cc063aadc10e89d8c9f44e5b4781d66aa38157395757afcf30d",
+      "src/registry/bases/base/blocks/leads-01/components/all.tsx": "3fb3e5af7387905c9bd9f4c3e7277d33fc4d93bff54801167c071842a356eedb",
+      "src/registry/bases/base/blocks/leads-01/components/featured.tsx": "0104fb5642ddf6cc329824768561d0a788a0bcbec2aa1ebcf9403f9103ee17db",
+      "src/registry/bases/base/blocks/leads-01/components/card.tsx": "50c0051d642f77242b4afa68c93b5462028275096f07d1328594dea911e16a15",
+      "src/registry/bases/base/blocks/leads-01/components/form.tsx": "7e7c861037f484a597fbb1cd368eef13b34455a7f3733a11ab5ed4be709863b9"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "loading": {
+    "version": "1.0.0",
+    "hash": "4b8cce21a4c91bba42fbf479dc89c45836a62fde36a1d77a63023794d033bf24",
+    "files": {
+      "src/components/atom/loading.tsx": "60d9b242075d18267d950d6d6b1485a0beb3d1f8b85dcbcf3cb4e22b8b6b64b9"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "login-01": {
+    "version": "1.0.0",
+    "hash": "c661653d3cee5bd32b46e8d44cec525b4143853d51ccaf15e95052dc21378991",
+    "files": {
+      "src/registry/bases/base/blocks/login-01/page.tsx": "b580f4c7b6c6e73093c793cafd99500466a86222678cf510eab22660e173932c",
+      "src/registry/bases/base/blocks/login-01/components/login-form.tsx": "8c81ef666d6cb5f4c688b72a564664dbae9add18ae723cd8512eed266df5e523"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "login-03": {
+    "version": "1.0.0",
+    "hash": "9d53b148d1c61faa0b75fd791281f5762666ee9cfd719f3ded19b5e4df72147f",
+    "files": {
+      "src/registry/bases/base/blocks/login-03/page.tsx": "022bc2065f2fa894076e7ed506ceffa071de313f528536b987f3b5c172a30125",
+      "src/registry/bases/base/blocks/login-03/components/login-form.tsx": "2d62079597289f0c5e7aac1faaba27106b85920ad58153947dc3a693ebaed5e0"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "login-04": {
+    "version": "1.0.0",
+    "hash": "15b0826bbe0353132053e9a1a458f07824fd84889bda2379895ba3897f473ccc",
+    "files": {
+      "src/registry/bases/base/blocks/login-04/page.tsx": "3ce17b29a30323058676f7ce54b3e2974d4252b2d6af0f72918a9250eaaf2234",
+      "src/registry/bases/base/blocks/login-04/components/login-form.tsx": "1c3a0d2aa0d7f6d2d8982f136c86b372642f7efa4fdec813bb7e6dac40616a23"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "logos-01": {
+    "version": "1.0.0",
+    "hash": "27669e4ae6dc92729b1a36703887853ea1d6716f10e7b626ed58f70f5b8e535e",
+    "files": {
+      "src/registry/bases/base/blocks/logos-01/page.tsx": "7b081bb7395cbf52b0608707cfeee022a161ae83e0a0a82b1f81760de154228e",
+      "src/registry/bases/base/blocks/logos-01/components/logos-01.tsx": "ee3255c919d8f83659f8e0714d39069829ba35689ed892cc60ef4ba40b555b46",
+      "src/registry/bases/base/blocks/logos-01/logos-01-dictionary.ts": "5d24c2da17775e03879f5509f401f6935d966a529cdd0db0adde547ca7116547"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "logos-02": {
+    "version": "1.0.0",
+    "hash": "e7076e55a084be2c1949f1c876b04a80cfc62692695e30f55809dfb8488ef4ca",
+    "files": {
+      "src/registry/bases/base/blocks/logos-02/page.tsx": "56fec8e9b5d0e8dfb65e9d667e4b95fdd615269487946fab9067f28ae9762c70",
+      "src/registry/bases/base/blocks/logos-02/components/logos-02.tsx": "71aec00aea8ec8bffa4e3f3e7f7d8d0cb30b0727b9038ce1de7a424ed01e5951",
+      "src/registry/bases/base/blocks/logos-02/logos-02-dictionary.ts": "0019829899faef5216974ef4f83ff4082def223fbf4b4ce980acf49120918263"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "metric": {
+    "version": "1.0.0",
+    "hash": "09cdb552fe95bd41c30f6bc23ea705b51102619b6acc578315a3121b657c9165",
+    "files": {
+      "src/components/atom/metric.tsx": "db1e0c4a3ee9188263f1e67bc586d7c4a49fc3513d3b2d824009fc400147ee8d"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "modal-system": {
+    "version": "1.0.0",
+    "hash": "8c650eb23ac45d5b1d675633ea994d2ba0f15ee415be3069dfb5ca3fac46557d",
+    "files": {
+      "src/components/atom/modal/carousel.tsx": "eba2a0afa24e35e316895f0eb6d3de7f8eccb94950ac6683b517b135aae99afb",
+      "src/components/atom/modal/context.tsx": "727dd914651e6351c0cb20e647378581a25e46b122a4665bcefaf69bd79c58bf",
+      "src/components/atom/modal/indicator.tsx": "36402cfaec8ae26209b6749d37d0eb7b6d265855eb93836644cf330ff474abdd",
+      "src/components/atom/modal/modal.tsx": "ef7d168a200259b0d8a3ce64911204387af2361e01af5fa35511e7f6a3f1491c",
+      "src/components/atom/modal/route-modal.tsx": "47cb8599333480ccd15250530cfcc1caf8b4063ffcb3a4ca8ddebaf16ece58bc",
+      "src/components/atom/modal/step.ts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/components/atom/modal/type.ts": "2a8368d13aca6be0b869c002facbb55194ce6e1bf456240191e0fca2f81ab4fa",
+      "src/components/atom/modal/ui.tsx": "1b6279e683f802b62707f78ccb564c0ee1b9594080cfb093440a4910c8fb42a8"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "newsletter-01": {
+    "version": "1.0.0",
+    "hash": "ecd8645e6aa66caf6c8b124024ae01c2e1fbd66e6b6168211fcac8025572477a",
+    "files": {
+      "src/registry/bases/base/blocks/newsletter-01/page.tsx": "c43122861554636c3e6af678df43b66596205af2de667b38ee86d4f1efea50e1",
+      "src/registry/bases/base/blocks/newsletter-01/components/newsletter-01.tsx": "b16f96e135c66697955b62c376460f6c743e1687d77786006d3f70adde6c14f4",
+      "src/registry/bases/base/blocks/newsletter-01/newsletter-01-dictionary.ts": "ae99f79b060e527ee4f2464eb49bb61910811f269b3410bfc3b785b21a43f6b5"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "oauth-button": {
+    "version": "1.0.0",
+    "hash": "66db833b30bb1cab8f1657370bb11b3c6d5e805c0a89d47100c60f65cbea1429",
+    "files": {
+      "src/components/atom/oauth-button.tsx": "86f0d923ec45e5a422fba575ffc0882f966a7afa5c59985b7ec9a60daeb4f1f3"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "oauth-button-group": {
+    "version": "1.0.0",
+    "hash": "05249a6f7e13efb2422a4622b20f117372553132e94afa5959ba21229a53ba2f",
+    "files": {
+      "src/components/atom/oauth-button-group.tsx": "97a9e389adde40845304139a1bfde2ecaaa81ce942635bee2bec9b6f60ba04c2"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "page-actions": {
+    "version": "1.0.0",
+    "hash": "0f8fc4551a54ad9122726938d36ad430eb644cf870f5afba1cfef4347fbe2f95",
+    "files": {
+      "src/components/atom/page-actions.tsx": "6ea501682e21ddc1b0f45056eebd9539923f127ab543fbb84dfc3b00732183a8"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "page-header": {
+    "version": "1.0.0",
+    "hash": "78d5139b3e2fb55da2fa6ff7bc7342beaa99f5a5c99fb86bc1ef0f5f0b6ffc9b",
+    "files": {
+      "src/components/atom/page-header.tsx": "d9df10b4c3598522c71c1a8910dccea1b7bb0e9e18cbeb3ec5fe5ff4ab787d7d"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "payment-method-selector": {
+    "version": "1.0.0",
+    "hash": "094ab2f8e1110b138404f753e95e284a2f02d5354e96a240a1e38de1cb4cddc8",
+    "files": {
+      "src/components/atom/payment-method-selector.tsx": "7cf92660b03d36ca3e8050b0cc98554d07668a5b29f7cc6856c897616f4e10f7"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "pricing-01": {
+    "version": "1.0.0",
+    "hash": "5a8a4a1d6d250cd52c21ec0e9e9bb74f467745c1dda8919f1ac81c6658b5bb75",
+    "files": {
+      "src/registry/bases/base/blocks/pricing-01/page.tsx": "50833c46da41ee04176e3b4af29a024cb357a0f33b51dcbe10ccd9b8bb9d9e52",
+      "src/registry/bases/base/blocks/pricing-01/components/pricing-01.tsx": "477536f6e6c398724857c2da269b07bcc6f368d20a760a4da77818b22ef8c54b",
+      "src/registry/bases/base/blocks/pricing-01/pricing-01-dictionary.ts": "7abb0ce2afdad8bec3b8212a2800e7d67fe7d400d96ed572c73aecdc2fea7a4c"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "pricing-02": {
+    "version": "1.0.0",
+    "hash": "edc0e87c023e048cdd92037e84df5e8daf117b1a29f001a5851475076f02268b",
+    "files": {
+      "src/registry/bases/base/blocks/pricing-02/page.tsx": "84c1b0e89073c9a9c6f3dd8b29cbaff55667fb8764d50382b19b272d9217f70e",
+      "src/registry/bases/base/blocks/pricing-02/components/pricing-02.tsx": "70195f655a469e2b0bdb096d1b492b316705c839fb14a3842bc09c96ae21cf42",
+      "src/registry/bases/base/blocks/pricing-02/pricing-02-dictionary.ts": "974a4d5227851b70a7e099f88bd87058328304b5b3fe5ed726639007991a705e"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "progressive-blur": {
+    "version": "1.0.0",
+    "hash": "8f15734394a40671be7010cde020a5e86311b50355a4ad04286338ef7322d388",
+    "files": {
+      "src/components/atom/progressive-blur.tsx": "81b59ca5d7bc679385feb5a6e16ad7db2334e99663c2a9ab3220284bfc4bab47"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "prompt-input": {
+    "version": "1.0.0",
+    "hash": "32cc08e04ed9b2f51b0a30f023418bd24e497780eb38dc373108408e2fb031f0",
+    "files": {
+      "src/components/atom/prompt-input.tsx": "66a92ec7fe3a6851b2bb310ad2b8fa2edf1e8f06bd266fe98224bcb1caf5722f"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "reasoning": {
+    "version": "1.0.0",
+    "hash": "e25c647d06f574bd4a03bf1e85bcd59ab98452f77bb2e580aed522ed6ad4146e",
+    "files": {
+      "src/components/atom/reasoning.tsx": "67345d24ff9607667de4029147f89651c1453a689e2c962d0b49b9deadbb6378"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "report-issue": {
+    "version": "1.0.0",
+    "hash": "62bb5400503d00c52f38e7020555cce3cf4240eb030c3bae6a9b3c8a1b062935",
+    "files": {
+      "src/components/atom/report-issue.tsx": "075ea5e2bdef74acbc77692e0d2980faafbc48a49070ae17f08615a0c92a90e2"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "response": {
+    "version": "1.0.0",
+    "hash": "ab54ebdfb13a42152923fb09a24923dc268819c6922e10a9272eaa705712f09c",
+    "files": {
+      "src/components/atom/response.tsx": "c5f3ec350d660107d898ff23f5d78d7bd17151f65b40db2cb505e918521c0e04"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "settings-toggle-row": {
+    "version": "1.0.0",
+    "hash": "82d6f11194f6819f916ff1d9386b08591f11b6da7b43c5910221e5a366932336",
+    "files": {
+      "src/components/atom/settings-toggle-row.tsx": "9dc61e0f779458f4af5746e899bdac80435fc58410a26af1e92ffa79ae1874be"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "share": {
+    "version": "1.0.0",
+    "hash": "ba1cd98d95a25e5aba59d50ea5e317a94258300f4ebbdc72cecc582707591845",
+    "files": {
+      "src/components/atom/share.tsx": "a131d6722b037e905516df48de790de93c0503d91e6aa5c57c3f74a3703f327b"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-01": {
+    "version": "1.0.0",
+    "hash": "d6658fda7cb2ae3895c9f566a00b2acdba412d09f9105027c4778265bf850aa2",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-01/page.tsx": "3f313f573f1e4a234cbdcfe3249710b5aff6858a0935fbbf53bd7453215b0c2a",
+      "src/registry/bases/base/blocks/sidebar-01/components/app-sidebar.tsx": "45b8836425ae2dc7d60416efff6712146b9685a77c287796fc23ee8ef1ebca2b",
+      "src/registry/bases/base/blocks/sidebar-01/components/search-form.tsx": "8d5e89f4aa4ce7fe6556470c10f0f8fd380cf5d9c4e77174fd2036bd1d48dcc4",
+      "src/registry/bases/base/blocks/sidebar-01/components/version-switcher.tsx": "97e00136fa979ec96895400e0b98d29a948c60ceecbf3c7c023240c4b4e207b6"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-02": {
+    "version": "1.0.0",
+    "hash": "c111df84c4f4b14fc7a25539a2606c0bf49a1d16c9e9dc1e1e95d4ece6cf13ea",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-02/page.tsx": "1589b209184cee16ab30a1b4adea548393c8d85d628b9551e345657e4f50aebc",
+      "src/registry/bases/base/blocks/sidebar-02/components/app-sidebar.tsx": "07026b00cf44fbe8c7a90bf11d68f783a793bec1cdbb7f8838d1be5ec0177d48",
+      "src/registry/bases/base/blocks/sidebar-02/components/search-form.tsx": "470f11233f1f30ae5b6b606e7350d475f61f6b769318a28f92d894e868f836fd",
+      "src/registry/bases/base/blocks/sidebar-02/components/version-switcher.tsx": "7b6b2b5bd35a989b4261a47165abc7357918c27492b9d9f58bf5ab781d1874fb"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-03": {
+    "version": "1.0.0",
+    "hash": "bd7fea0b695a6eb437626e51289e79c3a76cb82f32dc70fc7cfe0711afd037c3",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-03/page.tsx": "1cbfa43a3624f7cc6906424b457f4f14649cd4dae0efe7da57973182deb34ea4",
+      "src/registry/bases/base/blocks/sidebar-03/components/app-sidebar.tsx": "62f1429299914fc2d14840bba3b4d782504e777e9e05d0e16e6f624648113963"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-04": {
+    "version": "1.0.0",
+    "hash": "d9c9654389301fe91d67a7a3ec5058e95fde20082d4250a6c13fa2c038a5e5f1",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-04/page.tsx": "915243ba46ca1f6c8ede2520934878df9ad3011194ca83dfca10ae36d902a843",
+      "src/registry/bases/base/blocks/sidebar-04/components/app-sidebar.tsx": "76f5bed3d5fa8c43699ad5462c3cee6f15176f0186582d276c7753b31635cb28"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-05": {
+    "version": "1.0.0",
+    "hash": "5c52c9fd94e1862f05a25092b98f68fdc94ee7021403a5d04d00f3856a6da75d",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-05/page.tsx": "87a1e3944582ab97b55a59b05248a17f7aa24aa80483e88c5d48e1a847bd7678",
+      "src/registry/bases/base/blocks/sidebar-05/components/app-sidebar.tsx": "5b5cddbc25eca79cfc64527692982aaf55190137589fc6b727119af9d08a543c",
+      "src/registry/bases/base/blocks/sidebar-05/components/search-form.tsx": "470f11233f1f30ae5b6b606e7350d475f61f6b769318a28f92d894e868f836fd"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-06": {
+    "version": "1.0.0",
+    "hash": "d9449537ef7ef87810f02a2c27ec588afadad8d6acb7c4a18574514b69d4d1f6",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-06/page.tsx": "87a1e3944582ab97b55a59b05248a17f7aa24aa80483e88c5d48e1a847bd7678",
+      "src/registry/bases/base/blocks/sidebar-06/components/app-sidebar.tsx": "aae24152dfafec802bcbe2471f3be278ff61dfe74eb712e095035e7152f6881e",
+      "src/registry/bases/base/blocks/sidebar-06/components/nav-main.tsx": "88ffd35479a6ffbca55b5081269da18d2794539c969f3be279227f03a737b9a9",
+      "src/registry/bases/base/blocks/sidebar-06/components/sidebar-opt-in-form.tsx": "21e4bb026df546a0c87d89ba59411ea479d40af3059c77395ce5bcbe98d74668"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-07": {
+    "version": "1.0.0",
+    "hash": "d90cc0447e1dd4467fa74b163d8027ef9f1af4bac9ecbabe32c975247da6b4f6",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-07/page.tsx": "5a1dfed27ab24a498db38f8dd5c9552d46f1215ef037aff0e1ad68c4a8ba5183",
+      "src/registry/bases/base/blocks/sidebar-07/components/app-sidebar.tsx": "d13d0ed7d37c1a92b4ac4c8f59ee475e0f8a44674d7863f40d04a4364cfecc9f",
+      "src/registry/bases/base/blocks/sidebar-07/components/nav-main.tsx": "f661b97179485129e4db4793b244b0b9819e0a29ce02d0b8cf446e18782403f3",
+      "src/registry/bases/base/blocks/sidebar-07/components/nav-projects.tsx": "38961cc212c1a857f3a8fba3d64842328cb5ed57ad22c06e3252c233ef873f89",
+      "src/registry/bases/base/blocks/sidebar-07/components/nav-user.tsx": "4650c45de6c414b6ee6b2514ce35309ae79956eefef07b3d215d1987f678d31c",
+      "src/registry/bases/base/blocks/sidebar-07/components/team-switcher.tsx": "82014c0908356989fa438e8a33114e3bdb0a87ac4c707f9a57c3dde4f8525f95"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-08": {
+    "version": "1.0.0",
+    "hash": "ec5dd9c1c2507bff26e78bf4f690d68077c63ea4bc9d27b8cace610860daef49",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-08/page.tsx": "5e27f0fbae66c868a13ca1be59108de79d3230cca0f65a45e8e5da3fcc8b780b",
+      "src/registry/bases/base/blocks/sidebar-08/components/app-sidebar.tsx": "c06ed91f706e564cecb4f5e1599f5010a1489d21dc6e6808338c262f545bfde6",
+      "src/registry/bases/base/blocks/sidebar-08/components/nav-main.tsx": "aa73fc45f3e06b16b7fe5d62338b1a62d3ab2401ec60a2b698e3e5c9bbf49679",
+      "src/registry/bases/base/blocks/sidebar-08/components/nav-projects.tsx": "e69c799e4e81290ec714d84aa715ddd79856bf2c05ae1a0122434617d2927abb",
+      "src/registry/bases/base/blocks/sidebar-08/components/nav-secondary.tsx": "f1b8c208e245f4c1bc331e5e30f2f4631117c8bccd9d299c24e7bbbba1e8ba59",
+      "src/registry/bases/base/blocks/sidebar-08/components/nav-user.tsx": "459ff94c5d6205753cd18661a47b87f035052687ca659d4f634db22f0c70cbf8"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-09": {
+    "version": "1.0.0",
+    "hash": "ab55f7c92e6987f256ab762f7bec02c47a3906e04ef184ff2ebc5d3619b60373",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-09/page.tsx": "0cde098f4a7791df67acafe271cd09ba53be8b7d1c2a9393e7d772bb28e76732",
+      "src/registry/bases/base/blocks/sidebar-09/components/app-sidebar.tsx": "e8d6d3ec0515ca702046327820c698794496ab5dec17b1c37245b619fce8a5ba",
+      "src/registry/bases/base/blocks/sidebar-09/components/nav-user.tsx": "56cbabb195a8ac93204c504c5a477143cd081c22535f2b5f3b27259ac20b2eeb"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-10": {
+    "version": "1.0.0",
+    "hash": "4dc81bbb93cde8207cf19ed2001cada9112ed7030a259429afa59fa2e2c39283",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-10/page.tsx": "92035aa8234b92c0c8d7993d5778792d6ec58b5b288f1862f6d9195bb4b6b051",
+      "src/registry/bases/base/blocks/sidebar-10/components/app-sidebar.tsx": "58d0d519002bf77bf05eb2451429011eef238bf1e445a050575a0298e00d8aa3",
+      "src/registry/bases/base/blocks/sidebar-10/components/nav-actions.tsx": "75011c31472fdb4d65106e4ff7abc17c474e1e8958c35b6d2c69231f3df4e677",
+      "src/registry/bases/base/blocks/sidebar-10/components/nav-favorites.tsx": "9b4d3164d0093675930ace4c84eccd3ca2616f95c02c3548b08aa66cfc4a6f79",
+      "src/registry/bases/base/blocks/sidebar-10/components/nav-main.tsx": "77b25d3cabee4a5440ec82285ea3054c62a34362757db679f8e22684e6b67abb",
+      "src/registry/bases/base/blocks/sidebar-10/components/nav-secondary.tsx": "7c367065c89dee2b4f46c6f4e3f3d30d1472b41a5f949dbfd46977ab28f54673",
+      "src/registry/bases/base/blocks/sidebar-10/components/nav-workspaces.tsx": "ffaa4ccae34a616b47dcd0d47acfd0284e9587b7770fffdb272f1fadff280411",
+      "src/registry/bases/base/blocks/sidebar-10/components/team-switcher.tsx": "e64116b605bb49442e1b6a0b1bb4634137a53d00d7eb1517c34fc694f4a98395"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-11": {
+    "version": "1.0.0",
+    "hash": "4d504899a006e1b1193924142e1eef998bb248585b65e11fee3981a8aae82487",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-11/page.tsx": "aee5a49b8c3af1b09235604bcaf59ff42ffd13de4ca5d312e36ed190a473072e",
+      "src/registry/bases/base/blocks/sidebar-11/components/app-sidebar.tsx": "018d6659bfd0cb11cfc9cd9aeeb167149f7767a9538b28372893896b7ed58662"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-12": {
+    "version": "1.0.0",
+    "hash": "cf5765d91cac1b9d4570ee729a0bdc80f9362a1d47eb62cbf2a07c9dfa49ee32",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-12/page.tsx": "3e4d25b9f90c9e5ed291e6de778eaf8ab677eaf04996ba10300a0ac2f2269d97",
+      "src/registry/bases/base/blocks/sidebar-12/components/app-sidebar.tsx": "ec25fcc5306c3a036628a288467c5943894521f2dafd3f6dd078e1d714e9b858",
+      "src/registry/bases/base/blocks/sidebar-12/components/calendars.tsx": "22b887d974864ebc696db2e45720a19475390dbd1298fde67747d0e97173b37b",
+      "src/registry/bases/base/blocks/sidebar-12/components/date-picker.tsx": "5620591a869731f4fab80cf9fa9dc7e19102ff35069def0fe2c38be8a44c3524",
+      "src/registry/bases/base/blocks/sidebar-12/components/nav-user.tsx": "feb722b93be01fd070f81ec9add4e14cdd690e4871bd346bcca5f1c699352c79"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-13": {
+    "version": "1.0.0",
+    "hash": "44abd9cc8a094b99a7ddb01f1de7e4041980b87c8624d19e1ea8f8f8f0f375ec",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-13/page.tsx": "a3fb79943a1bf886a71a8fb3dfff8c2cc52e7aa0715c5cd3b1b0f1ba40e3bab5",
+      "src/registry/bases/base/blocks/sidebar-13/components/settings-dialog.tsx": "c080a64b85ba9da73efabc8e1d446e2da15d31951a930260c7d65fef89015348"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-14": {
+    "version": "1.0.0",
+    "hash": "211cc7e652e8eebcbcf614a16a5a299a7465a501b5f29208a240f7fca1de5826",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-14/page.tsx": "d8f5151cd077bb2ebf5c05b46d533bb8f7892011ed5fdf51e72bb686d18b8928",
+      "src/registry/bases/base/blocks/sidebar-14/components/app-sidebar.tsx": "7d2c7df27a1450ccbb730c8f2170c9beb6a2295ade3eaf7d76c8f71a5f1d8837"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-15": {
+    "version": "1.0.0",
+    "hash": "b6c81a9b7698cb51d2d7bb26b45e9d40349a9a1314da1cce14c69c03e735de91",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-15/page.tsx": "bc7908d5b0ccc86114b171bca702610d0384a3af19adfaa8378a2882515ab4ee",
+      "src/registry/bases/base/blocks/sidebar-15/components/calendars.tsx": "22b887d974864ebc696db2e45720a19475390dbd1298fde67747d0e97173b37b",
+      "src/registry/bases/base/blocks/sidebar-15/components/date-picker.tsx": "5620591a869731f4fab80cf9fa9dc7e19102ff35069def0fe2c38be8a44c3524",
+      "src/registry/bases/base/blocks/sidebar-15/components/nav-favorites.tsx": "9b4d3164d0093675930ace4c84eccd3ca2616f95c02c3548b08aa66cfc4a6f79",
+      "src/registry/bases/base/blocks/sidebar-15/components/nav-main.tsx": "77b25d3cabee4a5440ec82285ea3054c62a34362757db679f8e22684e6b67abb",
+      "src/registry/bases/base/blocks/sidebar-15/components/nav-secondary.tsx": "7c367065c89dee2b4f46c6f4e3f3d30d1472b41a5f949dbfd46977ab28f54673",
+      "src/registry/bases/base/blocks/sidebar-15/components/nav-user.tsx": "feb722b93be01fd070f81ec9add4e14cdd690e4871bd346bcca5f1c699352c79",
+      "src/registry/bases/base/blocks/sidebar-15/components/nav-workspaces.tsx": "ffaa4ccae34a616b47dcd0d47acfd0284e9587b7770fffdb272f1fadff280411",
+      "src/registry/bases/base/blocks/sidebar-15/components/sidebar-left.tsx": "1b5c91602dd39d2bd8c6c4cb889c8b78802be46b0903da6bcd75102add7b2739",
+      "src/registry/bases/base/blocks/sidebar-15/components/sidebar-right.tsx": "ae9295170d8227d82e04ede8e61b08ce3dbd2bb6cb14220668959a8be5b7ab32",
+      "src/registry/bases/base/blocks/sidebar-15/components/team-switcher.tsx": "e64116b605bb49442e1b6a0b1bb4634137a53d00d7eb1517c34fc694f4a98395"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sidebar-16": {
+    "version": "1.0.0",
+    "hash": "47cb08903065cb05ebb5aabc9c88439a6b3db6951e9d266937f95aaecd6e718c",
+    "files": {
+      "src/registry/bases/base/blocks/sidebar-16/page.tsx": "108f87020493b3872d5e1498cdc12b777e1117d9e756dbe6f56df9ab52265128",
+      "src/registry/bases/base/blocks/sidebar-16/components/app-sidebar.tsx": "8ca8d2ac0012bec2e4c7fe215e598e6b9d8ef36c748409f7359dd4dd5d519d5e",
+      "src/registry/bases/base/blocks/sidebar-16/components/nav-main.tsx": "aa73fc45f3e06b16b7fe5d62338b1a62d3ab2401ec60a2b698e3e5c9bbf49679",
+      "src/registry/bases/base/blocks/sidebar-16/components/nav-projects.tsx": "e69c799e4e81290ec714d84aa715ddd79856bf2c05ae1a0122434617d2927abb",
+      "src/registry/bases/base/blocks/sidebar-16/components/nav-secondary.tsx": "f1b8c208e245f4c1bc331e5e30f2f4631117c8bccd9d299c24e7bbbba1e8ba59",
+      "src/registry/bases/base/blocks/sidebar-16/components/nav-user.tsx": "459ff94c5d6205753cd18661a47b87f035052687ca659d4f634db22f0c70cbf8",
+      "src/registry/bases/base/blocks/sidebar-16/components/search-form.tsx": "107b90f7e4e45e29b53b6f48cd8b0f13fedefeb30ebf6664d203b3c191faaf57",
+      "src/registry/bases/base/blocks/sidebar-16/components/site-header.tsx": "d06f222fe7be0b934938f11597ce70515f2ca1200adb791fd4b57e54ad9c903a"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "signup-01": {
+    "version": "1.0.0",
+    "hash": "2a91fe509dae5c08cf95cfb0dbce67a2b2be4474197de9ff7521a5a74a775b14",
+    "files": {
+      "src/registry/bases/base/blocks/signup-01/page.tsx": "04fdeaf125f9e0122481b338aff7ea168506ffa22b6f56325ced0502b2215e7b",
+      "src/registry/bases/base/blocks/signup-01/components/signup-form.tsx": "fc28af30b10fa3eec7253c90cbb23c0084e27fe8fc4cd05e83fc5709a52b157f"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "signup-02": {
+    "version": "1.0.0",
+    "hash": "5ec5bfeaaee948079ac5dad6ea334c45df19c768d1ae5855eb642c9a4de1b73c",
+    "files": {
+      "src/registry/bases/base/blocks/signup-02/page.tsx": "701a4b081ada11c51057508cd84a7f62505fe8cbd512418795cde51cf34771c7",
+      "src/registry/bases/base/blocks/signup-02/components/signup-form.tsx": "cb768767c5c1b38869545f44cbb6583f8e4f7c5637c4b9aff83d68e2f1510387"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "signup-03": {
+    "version": "1.0.0",
+    "hash": "23a7ee88218f36cca79b8b17715d3820b41b0e5cc5b62deba8216008cf12aa3f",
+    "files": {
+      "src/registry/bases/base/blocks/signup-03/page.tsx": "d878ddbd13b591c10fc5becbac235f075f91a9964fa339b868b5c2aa09a2b4e2",
+      "src/registry/bases/base/blocks/signup-03/components/signup-form.tsx": "03bc2aee3eeda6c8067c9e4792410964f892080fd9b0dc9fed847d79f01bad24"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "signup-04": {
+    "version": "1.0.0",
+    "hash": "650bde826297b2765acb5ade06153be884b08e2f6c185752d48b41a0d14c7dd6",
+    "files": {
+      "src/registry/bases/base/blocks/signup-04/page.tsx": "a217ef133ef0f0f38faeb44827a3b7e1644c70d6df48d2e2d965ed3d226ad1da",
+      "src/registry/bases/base/blocks/signup-04/components/signup-form.tsx": "388d2bd28812adc775df9d9ab96799ed1e57ad3a2d0691e025eecf89bdc4cb34"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "signup-05": {
+    "version": "1.0.0",
+    "hash": "1fd2712d0297953d6b25a70b255059e0e8c4a7dc93084db1c74d3f5b8a862f35",
+    "files": {
+      "src/registry/bases/base/blocks/signup-05/page.tsx": "aa3ddf7d78fb9fb6e270be848ee8cad3000f628106f3fa3826b87793fa81b819",
+      "src/registry/bases/base/blocks/signup-05/components/signup-form.tsx": "a55715547caaf8a16859d27248ef5e7acb89ba1e44e955573d4fcad37327f4a9"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "simple-marquee": {
+    "version": "1.0.0",
+    "hash": "5e9dcccf61cdc8ce4470e1ea16689fb132add74f5f58082902690cb8f5506fad",
+    "files": {
+      "src/components/atom/simple-marquee.tsx": "4f0c648d47ce9b58b0c20c247c763b53e81b3dfe7314878e841e104e64bc7285"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "site-heading": {
+    "version": "1.0.0",
+    "hash": "9554dc981f5213c431f88e808b560a34c84d9139e66cfb4980f13b2d6f2edb0c",
+    "files": {
+      "src/components/atom/site-heading.tsx": "8afb85843c99cd8675b27782dd0c48734b7867c93bfdcb8ab769ad41bf7afdca"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sortable": {
+    "version": "1.0.0",
+    "hash": "dc45f39b3961d1bca213b6bbf8ade4e47cfd920a8c6fc8e9b91764acc257f254",
+    "files": {
+      "src/components/atom/sortable.tsx": "f0c8ff5cdc4fad196d2a92fefb6e26603e9132da34d7bf2d984fc941db12a287"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "stats": {
+    "version": "1.0.0",
+    "hash": "a0084672b534ea58e315217d7cf20a07d192e87da2ea61dacdd28fd3f969ab31",
+    "files": {
+      "src/components/atom/stats.tsx": "013f2a67b837f0bf700c847b2959238668185b5627e92da137fda978e0733335"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "stats-01": {
+    "version": "1.0.0",
+    "hash": "0a73e72351d7b70cb6ddade447283a68525bb00b105dea97d25b09b9f42e758e",
+    "files": {
+      "src/registry/bases/base/blocks/stats-01/page.tsx": "df1a1991215adaa73f1acefe323b156420faa3f4521640116fd3819412d122d7",
+      "src/registry/bases/base/blocks/stats-01/components/stats-01.tsx": "a781f8e7cc59fa890d0c8dbc5c33a53601a01a8e06bfe7f235dda937eed1dd6c",
+      "src/registry/bases/base/blocks/stats-01/stats-01-dictionary.ts": "c12f57bb696785999cd35650efeded101a1f2a6852148368e83e1fad7f992d84"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "stats-02": {
+    "version": "1.0.0",
+    "hash": "b667227faa92e7200ba0d74d93e453f29d8ea457c0a8fb31a8d1420bb1b0e486",
+    "files": {
+      "src/registry/bases/base/blocks/stats-02/page.tsx": "5cc5e279e7e8909d79ccbcd650608db01ff17d5537fd49a49ab4ffb21963f76a",
+      "src/registry/bases/base/blocks/stats-02/components/stats-02.tsx": "616c390d11c2d816fea5c07fcdb6515280851f816e8e541110532afbf74c8f8c",
+      "src/registry/bases/base/blocks/stats-02/stats-02-dictionary.ts": "f1595f83f3c87a2ede5c9473cbce5623500b0fdcd563bb13fc36fedf92e90b45"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "sticky-scroll": {
+    "version": "1.0.0",
+    "hash": "0b9286397521c0fd67c6f265e1f493bbdfb662054a8f5439166ab4e50e4bf612",
+    "files": {
+      "src/components/atom/sticky-scroll.tsx": "7b0e47d6a1d214ce6bd49e684a2d75ed0874b6190c89b9351d1f0e8d9d5ac0f2"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "subscription-01": {
+    "version": "1.0.0",
+    "hash": "390728ad8497a44076c3fc6e7b5edeeadd74577a15576b63d30f76bf9311361e",
+    "files": {
+      "src/registry/bases/base/blocks/subscription-01/page.tsx": "e5bc1d86928596c5a9485b18fc9a59312d323a91fa402d18f284a11a3b1c2e4c"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "subscription-02": {
+    "version": "1.0.0",
+    "hash": "e4f259f11598663260d0d923cf6d41de27896b3d706baf08fcd211d6903a6d6b",
+    "files": {
+      "src/registry/bases/base/blocks/subscription-02/page.tsx": "52b5eceb4e213505a3dc208373e9f8aecf2a93a9cf29cc563039a5f0e2c7e5e7"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "subscription-03": {
+    "version": "1.0.0",
+    "hash": "160438392eb8a2375d3e6e83fa7fcdc2c5509def59116978e6aa72af6ebaa4c9",
+    "files": {
+      "src/registry/bases/base/blocks/subscription-03/page.tsx": "54513d24a62255362ce634439c1a42f3ea678437dd5e73c18812412f97a19a89"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "tabs": {
+    "version": "1.0.0",
+    "hash": "502fbf9763f041af914fcb54f821c79fa1f017fac539199b6b0bdf309f27cb2b",
+    "files": {
+      "src/components/atom/tabs.tsx": "c0f880de262fada63c40dd5b6ba01f098c2f746f760d15426af0f1bb533a2475"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "team-01": {
+    "version": "1.0.0",
+    "hash": "639cfbe369b1178307713085ffca046360e71142fac61bcc3962c186531b7b5f",
+    "files": {
+      "src/registry/bases/base/blocks/team-01/page.tsx": "b435ddae61373da6e3a9144a74490574f6f6e6573e33e2bcb44fda5ef1b421bc",
+      "src/registry/bases/base/blocks/team-01/components/team-01.tsx": "257bd5b7e381b85c872be75575777a0ef7429c450f0eebeb95e881fbde564035",
+      "src/registry/bases/base/blocks/team-01/team-01-dictionary.ts": "be50ab5c9f5659895618631cf0183109d0d718489d5d5edc2616229c84f0b12e"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "team-member": {
+    "version": "1.0.0",
+    "hash": "ba7af57e9db56a872bc23e11e670d1a84feebb35c32eaba1617336d28e66f29e",
+    "files": {
+      "src/components/atom/team-member.tsx": "3186a2c45aaaa819ea385a50595ddbcd5184eafacdcb2dfce28720d06689d871"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "testimonials-01": {
+    "version": "1.0.0",
+    "hash": "4ad5451f56d91609b39a727bf0c0b3ac84c877234fff70ce8bd4d4722ed37048",
+    "files": {
+      "src/registry/bases/base/blocks/testimonials-01/page.tsx": "3aa16b8884f460e0ce6e21734f33094249018e80d5805f9d9c91f8a7bc972b73",
+      "src/registry/bases/base/blocks/testimonials-01/components/testimonials-01.tsx": "6d263364cbaeb31fbb11af197f078dc3387d9b81c812e723ec66ee421150773a",
+      "src/registry/bases/base/blocks/testimonials-01/testimonials-01-dictionary.ts": "013e5b8dbfc21696cec816e57629604e4c5dc67f315a83884c6b727fc608c364"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "testimonials-02": {
+    "version": "1.0.0",
+    "hash": "7155715b6a3d1b8a3c63f0d8e690c2819171a215fda70d1429ad1672c609ea8a",
+    "files": {
+      "src/registry/bases/base/blocks/testimonials-02/page.tsx": "4acfe49cd47ea11e6402631f7ffe23049dc2f10970e74e3f0666d328155c7fca",
+      "src/registry/bases/base/blocks/testimonials-02/components/testimonials-02.tsx": "47ea70f93bce678f02026495d7e70fd6bc6245347eeb59398cc67e03054e2d96",
+      "src/registry/bases/base/blocks/testimonials-02/testimonials-02-dictionary.ts": "6be59c0c155e310ea1d0ac8f150c12df5a0ed4799b5da888302eabaaea01645b"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "testimonials-03": {
+    "version": "1.0.0",
+    "hash": "e72b4172ed32d4686f152b7e76ebd568c981b284b88c30eafaec7bc572ef2681",
+    "files": {
+      "src/registry/bases/base/blocks/testimonials-03/page.tsx": "3600ff52951d6fbc4112fe7beaa4bf2bf65f461d5610ab56beb8bc127d650aa1",
+      "src/registry/bases/base/blocks/testimonials-03/components/testimonials-03.tsx": "42c088836e2063e6f50847b23531f61cb72b9578c99f15cca89e9fe23f28bcc8",
+      "src/registry/bases/base/blocks/testimonials-03/testimonials-03-dictionary.ts": "995854d60c01a69f307745ef2b3543c59b26b403a84d743746709fecafcce837"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "theme-provider": {
+    "version": "1.0.0",
+    "hash": "b817727e0f9b320556275a8053defb7fd45a6f3562e002a04da99f11d51f3762",
+    "files": {
+      "src/components/atom/theme-provider.tsx": "a6709147eadf5d6d025281925ebe696d9b03130f361f1084b956e3628ed07d15"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "two-buttons": {
+    "version": "1.0.0",
+    "hash": "e99edfdd0ee7a48fac5ec575d9471ead57c111f0bf257506a13ea979eb3cb92a",
+    "files": {
+      "src/components/atom/two-buttons.tsx": "ace929094139fdc0e10af2dbb9542884962738409dafb2625100cf63535b3f60"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "user-info-card": {
+    "version": "1.0.0",
+    "hash": "0fed5f41a08c5bae66a016b3f1eefa8b720080db89b96c7e852e9467716dfab8",
+    "files": {
+      "src/components/atom/user-info-card.tsx": "730f3140750388e86e0ff1e1b8e89a5171f3b67bc7f2f7a12200178ca6a1aa44"
+    },
+    "updatedAt": "2026-12-02T05:07:46.738Z"
+  }
+}

@@ -10,6 +10,7 @@
     "lint": "next lint",
     "postinstall": "prisma generate && fumadocs-mdx",
     "registry:build": "tsx scripts/build-registry.mts",
+    "codebase": "tsx scripts/codebase/cli.mts",
     "registry:capture": "tsx scripts/capture-registry.mts",
     "generate:docs": "tsx scripts/generate-atom-docs.mts",
     "sync:shadcn": "tsx scripts/sync-shadcn.mts",

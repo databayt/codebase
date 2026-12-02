@@ -281,6 +281,10 @@ async function main() {
   if (all || args.has("--indexes")) await buildIndexes(registry.items)
   if (all || args.has("--examples")) await buildExamples()
   if (all || args.has("--registry")) await buildPublicRegistry(registry)
+  if (all || args.has("--registry")) {
+    const { buildVersions } = await import("./codebase/versions.mts")
+    await buildVersions(ROOT) // item versions + history, after registry.json is written
+  }
 
   console.log(
     `Done: ${registry.items.filter((i) => i.type === "registry:block").length} templates, ` +

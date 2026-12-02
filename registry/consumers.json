@@ -1,0 +1,13 @@
+{
+  "$comment": "Product repos that install from codebase, relative to this repo's checkout (siblings in the same parent folder).",
+  "repos": [
+    "../kun",
+    "../hogwarts",
+    "../mkan",
+    "../space",
+    "../seek",
+    "../shifa",
+    "../food",
+    "../marketing"
+  ]
+}
