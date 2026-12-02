@@ -1,10 +1,13 @@
 ---
 title: Report Issue
-description: An issue reporting form card with text inputs and dropdown selectors.
+description: One thin client for the databayt report service. A dialog with screenshot, voice note and console context, a server-side proxy that keeps the key off the browser, a mobile route, and a My reports list.
 component: true
 ---
 
 <ComponentPreview name="report-issue-demo" />
+
+The preview swaps the server actions for local ones, so it never calls the service.
+In an app you leave `onSubmit` and `loadMine` out.
 
 ## Installation
 
@@ -18,7 +21,11 @@ component: true
 
 ```bash
 npx shadcn@latest add @codebase/report-issue
+pnpm codebase adopt report-issue --repo .
 ```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update report-issue` track it.
 
 </TabsContent>
 
@@ -26,11 +33,19 @@ npx shadcn@latest add @codebase/report-issue
 
 <Steps>
 
-<Step>Copy and paste the following code into your project.</Step>
+<Step>Copy the component files into `components/report-issue/`.</Step>
 
-<ComponentSource name="report-issue" title="components/atom/report-issue.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/report-issue/components/report-issue/report-issue.tsx" title="components/report-issue/report-issue.tsx" />
 
-<Step>Update the import paths to match your project setup.</Step>
+<Step>Copy the client library into `lib/report-client/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/report-issue/lib/report-client/proxy.ts" title="lib/report-client/proxy.ts" />
+
+<Step>Copy the config stub, then edit it once.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/report-issue/lib/report-client/report.config.ts" title="lib/report-client/report.config.ts" />
+
+<Step>Install `zod`, `html-to-image` and `@marsidev/react-turnstile`, and the shadcn `dialog`, `sheet`, `tabs`, `button`, `textarea`, `checkbox`, `collapsible` and `native-select`.</Step>
 
 </Steps>
 
@@ -38,12 +53,159 @@ npx shadcn@latest add @codebase/report-issue
 
 </CodeTabs>
 
+## Setup
+
+Three things, once.
+
+**1. Env (server only, never `NEXT_PUBLIC_`).**
+
+```bash
+REPORT_SERVICE_URL=https://report.databayt.org
+REPORT_APP_ID=hogwarts
+REPORT_APP_KEY=...        # the key whose sha256 is in the service's APPS secret
+```
+
+Values are trimmed, so a pasted newline does not break them. The URL must be `https`
+(plain `http` only on localhost). A missing value answers the reporter with a plain
+"reporting isn't set up" and logs `[report] REPORT_APP_KEY is not set` on the server.
+
+**2. `lib/report-client/report.config.ts`.** The one file you edit. Everything else is
+updated by `pnpm codebase update report-issue`; local edits to this file merge.
+
+```ts
+import { defineReportConfig } from "./config"
+
+export default defineReportConfig({
+  // Who is reporting, resolved on the server. null = anonymous.
+  async getReporter() {
+    const session = await auth()
+    if (!session?.user) return null
+    return {
+      id: session.user.id,
+      email: session.user.email ?? undefined, // team detection only, never stored
+      role: session.user.role,
+      tenantId: session.user.schoolId, // hogwarts sends the schoolId
+    }
+  },
+
+  // Android only: resolve the reporter from `Authorization: Bearer ...`.
+  async resolveMobileReporter(request) {
+    const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "")
+    return token ? await verifyAppToken(token) : null
+  },
+})
+```
+
+**3. The upload route.** Screenshots and voice notes are uploaded to your own server,
+which forwards them with the key.
+
+```ts
+// app/api/report/upload/route.ts
+import { createReportUploadRoute } from "@/lib/report-client/routes"
+
+export const POST = createReportUploadRoute()
+```
+
 ## Usage
 
 ```tsx
-import { CardsReportIssue } from "@/components/atom/report-issue"
+import { ReportIssue } from "@/components/report-issue"
+
+<ReportIssue variant="text" signedIn={Boolean(session)} appVersion={pkg.version} lockVersion="1.0.4" />
 ```
 
-```tsx
-<CardsReportIssue />
+Put it in the footer (`variant="text"`), a header (`variant="icon"`) or anywhere
+(`variant="button"`). The dialog is a centred dialog from 768px up and a full-height
+bottom sheet below.
+
+### Mobile route (Android)
+
+```ts
+// app/api/report/route.ts
+import { createMobileReportRoute } from "@/lib/report-client/routes"
+
+export const { GET, POST } = createMobileReportRoute()
 ```
+
+- `POST application/json` with the same fields the web dialog sends. The identity comes
+  only from `resolveMobileReporter`; a `reporter` in the body is ignored. No bearer answers
+  `401`, unless you pass `{ allowAnonymous: true }` (login screens).
+- `POST multipart/form-data` with a `file` uploads a screenshot or voice note and returns `{ key }`.
+- `GET` returns the caller's own reports.
+
+### What the reporter sees
+
+| Service answer | Dialog says |
+| --- | --- |
+| `filed` with an issue | "Filed as #42" and the reference |
+| `received` | "Received. A person will review it." and the reference. No number is invented |
+| 422 | the report was too short |
+| network or 5xx | nothing was sent, try again |
+| 401 / 403 | "reporting isn't set up" (and a loud server log: an integration error) |
+
+A report that the service silently filters is also answered `received`; that is the
+service's decision, not the client's.
+
+### Auto-captured context
+
+Route, page address without its query string, viewport, `dir`, locale, user agent,
+`appVersion`, `lockVersion`, and the last 10 of the page's 20 most recent
+`console.error` / `error` / `unhandledrejection` messages (300 characters each; the
+service scrubs emails, phone numbers and tokens). The buffer is installed when the
+trigger mounts. To start earlier, call `installConsoleBuffer()` from your root layout.
+
+## How updates reach you
+
+- **Service changes are instant.** Scoring, filters, labels, the GitHub token and the
+  status machine live in the report service. Every app gets them on the next request with
+  no redeploy.
+- **UI changes arrive with `pnpm codebase update report-issue`.** It three-way merges per
+  file: untouched files fast-forward, your local edits are kept, overlaps are written with
+  conflict markers and the command exits 2. `pnpm codebase status` lists apps that are `behind`.
+- The wire contract is additive-only (the service ignores unknown fields and never removes
+  one), so an app on an older block keeps working.
+
+## API Reference
+
+### `<ReportIssue />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `variant` | `"text" \| "icon" \| "button"` | `"text"` | trigger style |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | dialog language and direction |
+| `signedIn` | `boolean` | `false` | intake floor 10 chars vs 30; hides the captcha |
+| `lowFloor` | `boolean` | `false` | use the 10-char floor, for sign-in pages |
+| `appVersion`, `lockVersion` | `string` | | sent with every report |
+| `strings` | `Partial<ReportDict>` | | per-key overrides of the en/ar dictionary |
+| `uploadUrl` | `string` | `/api/report/upload` | the upload route |
+| `screenshot`, `voice`, `mine` | `boolean` | `true` | feature switches; voice also hides itself without MediaRecorder |
+| `turnstileSiteKey` | `string` | | captcha for anonymous reporters |
+| `signInHref` | `string` | `/login` | |
+| `onSubmit`, `loadMine` | functions | server actions | replace the transport (tests, demos) |
+| `open`, `onOpenChange` | | | controlled state |
+
+The dialog also opens on `window.dispatchEvent(new CustomEvent("open-report-issue", { detail: { description } }))`,
+which is how a chatbot's "Report a problem" hands over the member's own text.
+
+### Server
+
+| Export | From | |
+| --- | --- | --- |
+| `submitReport(input)`, `myReports()` | `lib/report-client/actions` | server actions the dialog calls |
+| `createReportUploadRoute(opts?)` | `lib/report-client/routes` | `POST` multipart `file` to `{ key }` |
+| `createMobileReportRoute(opts?)` | `lib/report-client/routes` | `{ GET, POST }` for Android |
+| `defineReportConfig(config)` | `lib/report-client/config` | validates `report.config.ts` at import |
+| `installConsoleBuffer()` | `lib/report-client/console-buffer` | idempotent |
+
+### Limits (mirrors of the service)
+
+Description 10 to 2000 characters (anonymous 30 and 5 distinct words, signed-in 10 and 3),
+steps 1000, expected and actual 500, screenshot up to 2 MB (JPEG, shrunk until it fits),
+voice note up to 60 seconds and 3 MB (webm or m4a).
+
+### Screenshot and voice
+
+The screenshot is opt-in, rendered in the browser with `html-to-image` (about 7 kB gzipped,
+imported only when the box is ticked); the dialog itself is left out of the picture and the
+reporter sees a thumbnail they can remove. The voice note uses `MediaRecorder`, asks for the
+microphone only when the reporter taps record, and is hidden where the browser cannot record.

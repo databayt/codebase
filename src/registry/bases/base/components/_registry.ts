@@ -81,27 +81,6 @@ export const components: Registry["items"] = [
     dependencies: ["recharts"],
   },
   {
-    name: "report-issue",
-    title: "Report Issue",
-    description: "Issue reporting form card",
-    type: "registry:component",
-    registryDependencies: [
-      "card",
-      "button",
-      "input",
-      "label",
-      "select",
-      "textarea",
-    ],
-    files: [
-      {
-        path: "components/atom/report-issue.tsx",
-        type: "registry:component",
-      },
-    ],
-    categories: ["form"],
-  },
-  {
     name: "share",
     title: "Share",
     description: "Social sharing card with multiple platforms",

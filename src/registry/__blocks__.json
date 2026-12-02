@@ -525,5 +525,13 @@
     "categories": [
       "blog"
     ]
+  },
+  {
+    "name": "report-issue",
+    "description": "Thin client for the databayt report service: dialog with screenshot, voice note and console context, server-side proxy, mobile route, My reports.",
+    "categories": [
+      "feedback",
+      "form"
+    ]
   }
 ]

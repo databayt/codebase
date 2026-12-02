@@ -115,30 +115,6 @@ export const Index: Record<string, Record<string, any>> = {
         "display"
       ]
     },
-    "report-issue": {
-      "name": "report-issue",
-      "title": "Report Issue",
-      "description": "Issue reporting form card",
-      "type": "registry:component",
-      "registryDependencies": [
-        "card",
-        "button",
-        "input",
-        "label",
-        "select",
-        "textarea"
-      ],
-      "files": [
-        {
-          "path": "src/components/atom/report-issue.tsx",
-          "type": "registry:component",
-          "target": "components/atom/report-issue.tsx"
-        }
-      ],
-      "categories": [
-        "form"
-      ]
-    },
     "share": {
       "name": "share",
       "title": "Share",
@@ -3473,6 +3449,103 @@ export const Index: Record<string, Record<string, any>> = {
       "meta": {
         "iframeHeight": "1200px"
       }
+    },
+    "report-issue": {
+      "name": "report-issue",
+      "title": "Report Issue",
+      "description": "Thin client for the databayt report service: dialog with screenshot, voice note and console context, server-side proxy, mobile route, My reports.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "collapsible",
+        "dialog",
+        "native-select",
+        "sheet",
+        "tabs",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/components/report-issue/report-issue.tsx",
+          "type": "registry:component",
+          "target": "components/report-issue/report-issue.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/components/report-issue/my-reports.tsx",
+          "type": "registry:component",
+          "target": "components/report-issue/my-reports.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/components/report-issue/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/report-issue/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/components/report-issue/screenshot.ts",
+          "type": "registry:component",
+          "target": "components/report-issue/screenshot.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/components/report-issue/voice.ts",
+          "type": "registry:component",
+          "target": "components/report-issue/voice.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/components/report-issue/index.ts",
+          "type": "registry:component",
+          "target": "components/report-issue/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/lib/report-client/schema.ts",
+          "type": "registry:lib",
+          "target": "lib/report-client/schema.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/lib/report-client/payload.ts",
+          "type": "registry:lib",
+          "target": "lib/report-client/payload.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/lib/report-client/console-buffer.ts",
+          "type": "registry:lib",
+          "target": "lib/report-client/console-buffer.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/lib/report-client/config.ts",
+          "type": "registry:lib",
+          "target": "lib/report-client/config.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/lib/report-client/proxy.ts",
+          "type": "registry:lib",
+          "target": "lib/report-client/proxy.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/lib/report-client/actions.ts",
+          "type": "registry:lib",
+          "target": "lib/report-client/actions.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/lib/report-client/routes.ts",
+          "type": "registry:lib",
+          "target": "lib/report-client/routes.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/lib/report-client/upload-client.ts",
+          "type": "registry:lib",
+          "target": "lib/report-client/upload-client.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/report-issue/lib/report-client/report.config.ts",
+          "type": "registry:lib",
+          "target": "lib/report-client/report.config.ts"
+        }
+      ],
+      "categories": [
+        "feedback",
+        "form"
+      ]
     }
   }
 }

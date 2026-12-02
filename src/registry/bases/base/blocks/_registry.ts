@@ -2147,4 +2147,100 @@ export const blocks: Registry["items"] = [
       iframeHeight: "1200px",
     },
   },
+  {
+    name: "report-issue",
+    title: "Report Issue",
+    description:
+      "Thin client for the databayt report service: dialog with screenshot, voice note and console context, server-side proxy, mobile route, My reports.",
+    type: "registry:block",
+    dependencies: ["zod", "html-to-image", "@marsidev/react-turnstile", "lucide-react"],
+    registryDependencies: [
+      "button",
+      "checkbox",
+      "collapsible",
+      "dialog",
+      "native-select",
+      "sheet",
+      "tabs",
+      "textarea",
+    ],
+    files: [
+      {
+        path: "blocks/report-issue/components/report-issue/report-issue.tsx",
+        type: "registry:component",
+        target: "components/report-issue/report-issue.tsx",
+      },
+      {
+        path: "blocks/report-issue/components/report-issue/my-reports.tsx",
+        type: "registry:component",
+        target: "components/report-issue/my-reports.tsx",
+      },
+      {
+        path: "blocks/report-issue/components/report-issue/dictionary.ts",
+        type: "registry:component",
+        target: "components/report-issue/dictionary.ts",
+      },
+      {
+        path: "blocks/report-issue/components/report-issue/screenshot.ts",
+        type: "registry:component",
+        target: "components/report-issue/screenshot.ts",
+      },
+      {
+        path: "blocks/report-issue/components/report-issue/voice.ts",
+        type: "registry:component",
+        target: "components/report-issue/voice.ts",
+      },
+      {
+        path: "blocks/report-issue/components/report-issue/index.ts",
+        type: "registry:component",
+        target: "components/report-issue/index.ts",
+      },
+      {
+        path: "blocks/report-issue/lib/report-client/schema.ts",
+        type: "registry:lib",
+        target: "lib/report-client/schema.ts",
+      },
+      {
+        path: "blocks/report-issue/lib/report-client/payload.ts",
+        type: "registry:lib",
+        target: "lib/report-client/payload.ts",
+      },
+      {
+        path: "blocks/report-issue/lib/report-client/console-buffer.ts",
+        type: "registry:lib",
+        target: "lib/report-client/console-buffer.ts",
+      },
+      {
+        path: "blocks/report-issue/lib/report-client/config.ts",
+        type: "registry:lib",
+        target: "lib/report-client/config.ts",
+      },
+      {
+        path: "blocks/report-issue/lib/report-client/proxy.ts",
+        type: "registry:lib",
+        target: "lib/report-client/proxy.ts",
+      },
+      {
+        path: "blocks/report-issue/lib/report-client/actions.ts",
+        type: "registry:lib",
+        target: "lib/report-client/actions.ts",
+      },
+      {
+        path: "blocks/report-issue/lib/report-client/routes.ts",
+        type: "registry:lib",
+        target: "lib/report-client/routes.ts",
+      },
+      {
+        path: "blocks/report-issue/lib/report-client/upload-client.ts",
+        type: "registry:lib",
+        target: "lib/report-client/upload-client.ts",
+      },
+      {
+        path: "blocks/report-issue/lib/report-client/report.config.ts",
+        type: "registry:lib",
+        target: "lib/report-client/report.config.ts",
+      },
+    ],
+    categories: ["feedback", "form"],
+  },
 ]

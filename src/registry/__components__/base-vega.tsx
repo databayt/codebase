@@ -44,14 +44,6 @@ export const Components: Record<string, any> = {
       ) || "metric"
     return { default: mod.default || mod[exportName] }
   }),
-  "report-issue": React.lazy(async () => {
-    const mod = await import("@/components/atom/report-issue")
-    const exportName =
-      Object.keys(mod).find(
-        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
-      ) || "report-issue"
-    return { default: mod.default || mod[exportName] }
-  }),
   "share": React.lazy(async () => {
     const mod = await import("@/components/atom/share")
     const exportName =
@@ -994,6 +986,14 @@ export const Components: Record<string, any> = {
       Object.keys(mod).find(
         (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
       ) || "blog-01"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "report-issue": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/report-issue/components/report-issue/report-issue")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "report-issue"
     return { default: mod.default || mod[exportName] }
   }),
 }
