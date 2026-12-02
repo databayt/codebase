@@ -40,7 +40,7 @@ import { useRender } from "@base-ui/react/use-render";
 import * as React from "react";
 import * as ReactDOM from "react-dom";
 import { useComposedRefs } from "@/components/tablecn/lib/compose-refs";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 type SortableRenderProp = useRender.RenderProp;
 

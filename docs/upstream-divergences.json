@@ -1,0 +1,117 @@
+[
+  {
+    "file": "src/components/template/header-01/page.tsx",
+    "reason": "1. Site chrome is ours: header-01 replaces upstream's site header. Upstream's shell is not adopted; only its internals are.",
+    "assert": { "type": "present", "pattern": "export" }
+  },
+  {
+    "file": "src/components/template/footer-01/page.tsx",
+    "reason": "1. Site chrome is ours: footer-01 replaces upstream's site footer.",
+    "assert": { "type": "present", "pattern": "export" }
+  },
+  {
+    "file": "src/components/atom/page-header.tsx",
+    "reason": "1. Site chrome is ours: the page heading is an atom, not upstream's PageHeader.",
+    "assert": { "type": "present", "pattern": "export" }
+  },
+  {
+    "file": "src/app/[lang]/(view)/view/[style]/[name]/page.tsx",
+    "reason": "2. i18n: the view route lives under [lang] so templates taking { dictionary, lang } render RTL on /ar.",
+    "assert": { "type": "present", "pattern": "params: Promise<\\{ lang: Locale" }
+  },
+  {
+    "file": "src/registry/bases/base/components/_registry.ts",
+    "reason": "3. Atoms stay in src/components/atom/ and install to components/atom/<name>.tsx (databayt hierarchy), via an explicit target.",
+    "assert": { "type": "present", "pattern": "path: \"components/atom/" }
+  },
+  {
+    "file": "src/registry/bases/base/blocks/cta-01/cta-01-dictionary.ts",
+    "reason": "4. Section templates ship an en/ar <name>-dictionary.ts with a unique basename (the CLI resolves cross-file imports by basename; a shared dictionary.ts cross-wires templates).",
+    "assert": { "type": "present", "pattern": "Record<\"en\" \\| \"ar\"" }
+  },
+  {
+    "file": "components.json",
+    "reason": "5. One style: base-vega only (upstream builds every base x style). rtl stays on.",
+    "assert": { "type": "present", "pattern": "\"style\": \"base-vega\"" }
+  },
+  {
+    "file": "components.json",
+    "reason": "5. rtl: true is how the CLI emits logical (start/end) classes on every add.",
+    "assert": { "type": "present", "pattern": "\"rtl\": true" }
+  },
+  {
+    "file": "src/registry/bases/base/blocks/_registry.ts",
+    "reason": "6. Our own references: @codebase/<atom> in registryDependencies for atoms a template uses.",
+    "assert": { "type": "present", "pattern": "\"@codebase/" }
+  },
+  {
+    "file": "src/components/ui/form.tsx",
+    "reason": "7. Kept ui extra: react-hook-form wrapper rebuilt on useRender (the base registry ships no form).",
+    "assert": { "type": "present", "pattern": "useRender" }
+  },
+  {
+    "file": "src/components/ui/badge.tsx",
+    "reason": "7. useRender wrappers carry \"use client\" (they render inside server components here).",
+    "assert": { "type": "present", "pattern": "^\"use client\"" }
+  },
+  {
+    "file": "src/components/ui/sonner.tsx",
+    "reason": "7. Kept ui extra: sonner (the base registry ships toast instead).",
+    "assert": { "type": "present", "pattern": "sonner" }
+  },
+  {
+    "file": "src/components/ui/faceted.tsx",
+    "reason": "7. Kept ui extra: faceted filter (not shadcn's).",
+    "assert": { "type": "present", "pattern": "." }
+  },
+  {
+    "file": "src/components/ui/sortable.tsx",
+    "reason": "7. Kept ui extra: sortable (not shadcn's).",
+    "assert": { "type": "present", "pattern": "." }
+  },
+  {
+    "file": "src/components/ui/custom-video-player.tsx",
+    "reason": "7. Kept ui extra: custom video player (not shadcn's).",
+    "assert": { "type": "present", "pattern": "." }
+  },
+  {
+    "file": "src/components/ui/international-demo.tsx",
+    "reason": "7. Kept ui extra: international demo (not shadcn's).",
+    "assert": { "type": "present", "pattern": "." }
+  },
+  {
+    "file": "src/components/ui/chart.tsx",
+    "reason": "7. chart.tsx is pinned to recharts 2 (upstream targets recharts 3 and TooltipValueType).",
+    "assert": { "type": "absent", "pattern": "TooltipValueType" }
+  },
+  {
+    "file": "package.json",
+    "reason": "7. recharts stays on 2.x while chart.tsx is pinned.",
+    "assert": { "type": "present", "pattern": "\"recharts\": \"2\\." }
+  },
+  {
+    "file": "src/components/ui/sheet.tsx",
+    "reason": "8. sheet RTL fix: `side` is a physical edge; the CLI's RTL pass flips the slide offset under rtl: and turns the border logical, so in Arabic a left sheet slid in from the right. No rtl: flips allowed. Re-check after every `shadcn add sheet -o`.",
+    "assert": { "type": "absent", "pattern": "rtl:" }
+  },
+  {
+    "file": "src/components/ui/sheet.tsx",
+    "reason": "8. sheet RTL fix: physical borders (border-r on the left sheet, border-l on the right), not logical border-e/border-s.",
+    "assert": { "type": "present", "pattern": "data-\\[side=left\\]:border-r" }
+  },
+  {
+    "file": "src/components/ui/sheet.tsx",
+    "reason": "8. sheet RTL fix: physical edge offsets (left-0 / right-0), not start-0 / end-0.",
+    "assert": { "type": "present", "pattern": "data-\\[side=left\\]:left-0" }
+  },
+  {
+    "file": "src/lib/utils.ts",
+    "reason": "9. cn comes from the `cn` package (shadcn 2026-09 migration); lib/utils re-exports it, never redefines clsx+twMerge.",
+    "assert": { "type": "present", "pattern": "export \\{ cn \\} from \"cn\"" }
+  },
+  {
+    "file": "src/lib/utils.ts",
+    "reason": "9. no local clsx/tailwind-merge cn implementation.",
+    "assert": { "type": "absent", "pattern": "twMerge" }
+  }
+]

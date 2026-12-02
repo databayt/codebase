@@ -44,6 +44,9 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "vendor",
+    "registry/history",
+    "services"
   ]
 }
