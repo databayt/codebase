@@ -1,0 +1,30 @@
+{
+  // databayt-report — one Worker for every app's "report an issue" (databayt/codebase#8).
+  // No secrets in this file. Set with `wrangler secret put`:
+  //   APPS                 JSON {appId:{keyHash,repo,origins[],captcha,teamEmails[]}}
+  //   GITHUB_TOKEN         the ONE token that files issues in every app repo
+  //   GITHUB_WEBHOOK_SECRET  HMAC secret of the org/repo webhook -> /v1/github/webhook
+  //   REPORT_IP_SALT       salt for the reporter ip hash
+  //   TURNSTILE_SECRET / TURNSTILE_SECRETS (optional JSON {appId:secret})
+  "name": "databayt-report",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // "routes": [{ "pattern": "report.databayt.org", "custom_domain": true }],
+
+  // Placeholders — create with `wrangler d1 create databayt-report` / `wrangler r2 bucket create databayt-report-uploads`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "databayt-report",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "databayt-report-uploads" }]
+
+  // Retry reports whose GitHub call failed (status "pending"):
+  // "triggers": { "crons": ["*/10 * * * *"] }
+}
