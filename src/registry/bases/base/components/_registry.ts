@@ -775,4 +775,176 @@ export const components: Registry["items"] = [
     ],
     categories: ["display", "layout"],
   },
+  {
+    name: "multi-select",
+    title: "Multi Select",
+    description: "Multi-select combobox with filtering, removable badges and a +N counter",
+    type: "registry:component",
+    registryDependencies: ["badge", "command"],
+    files: [
+      {
+        path: "components/atom/multi-select.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "auto-complete",
+    title: "Auto Complete",
+    description: "Text input with an animated, filterable suggestion list",
+    type: "registry:component",
+    dependencies: ["framer-motion"],
+    registryDependencies: ["command"],
+    files: [
+      {
+        path: "components/atom/auto-complete.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "hierarchical-select",
+    title: "Hierarchical Select",
+    description: "Stepped select where each choice narrows the next step's options",
+    type: "registry:component",
+    dependencies: ["framer-motion"],
+    registryDependencies: ["auto-complete"],
+    files: [
+      {
+        path: "components/atom/hierarchical-select.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "month-year-picker",
+    title: "Month Year Picker",
+    description: "Popover month grid with year navigation, locale-aware via Intl",
+    type: "registry:component",
+    registryDependencies: ["button", "popover"],
+    files: [
+      {
+        path: "components/atom/month-year-picker.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "month-year-range",
+    title: "Month Year Range",
+    description: "Popover with two month grids for picking a from/to period",
+    type: "registry:component",
+    registryDependencies: ["button", "popover"],
+    files: [
+      {
+        path: "components/atom/month-year-range.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "date-range",
+    title: "Date Range",
+    description: "Popover trigger with a two-month range calendar",
+    type: "registry:component",
+    dependencies: ["react-day-picker"],
+    registryDependencies: ["button", "calendar", "popover"],
+    files: [
+      {
+        path: "components/atom/date-range.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "expand-card",
+    title: "Expand Card",
+    description: "Cards that expand into a focused modal with shared-layout animation",
+    type: "registry:component",
+    dependencies: ["framer-motion"],
+    files: [
+      {
+        path: "components/atom/expand-card.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["card", "animation", "interactive"],
+  },
+  {
+    name: "card-article",
+    title: "Card Article",
+    description: "Article list with shared hover highlight and optional context-menu actions",
+    type: "registry:component",
+    dependencies: ["framer-motion"],
+    registryDependencies: ["context-menu"],
+    files: [
+      {
+        path: "components/atom/card-article.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["card", "display"],
+  },
+  {
+    name: "card-video",
+    title: "Card Video",
+    description: "Featured video plus hover-highlight grid of video cards",
+    type: "registry:component",
+    dependencies: ["framer-motion"],
+    files: [
+      {
+        path: "components/atom/card-video.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["card", "display"],
+  },
+  {
+    name: "typography",
+    title: "Typography",
+    description: "Heading, paragraph, quote, code and list styles from the shadcn typography scale",
+    type: "registry:component",
+    files: [
+      {
+        path: "components/atom/typography.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display"],
+  },
+  {
+    name: "confetti",
+    title: "Confetti",
+    description: "Confetti burst helper and a button that fires it",
+    type: "registry:component",
+    dependencies: ["canvas-confetti"],
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "components/atom/confetti.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["animation", "interactive"],
+  },
+  {
+    name: "github-button",
+    title: "Github Button",
+    description: "Icon link to a GitHub repository or profile",
+    type: "registry:component",
+    registryDependencies: ["button", "icons"],
+    files: [
+      {
+        path: "components/atom/github-button.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["navigation", "interactive"],
+  },
 ]

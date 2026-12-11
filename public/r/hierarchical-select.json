@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hierarchical-select",
+  "title": "Hierarchical Select",
+  "description": "Stepped select where each choice narrows the next step's options",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "registryDependencies": [
+    "auto-complete"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/hierarchical-select.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { AnimatePresence, motion } from \"framer-motion\"\nimport { ChevronLeftIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { AutoComplete, type AutoCompleteOption } from \"@/components/atom/auto-complete\"\n\nexport type HierarchicalSelectOption = AutoCompleteOption\n\nexport type HierarchicalSelectStep = {\n  id: string\n  title: string\n  placeholder?: string\n  emptyMessage?: string\n  /** Options for this step, derived from the selections of earlier steps. */\n  getOptions: (previous: Record<string, HierarchicalSelectOption>) => HierarchicalSelectOption[]\n}\n\nexport interface HierarchicalSelectProps {\n  steps: HierarchicalSelectStep[]\n  onComplete?: (selections: Record<string, HierarchicalSelectOption>) => void\n  /** Delay (ms) between picking an option and moving to the next step. */\n  transitionDelay?: number\n  backLabel?: string\n  className?: string\n}\n\n/** Stepped select: each choice narrows the options of the next step. */\nexport function HierarchicalSelect({\n  steps,\n  onComplete,\n  transitionDelay = 300,\n  backLabel = \"Back\",\n  className,\n}: HierarchicalSelectProps) {\n  const [index, setIndex] = React.useState(0)\n  const [selections, setSelections] = React.useState<Record<string, HierarchicalSelectOption>>({})\n  const step = steps[index]\n\n  const options = React.useMemo(() => step?.getOptions(selections) ?? [], [step, selections])\n\n  const handleSelect = (option: HierarchicalSelectOption) => {\n    if (!step) return\n    const next = { ...selections, [step.id]: option }\n    setSelections(next)\n    if (index < steps.length - 1) {\n      setTimeout(() => setIndex((i) => i + 1), transitionDelay)\n    } else {\n      onComplete?.(next)\n    }\n  }\n\n  if (!step) return null\n\n  return (\n    <div className={cn(\"relative h-16 w-full\", className)}>\n      <AnimatePresence mode=\"wait\">\n        <motion.div\n          key={step.id}\n          initial={{ opacity: 0, y: 10 }}\n          animate={{ opacity: 1, y: 0 }}\n          exit={{ opacity: 0, y: -10 }}\n          transition={{ duration: 0.3, ease: \"easeInOut\" }}\n          className=\"absolute inset-0 flex flex-col gap-1\"\n        >\n          <div className=\"flex items-center gap-1\">\n            {index > 0 && (\n              <button\n                type=\"button\"\n                aria-label={backLabel}\n                onClick={() => setIndex((i) => i - 1)}\n                className=\"rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground\"\n              >\n                <ChevronLeftIcon className=\"size-3.5 rtl:rotate-180\" />\n              </button>\n            )}\n            <span className=\"text-sm font-medium\">{step.title}</span>\n          </div>\n          <AutoComplete\n            options={options}\n            value={selections[step.id]}\n            onValueChange={handleSelect}\n            placeholder={step.placeholder}\n            emptyMessage={step.emptyMessage}\n            autoFocus={index > 0}\n          />\n        </motion.div>\n      </AnimatePresence>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/hierarchical-select.tsx"
+    }
+  ],
+  "categories": [
+    "form",
+    "interactive"
+  ],
+  "type": "registry:component"
+}

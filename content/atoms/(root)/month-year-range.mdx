@@ -1,0 +1,49 @@
+---
+title: Month Year Range
+description: Popover with two month grids for picking a from/to period
+component: true
+---
+
+<ComponentPreview name="month-year-range-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/month-year-range
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="month-year-range" title="components/atom/month-year-range.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MonthYearRangePicker } from "@/components/atom/month-year-range"
+```
+
+```tsx
+<MonthYearRangePicker value={range} onValueChange={setRange} locale="ar" />
+```

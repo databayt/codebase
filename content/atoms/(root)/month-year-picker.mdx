@@ -1,0 +1,49 @@
+---
+title: Month Year Picker
+description: Popover month grid with year navigation, locale-aware via Intl
+component: true
+---
+
+<ComponentPreview name="month-year-picker-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/month-year-picker
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="month-year-picker" title="components/atom/month-year-picker.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MonthYearPicker } from "@/components/atom/month-year-picker"
+```
+
+```tsx
+<MonthYearPicker value={date} onValueChange={setDate} locale="ar" maxDate={new Date()} />
+```

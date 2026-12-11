@@ -2243,4 +2243,278 @@ export const blocks: Registry["items"] = [
     ],
     categories: ["feedback", "form"],
   },
+  {
+    name: "hero-09",
+    title: "Hero 09",
+    description:
+      "Centered full-height hero: a pill link, large headline, lead paragraph and two calls to action.",
+    type: "registry:block",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "blocks/hero-09/page.tsx",
+        type: "registry:page",
+        target: "app/hero-09/page.tsx",
+      },
+      {
+        path: "blocks/hero-09/components/hero-09.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/hero-09/hero-09-dictionary.ts",
+        type: "registry:file",
+        target: "app/hero-09/hero-09-dictionary.ts",
+      },
+    ],
+    categories: ["hero"],
+    meta: {
+      iframeHeight: "700px",
+    },
+  },
+  {
+    name: "event-01",
+    title: "Event 01",
+    description:
+      "Event section with a glowing header, live countdown to the headline event and a row of date cards.",
+    type: "registry:block",
+    registryDependencies: [],
+    files: [
+      {
+        path: "blocks/event-01/page.tsx",
+        type: "registry:page",
+        target: "app/event-01/page.tsx",
+      },
+      {
+        path: "blocks/event-01/components/event-01.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/event-01/components/event-01-countdown.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/event-01/event-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/event-01/event-01-dictionary.ts",
+      },
+    ],
+    categories: ["features"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "timeline-01",
+    title: "Timeline 01",
+    description:
+      "Scroll-driven timeline: pinned year markers, a progress rail that fills as you scroll, and optional image galleries.",
+    type: "registry:block",
+    dependencies: ["motion"],
+    registryDependencies: [],
+    files: [
+      {
+        path: "blocks/timeline-01/page.tsx",
+        type: "registry:page",
+        target: "app/timeline-01/page.tsx",
+      },
+      {
+        path: "blocks/timeline-01/components/timeline-01.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/timeline-01/timeline-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/timeline-01/timeline-01-dictionary.ts",
+      },
+    ],
+    categories: ["how-it-works"],
+    meta: {
+      iframeHeight: "1400px",
+    },
+  },
+  {
+    name: "testimonials-04",
+    title: "Testimonials 04",
+    description:
+      "Stacked-photo testimonials with a straightening active card, word-by-word quote reveal and previous/next controls.",
+    type: "registry:block",
+    dependencies: ["motion"],
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "blocks/testimonials-04/page.tsx",
+        type: "registry:page",
+        target: "app/testimonials-04/page.tsx",
+      },
+      {
+        path: "blocks/testimonials-04/components/testimonials-04.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/testimonials-04/testimonials-04-dictionary.ts",
+        type: "registry:file",
+        target: "app/testimonials-04/testimonials-04-dictionary.ts",
+      },
+    ],
+    categories: ["testimonials"],
+    meta: {
+      iframeHeight: "760px",
+    },
+  },
+  {
+    name: "contact-02",
+    title: "Contact 02",
+    description:
+      "Contact page with a selectable office map, people cards, newsletter sign-up and social links.",
+    type: "registry:block",
+    registryDependencies: ["avatar", "button", "card", "input"],
+    files: [
+      {
+        path: "blocks/contact-02/page.tsx",
+        type: "registry:page",
+        target: "app/contact-02/page.tsx",
+      },
+      {
+        path: "blocks/contact-02/components/contact-02.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/contact-02/contact-02-dictionary.ts",
+        type: "registry:file",
+        target: "app/contact-02/contact-02-dictionary.ts",
+      },
+    ],
+    categories: ["contact"],
+    meta: {
+      iframeHeight: "1900px",
+    },
+  },
+  {
+    name: "carousel-01",
+    title: "Carousel 01",
+    description:
+      "Centered slide carousel with tilted, dimmed neighbours, pointer parallax on the active slide and previous/next controls.",
+    type: "registry:block",
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "blocks/carousel-01/page.tsx",
+        type: "registry:page",
+        target: "app/carousel-01/page.tsx",
+      },
+      {
+        path: "blocks/carousel-01/components/carousel-01.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/carousel-01/carousel-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/carousel-01/carousel-01-dictionary.ts",
+      },
+    ],
+    categories: ["features"],
+    meta: {
+      iframeHeight: "900px",
+    },
+  },
+  {
+    name: "videos-01",
+    title: "Videos 01",
+    description:
+      "Video section: a grid of featured video cards and a compact list of more videos.",
+    type: "registry:block",
+    registryDependencies: [],
+    files: [
+      {
+        path: "blocks/videos-01/page.tsx",
+        type: "registry:page",
+        target: "app/videos-01/page.tsx",
+      },
+      {
+        path: "blocks/videos-01/components/videos-01.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/videos-01/components/videos-01-card.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/videos-01/videos-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/videos-01/videos-01-dictionary.ts",
+      },
+    ],
+    categories: ["blog"],
+    meta: {
+      iframeHeight: "1500px",
+    },
+  },
+  {
+    name: "articles-01",
+    title: "Articles 01",
+    description:
+      "Read-only article section: featured article cards and a list of recent articles with thumbnails and bylines.",
+    type: "registry:block",
+    registryDependencies: [],
+    files: [
+      {
+        path: "blocks/articles-01/page.tsx",
+        type: "registry:page",
+        target: "app/articles-01/page.tsx",
+      },
+      {
+        path: "blocks/articles-01/components/articles-01.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/articles-01/components/articles-01-card.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/articles-01/articles-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/articles-01/articles-01-dictionary.ts",
+      },
+    ],
+    categories: ["blog"],
+    meta: {
+      iframeHeight: "1500px",
+    },
+  },
+  {
+    name: "header-07",
+    title: "Header 07",
+    description:
+      "Platform header: brand, main navigation, optional action, theme switcher and a menu sheet on small screens.",
+    type: "registry:block",
+    registryDependencies: ["button", "sheet"],
+    files: [
+      {
+        path: "blocks/header-07/page.tsx",
+        type: "registry:page",
+        target: "app/header-07/page.tsx",
+      },
+      {
+        path: "blocks/header-07/components/header-07.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/header-07/components/header-07-mobile-nav.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/header-07/components/header-07-mode-switcher.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/header-07/header-07-dictionary.ts",
+        type: "registry:file",
+        target: "app/header-07/header-07-dictionary.ts",
+      },
+    ],
+    categories: ["header"],
+    meta: {
+      iframeHeight: "600px",
+    },
+  },
 ]

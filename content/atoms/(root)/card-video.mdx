@@ -1,0 +1,49 @@
+---
+title: Card Video
+description: Featured video plus hover-highlight grid of video cards
+component: true
+---
+
+<ComponentPreview name="card-video-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/card-video
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="card-video" title="components/atom/card-video.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { CardVideo } from "@/components/atom/card-video"
+```
+
+```tsx
+<CardVideo items={items} getHref={(item) => `/video/${item.link}`} />
+```

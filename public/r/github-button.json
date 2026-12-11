@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "github-button",
+  "title": "Github Button",
+  "description": "Icon link to a GitHub repository or profile",
+  "registryDependencies": [
+    "button",
+    "icons"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/github-button.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { buttonVariants } from \"@/components/ui/button\"\nimport { GitHub } from \"@/components/atom/icons\"\n\nexport interface GithubButtonProps extends Omit<React.ComponentProps<\"a\">, \"href\"> {\n  /** Repository or profile URL. */\n  url: string\n  /** Accessible name; also shown as text when `showLabel` is set. */\n  label?: string\n  showLabel?: boolean\n}\n\n/** Icon link to a GitHub repository or profile. */\nexport function GithubButton({\n  url,\n  label = \"GitHub\",\n  showLabel = false,\n  className,\n  ...props\n}: GithubButtonProps) {\n  return (\n    <a\n      href={url}\n      target=\"_blank\"\n      rel=\"noreferrer\"\n      aria-label={showLabel ? undefined : label}\n      className={cn(buttonVariants({ variant: \"outline\", size: showLabel ? \"default\" : \"icon\" }), className)}\n      {...props}\n    >\n      <GitHub className=\"size-4\" />\n      {showLabel && label}\n    </a>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/github-button.tsx"
+    }
+  ],
+  "categories": [
+    "navigation",
+    "interactive"
+  ],
+  "type": "registry:component"
+}

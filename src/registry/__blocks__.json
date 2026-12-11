@@ -533,5 +533,68 @@
       "feedback",
       "form"
     ]
+  },
+  {
+    "name": "hero-09",
+    "description": "Centered full-height hero: a pill link, large headline, lead paragraph and two calls to action.",
+    "categories": [
+      "hero"
+    ]
+  },
+  {
+    "name": "event-01",
+    "description": "Event section with a glowing header, live countdown to the headline event and a row of date cards.",
+    "categories": [
+      "features"
+    ]
+  },
+  {
+    "name": "timeline-01",
+    "description": "Scroll-driven timeline: pinned year markers, a progress rail that fills as you scroll, and optional image galleries.",
+    "categories": [
+      "how-it-works"
+    ]
+  },
+  {
+    "name": "testimonials-04",
+    "description": "Stacked-photo testimonials with a straightening active card, word-by-word quote reveal and previous/next controls.",
+    "categories": [
+      "testimonials"
+    ]
+  },
+  {
+    "name": "contact-02",
+    "description": "Contact page with a selectable office map, people cards, newsletter sign-up and social links.",
+    "categories": [
+      "contact"
+    ]
+  },
+  {
+    "name": "carousel-01",
+    "description": "Centered slide carousel with tilted, dimmed neighbours, pointer parallax on the active slide and previous/next controls.",
+    "categories": [
+      "features"
+    ]
+  },
+  {
+    "name": "videos-01",
+    "description": "Video section: a grid of featured video cards and a compact list of more videos.",
+    "categories": [
+      "blog"
+    ]
+  },
+  {
+    "name": "articles-01",
+    "description": "Read-only article section: featured article cards and a list of recent articles with thumbnails and bylines.",
+    "categories": [
+      "blog"
+    ]
+  },
+  {
+    "name": "header-07",
+    "description": "Platform header: brand, main navigation, optional action, theme switcher and a menu sheet on small screens.",
+    "categories": [
+      "header"
+    ]
   }
 ]

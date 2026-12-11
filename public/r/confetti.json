@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confetti",
+  "title": "Confetti",
+  "description": "Confetti burst helper and a button that fires it",
+  "dependencies": [
+    "canvas-confetti"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/confetti.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\n\ntype ConfettiOptions = Record<string, unknown>\ntype ConfettiFn = (options?: ConfettiOptions) => unknown\n\nexport type FireConfettiOptions = {\n  /** Total particles across all bursts. */\n  count?: number\n  /** Vertical launch origin, 0 (top) to 1 (bottom). */\n  originY?: number\n}\n\n/** Fire a five-burst confetti celebration. Loads canvas-confetti on demand. */\nexport async function fireConfetti({ count = 200, originY = 0.7 }: FireConfettiOptions = {}): Promise<void> {\n  // @ts-ignore -- typed by @types/canvas-confetti when installed\n  const mod = await import(\"canvas-confetti\")\n  const confetti = (mod.default ?? mod) as ConfettiFn\n\n  const fire = (ratio: number, opts: ConfettiOptions = {}) =>\n    confetti({ origin: { y: originY }, ...opts, particleCount: Math.floor(count * ratio) })\n\n  fire(0.25, { spread: 26, startVelocity: 55 })\n  fire(0.2, { spread: 60 })\n  fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 })\n  fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 })\n  fire(0.1, { spread: 120, startVelocity: 45 })\n}\n\nexport interface ConfettiButtonProps extends Omit<React.ComponentProps<typeof Button>, \"onClick\"> {\n  options?: FireConfettiOptions\n  onClick?: React.MouseEventHandler<HTMLButtonElement>\n}\n\n/** Button that fires confetti when clicked. */\nexport function ConfettiButton({ options, onClick, children = \"Celebrate\", ...props }: ConfettiButtonProps) {\n  return (\n    <Button\n      {...props}\n      onClick={(e) => {\n        void fireConfetti(options)\n        onClick?.(e)\n      }}\n    >\n      {children}\n    </Button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/confetti.tsx"
+    }
+  ],
+  "categories": [
+    "animation",
+    "interactive"
+  ],
+  "type": "registry:component"
+}

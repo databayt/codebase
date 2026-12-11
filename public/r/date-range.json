@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range",
+  "title": "Date Range",
+  "description": "Popover trigger with a two-month range calendar",
+  "dependencies": [
+    "react-day-picker"
+  ],
+  "registryDependencies": [
+    "button",
+    "calendar",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/date-range.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CalendarIcon } from \"lucide-react\"\nimport type { DateRange } from \"react-day-picker\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\n\nexport type { DateRange }\n\nexport interface DateRangePickerProps {\n  value?: DateRange\n  onValueChange?: (range: DateRange | undefined) => void\n  placeholder?: string\n  /** BCP 47 locale used to format the trigger label, e.g. \"en\" or \"ar\". */\n  locale?: string\n  numberOfMonths?: number\n  className?: string\n}\n\n/** Popover trigger plus a range Calendar; controlled via `value` or self-managed. */\nexport function DateRangePicker({\n  value,\n  onValueChange,\n  placeholder = \"Pick a date range\",\n  locale = \"en\",\n  numberOfMonths = 2,\n  className,\n}: DateRangePickerProps) {\n  const [internal, setInternal] = React.useState<DateRange | undefined>(value)\n  const date = value ?? internal\n  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: \"medium\" })\n\n  return (\n    <Popover>\n      <PopoverTrigger\n        render={\n          <Button\n            variant=\"outline\"\n            className={cn(\"w-full justify-start font-normal sm:w-72\", !date?.from && \"text-muted-foreground\", className)}\n          />\n        }\n      >\n        <CalendarIcon className=\"size-4\" />\n        {date?.from ? (\n          <span>\n            {fmt.format(date.from)}\n            {date.to && ` - ${fmt.format(date.to)}`}\n          </span>\n        ) : (\n          <span>{placeholder}</span>\n        )}\n      </PopoverTrigger>\n      <PopoverContent align=\"start\" className=\"w-auto p-0\">\n        <Calendar\n          mode=\"range\"\n          defaultMonth={date?.from}\n          selected={date}\n          onSelect={(next) => {\n            setInternal(next)\n            onValueChange?.(next)\n          }}\n          numberOfMonths={numberOfMonths}\n        />\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/date-range.tsx"
+    }
+  ],
+  "categories": [
+    "form",
+    "interactive"
+  ],
+  "type": "registry:component"
+}

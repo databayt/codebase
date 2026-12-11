@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-09",
+  "title": "Hero 09",
+  "description": "Centered full-height hero: a pill link, large headline, lead paragraph and two calls to action.",
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/registry/bases/base/blocks/hero-09/page.tsx",
+      "content": "import { Hero } from \"@/registry/bases/base/blocks/hero-09/components/hero-09\"\nimport { dictionary } from \"@/registry/bases/base/blocks/hero-09/hero-09-dictionary\"\n\nexport default async function Page({\n  params,\n}: {\n  params?: Promise<{ lang?: string }>\n}) {\n  const { lang } = (await params) ?? {}\n  const locale = lang === \"ar\" ? \"ar\" : \"en\"\n  return <Hero dictionary={dictionary[locale]} lang={locale} />\n}\n",
+      "type": "registry:page",
+      "target": "app/hero-09/page.tsx"
+    },
+    {
+      "path": "src/registry/bases/base/blocks/hero-09/components/hero-09.tsx",
+      "content": "import { ArrowUpRight } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\nexport type HeroDictionary = {\n  badge: { label: string; href: string }\n  title: string\n  lead: string\n  primary: { label: string; href: string }\n  secondary: { label: string; href: string }\n}\n\n/**\n * Centered, full-viewport hero: a pill link above a large headline, a short\n * lead paragraph and two calls to action.\n */\nexport function Hero({\n  dictionary,\n  lang,\n  className,\n}: {\n  dictionary: HeroDictionary\n  lang: \"en\" | \"ar\"\n  className?: string\n}) {\n  const dir = lang === \"ar\" ? \"rtl\" : \"ltr\"\n\n  return (\n    <section\n      dir={dir}\n      className={cn(\n        \"flex min-h-svh flex-col items-center justify-center px-4 py-16 text-center\",\n        className\n      )}\n    >\n      <div className=\"flex max-w-4xl flex-col items-center gap-6\">\n        <a\n          href={dictionary.badge.href}\n          className=\"inline-flex items-center gap-1.5 rounded-full bg-muted px-4 py-1.5 text-sm font-medium text-foreground outline-none transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50\"\n        >\n          {dictionary.badge.label}\n          <ArrowUpRight aria-hidden=\"true\" className=\"size-3.5 rtl:-scale-x-100\" />\n        </a>\n        <h1 className=\"font-heading text-4xl leading-tight font-bold text-balance md:text-7xl md:leading-[1.1]\">\n          {dictionary.title}\n        </h1>\n        <p className=\"max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg sm:leading-8\">\n          {dictionary.lead}\n        </p>\n        <div className=\"mt-2 flex flex-wrap items-center justify-center gap-3\">\n          <Button\n            size=\"lg\"\n            className=\"h-11 px-6 text-base\"\n            nativeButton={false}\n            render={<a href={dictionary.primary.href} />}\n          >\n            {dictionary.primary.label}\n          </Button>\n          <Button\n            variant=\"outline\"\n            size=\"lg\"\n            className=\"h-11 px-6 text-base\"\n            nativeButton={false}\n            render={<a href={dictionary.secondary.href} />}\n          >\n            {dictionary.secondary.label}\n          </Button>\n        </div>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/registry/bases/base/blocks/hero-09/hero-09-dictionary.ts",
+      "content": "import { type HeroDictionary } from \"@/registry/bases/base/blocks/hero-09/components/hero-09\"\n\nexport const dictionary: Record<\"en\" | \"ar\", HeroDictionary> = {\n  en: {\n    badge: { label: \"Community first\", href: \"#community\" },\n    title: \"Building something worth belonging to\",\n    lead: \"We are a community-led organization that brings people together around shared values, practical ideas and the patience to see them through. Join us and help shape what comes next.\",\n    primary: { label: \"Get involved\", href: \"#join\" },\n    secondary: { label: \"Learn more\", href: \"#about\" },\n  },\n  ar: {\n    badge: { label: \"المجتمع أولاً\", href: \"#community\" },\n    title: \"نبني ما يستحق أن ننتمي إليه\",\n    lead: \"نحن منظمة يقودها المجتمع، تجمع الناس حول قيم مشتركة وأفكار عملية وصبر على تحقيقها. انضم إلينا وشارك في صناعة ما هو قادم.\",\n    primary: { label: \"شارك معنا\", href: \"#join\" },\n    secondary: { label: \"اعرف أكثر\", href: \"#about\" },\n  },\n}\n",
+      "type": "registry:file",
+      "target": "app/hero-09/hero-09-dictionary.ts"
+    }
+  ],
+  "meta": {
+    "iframeHeight": "700px"
+  },
+  "categories": [
+    "hero"
+  ],
+  "type": "registry:block"
+}

@@ -40,6 +40,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "announcement-demo",
       "filePath": "src/examples/base/announcement-demo.tsx"
     },
+    "auto-complete-demo": {
+      "name": "auto-complete-demo",
+      "filePath": "src/examples/base/auto-complete-demo.tsx"
+    },
     "button-group-demo": {
       "name": "button-group-demo",
       "filePath": "src/examples/base/button-group-demo.tsx"
@@ -47,6 +51,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "calendar-demo": {
       "name": "calendar-demo",
       "filePath": "src/examples/base/calendar-demo.tsx"
+    },
+    "card-article-demo": {
+      "name": "card-article-demo",
+      "filePath": "src/examples/base/card-article-demo.tsx"
     },
     "card-demo": {
       "name": "card-demo",
@@ -60,6 +68,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "card-hover-effect-demo",
       "filePath": "src/examples/base/card-hover-effect-demo.tsx"
     },
+    "card-video-demo": {
+      "name": "card-video-demo",
+      "filePath": "src/examples/base/card-video-demo.tsx"
+    },
     "cards-metric-demo": {
       "name": "cards-metric-demo",
       "filePath": "src/examples/base/cards-metric-demo.tsx"
@@ -71,6 +83,14 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "combobox-demo": {
       "name": "combobox-demo",
       "filePath": "src/examples/base/combobox-demo.tsx"
+    },
+    "confetti-demo": {
+      "name": "confetti-demo",
+      "filePath": "src/examples/base/confetti-demo.tsx"
+    },
+    "date-range-demo": {
+      "name": "date-range-demo",
+      "filePath": "src/examples/base/date-range-demo.tsx"
     },
     "direction-demo": {
       "name": "direction-demo",
@@ -84,6 +104,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "expand-button-demo",
       "filePath": "src/examples/base/expand-button-demo.tsx"
     },
+    "expand-card-demo": {
+      "name": "expand-card-demo",
+      "filePath": "src/examples/base/expand-card-demo.tsx"
+    },
     "faceted-demo": {
       "name": "faceted-demo",
       "filePath": "src/examples/base/faceted-demo.tsx"
@@ -96,6 +120,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "form-field-demo",
       "filePath": "src/examples/base/form-field-demo.tsx"
     },
+    "github-button-demo": {
+      "name": "github-button-demo",
+      "filePath": "src/examples/base/github-button-demo.tsx"
+    },
     "gradient-animation-demo": {
       "name": "gradient-animation-demo",
       "filePath": "src/examples/base/gradient-animation-demo.tsx"
@@ -103,6 +131,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "header-section-demo": {
       "name": "header-section-demo",
       "filePath": "src/examples/base/header-section-demo.tsx"
+    },
+    "hierarchical-select-demo": {
+      "name": "hierarchical-select-demo",
+      "filePath": "src/examples/base/hierarchical-select-demo.tsx"
     },
     "icons-demo": {
       "name": "icons-demo",
@@ -139,6 +171,18 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "modal-system-demo": {
       "name": "modal-system-demo",
       "filePath": "src/examples/base/modal-system-demo.tsx"
+    },
+    "month-year-picker-demo": {
+      "name": "month-year-picker-demo",
+      "filePath": "src/examples/base/month-year-picker-demo.tsx"
+    },
+    "month-year-range-demo": {
+      "name": "month-year-range-demo",
+      "filePath": "src/examples/base/month-year-range-demo.tsx"
+    },
+    "multi-select-demo": {
+      "name": "multi-select-demo",
+      "filePath": "src/examples/base/multi-select-demo.tsx"
     },
     "native-select-demo": {
       "name": "native-select-demo",
@@ -219,6 +263,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "two-buttons-demo": {
       "name": "two-buttons-demo",
       "filePath": "src/examples/base/two-buttons-demo.tsx"
+    },
+    "typography-demo": {
+      "name": "typography-demo",
+      "filePath": "src/examples/base/typography-demo.tsx"
     },
     "user-info-card-demo": {
       "name": "user-info-card-demo",

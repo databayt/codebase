@@ -59,6 +59,18 @@
     "chat-primitives",
     "combobox",
     "direction",
-    "native-select"
+    "native-select",
+    "auto-complete",
+    "card-article",
+    "card-video",
+    "confetti",
+    "date-range",
+    "expand-card",
+    "github-button",
+    "hierarchical-select",
+    "month-year-picker",
+    "month-year-range",
+    "multi-select",
+    "typography"
   ]
 }

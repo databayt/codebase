@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "month-year-picker",
+  "title": "Month Year Picker",
+  "description": "Popover month grid with year navigation, locale-aware via Intl",
+  "registryDependencies": [
+    "button",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/month-year-picker.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CalendarIcon, ChevronLeftIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\n\nexport interface MonthYearPickerProps {\n  value?: Date\n  onValueChange?: (date: Date) => void\n  placeholder?: string\n  /** BCP 47 locale used for month names, e.g. \"en\" or \"ar\". */\n  locale?: string\n  /** Latest selectable month. Defaults to no limit. */\n  maxDate?: Date\n  /** Earliest selectable month. Defaults to no limit. */\n  minDate?: Date\n  previousYearLabel?: string\n  nextYearLabel?: string\n  className?: string\n}\n\nfunction monthNames(locale: string) {\n  const fmt = new Intl.DateTimeFormat(locale, { month: \"short\" })\n  return Array.from({ length: 12 }, (_, m) => fmt.format(new Date(2000, m, 1)))\n}\n\n/** Popover grid for picking a month and year. Emits the first day of the month. */\nexport function MonthYearPicker({\n  value,\n  onValueChange,\n  placeholder = \"Pick month and year\",\n  locale = \"en\",\n  maxDate,\n  minDate,\n  previousYearLabel = \"Previous year\",\n  nextYearLabel = \"Next year\",\n  className,\n}: MonthYearPickerProps) {\n  const [year, setYear] = React.useState(value?.getFullYear() ?? new Date().getFullYear())\n  const months = React.useMemo(() => monthNames(locale), [locale])\n  const label = value\n    ? new Intl.DateTimeFormat(locale, { month: \"long\", year: \"numeric\" }).format(value)\n    : null\n\n  const isDisabled = (m: number) => {\n    const key = year * 12 + m\n    if (maxDate && key > maxDate.getFullYear() * 12 + maxDate.getMonth()) return true\n    if (minDate && key < minDate.getFullYear() * 12 + minDate.getMonth()) return true\n    return false\n  }\n\n  const canNext = !maxDate || year < maxDate.getFullYear()\n  const canPrev = !minDate || year > minDate.getFullYear()\n\n  return (\n    <Popover>\n      <PopoverTrigger\n        render={\n          <Button\n            variant=\"outline\"\n            className={cn(\"w-full justify-start font-normal\", !value && \"text-muted-foreground\", className)}\n          />\n        }\n      >\n        <CalendarIcon className=\"size-4\" />\n        {label ?? <span>{placeholder}</span>}\n      </PopoverTrigger>\n      <PopoverContent align=\"start\" className=\"w-64 gap-3 p-3\">\n        <div className=\"flex items-center justify-between\">\n          <Button\n            variant=\"outline\"\n            size=\"icon-sm\"\n            aria-label={previousYearLabel}\n            disabled={!canPrev}\n            onClick={() => setYear((y) => y - 1)}\n          >\n            <ChevronLeftIcon className=\"rtl:rotate-180\" />\n          </Button>\n          <span className=\"text-sm font-medium tabular-nums\">{year}</span>\n          <Button\n            variant=\"outline\"\n            size=\"icon-sm\"\n            aria-label={nextYearLabel}\n            disabled={!canNext}\n            onClick={() => setYear((y) => y + 1)}\n          >\n            <ChevronLeftIcon className=\"rotate-180 rtl:rotate-0\" />\n          </Button>\n        </div>\n        <div className=\"grid grid-cols-3 gap-2\">\n          {months.map((name, m) => {\n            const selected = value?.getFullYear() === year && value.getMonth() === m\n            return (\n              <Button\n                key={m}\n                variant={selected ? \"secondary\" : \"ghost\"}\n                size=\"sm\"\n                disabled={isDisabled(m)}\n                aria-pressed={selected}\n                onClick={() => onValueChange?.(new Date(year, m, 1))}\n              >\n                {name}\n              </Button>\n            )\n          })}\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/month-year-picker.tsx"
+    }
+  ],
+  "categories": [
+    "form",
+    "interactive"
+  ],
+  "type": "registry:component"
+}

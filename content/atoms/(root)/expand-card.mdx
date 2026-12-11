@@ -1,0 +1,49 @@
+---
+title: Expand Card
+description: Cards that expand into a focused modal with shared-layout animation
+component: true
+---
+
+<ComponentPreview name="expand-card-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/expand-card
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="expand-card" title="components/atom/expand-card.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ExpandCard } from "@/components/atom/expand-card"
+```
+
+```tsx
+<ExpandCard items={[{ title, description, src, ctaText, ctaLink, content }]} />
+```

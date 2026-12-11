@@ -1,0 +1,51 @@
+---
+title: Typography
+description: Heading, paragraph, quote, code and list styles from the shadcn typography scale
+component: true
+---
+
+<ComponentPreview name="typography-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/typography
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="typography" title="components/atom/typography.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { H1, H2, P, Lead, Blockquote } from "@/components/atom/typography"
+```
+
+```tsx
+<H1>Title</H1>
+<Lead>Intro</Lead>
+<P>Body</P>
+```

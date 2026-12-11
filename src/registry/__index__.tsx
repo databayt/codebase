@@ -1044,6 +1044,243 @@ export const Index: Record<string, Record<string, any>> = {
         "layout"
       ]
     },
+    "multi-select": {
+      "name": "multi-select",
+      "title": "Multi Select",
+      "description": "Multi-select combobox with filtering, removable badges and a +N counter",
+      "type": "registry:component",
+      "registryDependencies": [
+        "badge",
+        "command"
+      ],
+      "files": [
+        {
+          "path": "src/components/atom/multi-select.tsx",
+          "type": "registry:component",
+          "target": "components/atom/multi-select.tsx"
+        }
+      ],
+      "categories": [
+        "form",
+        "interactive"
+      ]
+    },
+    "auto-complete": {
+      "name": "auto-complete",
+      "title": "Auto Complete",
+      "description": "Text input with an animated, filterable suggestion list",
+      "type": "registry:component",
+      "registryDependencies": [
+        "command"
+      ],
+      "files": [
+        {
+          "path": "src/components/atom/auto-complete.tsx",
+          "type": "registry:component",
+          "target": "components/atom/auto-complete.tsx"
+        }
+      ],
+      "categories": [
+        "form",
+        "interactive"
+      ]
+    },
+    "hierarchical-select": {
+      "name": "hierarchical-select",
+      "title": "Hierarchical Select",
+      "description": "Stepped select where each choice narrows the next step's options",
+      "type": "registry:component",
+      "registryDependencies": [
+        "auto-complete"
+      ],
+      "files": [
+        {
+          "path": "src/components/atom/hierarchical-select.tsx",
+          "type": "registry:component",
+          "target": "components/atom/hierarchical-select.tsx"
+        }
+      ],
+      "categories": [
+        "form",
+        "interactive"
+      ]
+    },
+    "month-year-picker": {
+      "name": "month-year-picker",
+      "title": "Month Year Picker",
+      "description": "Popover month grid with year navigation, locale-aware via Intl",
+      "type": "registry:component",
+      "registryDependencies": [
+        "button",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/atom/month-year-picker.tsx",
+          "type": "registry:component",
+          "target": "components/atom/month-year-picker.tsx"
+        }
+      ],
+      "categories": [
+        "form",
+        "interactive"
+      ]
+    },
+    "month-year-range": {
+      "name": "month-year-range",
+      "title": "Month Year Range",
+      "description": "Popover with two month grids for picking a from/to period",
+      "type": "registry:component",
+      "registryDependencies": [
+        "button",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/atom/month-year-range.tsx",
+          "type": "registry:component",
+          "target": "components/atom/month-year-range.tsx"
+        }
+      ],
+      "categories": [
+        "form",
+        "interactive"
+      ]
+    },
+    "date-range": {
+      "name": "date-range",
+      "title": "Date Range",
+      "description": "Popover trigger with a two-month range calendar",
+      "type": "registry:component",
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/atom/date-range.tsx",
+          "type": "registry:component",
+          "target": "components/atom/date-range.tsx"
+        }
+      ],
+      "categories": [
+        "form",
+        "interactive"
+      ]
+    },
+    "expand-card": {
+      "name": "expand-card",
+      "title": "Expand Card",
+      "description": "Cards that expand into a focused modal with shared-layout animation",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "src/components/atom/expand-card.tsx",
+          "type": "registry:component",
+          "target": "components/atom/expand-card.tsx"
+        }
+      ],
+      "categories": [
+        "card",
+        "animation",
+        "interactive"
+      ]
+    },
+    "card-article": {
+      "name": "card-article",
+      "title": "Card Article",
+      "description": "Article list with shared hover highlight and optional context-menu actions",
+      "type": "registry:component",
+      "registryDependencies": [
+        "context-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/atom/card-article.tsx",
+          "type": "registry:component",
+          "target": "components/atom/card-article.tsx"
+        }
+      ],
+      "categories": [
+        "card",
+        "display"
+      ]
+    },
+    "card-video": {
+      "name": "card-video",
+      "title": "Card Video",
+      "description": "Featured video plus hover-highlight grid of video cards",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "src/components/atom/card-video.tsx",
+          "type": "registry:component",
+          "target": "components/atom/card-video.tsx"
+        }
+      ],
+      "categories": [
+        "card",
+        "display"
+      ]
+    },
+    "typography": {
+      "name": "typography",
+      "title": "Typography",
+      "description": "Heading, paragraph, quote, code and list styles from the shadcn typography scale",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "src/components/atom/typography.tsx",
+          "type": "registry:component",
+          "target": "components/atom/typography.tsx"
+        }
+      ],
+      "categories": [
+        "display"
+      ]
+    },
+    "confetti": {
+      "name": "confetti",
+      "title": "Confetti",
+      "description": "Confetti burst helper and a button that fires it",
+      "type": "registry:component",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/atom/confetti.tsx",
+          "type": "registry:component",
+          "target": "components/atom/confetti.tsx"
+        }
+      ],
+      "categories": [
+        "animation",
+        "interactive"
+      ]
+    },
+    "github-button": {
+      "name": "github-button",
+      "title": "Github Button",
+      "description": "Icon link to a GitHub repository or profile",
+      "type": "registry:component",
+      "registryDependencies": [
+        "button",
+        "icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/atom/github-button.tsx",
+          "type": "registry:component",
+          "target": "components/atom/github-button.tsx"
+        }
+      ],
+      "categories": [
+        "navigation",
+        "interactive"
+      ]
+    },
     "dashboard-01": {
       "name": "dashboard-01",
       "title": "Dashboard 01",
@@ -3546,6 +3783,301 @@ export const Index: Record<string, Record<string, any>> = {
         "feedback",
         "form"
       ]
+    },
+    "hero-09": {
+      "name": "hero-09",
+      "title": "Hero 09",
+      "description": "Centered full-height hero: a pill link, large headline, lead paragraph and two calls to action.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/hero-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-09/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/hero-09/components/hero-09.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/hero-09/hero-09-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/hero-09/hero-09-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "hero"
+      ],
+      "meta": {
+        "iframeHeight": "700px"
+      }
+    },
+    "event-01": {
+      "name": "event-01",
+      "title": "Event 01",
+      "description": "Event section with a glowing header, live countdown to the headline event and a row of date cards.",
+      "type": "registry:block",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/event-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/event-01/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-01/components/event-01.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-01/components/event-01-countdown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-01/event-01-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/event-01/event-01-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "features"
+      ],
+      "meta": {
+        "iframeHeight": "1000px"
+      }
+    },
+    "timeline-01": {
+      "name": "timeline-01",
+      "title": "Timeline 01",
+      "description": "Scroll-driven timeline: pinned year markers, a progress rail that fills as you scroll, and optional image galleries.",
+      "type": "registry:block",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/timeline-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/timeline-01/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/timeline-01/components/timeline-01.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/timeline-01/timeline-01-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/timeline-01/timeline-01-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "how-it-works"
+      ],
+      "meta": {
+        "iframeHeight": "1400px"
+      }
+    },
+    "testimonials-04": {
+      "name": "testimonials-04",
+      "title": "Testimonials 04",
+      "description": "Stacked-photo testimonials with a straightening active card, word-by-word quote reveal and previous/next controls.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/testimonials-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonials-04/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/testimonials-04/components/testimonials-04.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/testimonials-04/testimonials-04-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/testimonials-04/testimonials-04-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "testimonials"
+      ],
+      "meta": {
+        "iframeHeight": "760px"
+      }
+    },
+    "contact-02": {
+      "name": "contact-02",
+      "title": "Contact 02",
+      "description": "Contact page with a selectable office map, people cards, newsletter sign-up and social links.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/contact-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-02/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/contact-02/components/contact-02.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/contact-02/contact-02-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/contact-02/contact-02-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "contact"
+      ],
+      "meta": {
+        "iframeHeight": "1900px"
+      }
+    },
+    "carousel-01": {
+      "name": "carousel-01",
+      "title": "Carousel 01",
+      "description": "Centered slide carousel with tilted, dimmed neighbours, pointer parallax on the active slide and previous/next controls.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/carousel-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/carousel-01/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/carousel-01/components/carousel-01.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/carousel-01/carousel-01-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/carousel-01/carousel-01-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "features"
+      ],
+      "meta": {
+        "iframeHeight": "900px"
+      }
+    },
+    "videos-01": {
+      "name": "videos-01",
+      "title": "Videos 01",
+      "description": "Video section: a grid of featured video cards and a compact list of more videos.",
+      "type": "registry:block",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/videos-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/videos-01/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/videos-01/components/videos-01.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/videos-01/components/videos-01-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/videos-01/videos-01-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/videos-01/videos-01-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "blog"
+      ],
+      "meta": {
+        "iframeHeight": "1500px"
+      }
+    },
+    "articles-01": {
+      "name": "articles-01",
+      "title": "Articles 01",
+      "description": "Read-only article section: featured article cards and a list of recent articles with thumbnails and bylines.",
+      "type": "registry:block",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/articles-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/articles-01/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/articles-01/components/articles-01.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/articles-01/components/articles-01-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/articles-01/articles-01-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/articles-01/articles-01-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "blog"
+      ],
+      "meta": {
+        "iframeHeight": "1500px"
+      }
+    },
+    "header-07": {
+      "name": "header-07",
+      "title": "Header 07",
+      "description": "Platform header: brand, main navigation, optional action, theme switcher and a menu sheet on small screens.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/header-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/header-07/page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/header-07/components/header-07.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/header-07/components/header-07-mobile-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/header-07/components/header-07-mode-switcher.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/header-07/header-07-dictionary.ts",
+          "type": "registry:file",
+          "target": "app/header-07/header-07-dictionary.ts"
+        }
+      ],
+      "categories": [
+        "header"
+      ],
+      "meta": {
+        "iframeHeight": "600px"
+      }
     }
   }
 }

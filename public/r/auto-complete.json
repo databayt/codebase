@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auto-complete",
+  "title": "Auto Complete",
+  "description": "Text input with an animated, filterable suggestion list",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "registryDependencies": [
+    "command"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/auto-complete.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Command as CommandPrimitive } from \"cmdk\"\nimport { AnimatePresence, motion } from \"framer-motion\"\nimport { Loader2Icon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Command, CommandGroup, CommandItem, CommandList } from \"@/components/ui/command\"\n\nexport type AutoCompleteOption = {\n  value: string\n  label: string\n}\n\nexport interface AutoCompleteProps {\n  options: AutoCompleteOption[]\n  value?: AutoCompleteOption\n  onValueChange?: (value: AutoCompleteOption) => void\n  placeholder?: string\n  emptyMessage?: string\n  isLoading?: boolean\n  disabled?: boolean\n  /** Open the list as soon as the input mounts (used by stepped flows). */\n  autoFocus?: boolean\n  maxDropdownHeight?: number\n  className?: string\n}\n\n/** Text input with an animated, filterable suggestion list. */\nexport function AutoComplete({\n  options,\n  value,\n  onValueChange,\n  placeholder,\n  emptyMessage = \"No results.\",\n  isLoading = false,\n  disabled,\n  autoFocus,\n  maxDropdownHeight = 200,\n  className,\n}: AutoCompleteProps) {\n  const inputRef = React.useRef<HTMLInputElement>(null)\n  const [open, setOpen] = React.useState(false)\n  const [query, setQuery] = React.useState(value?.label ?? \"\")\n\n  React.useEffect(() => {\n    setQuery(value?.label ?? \"\")\n  }, [value])\n\n  React.useEffect(() => {\n    if (autoFocus) inputRef.current?.focus()\n  }, [autoFocus])\n\n  const select = (option: AutoCompleteOption) => {\n    setQuery(option.label)\n    setOpen(false)\n    onValueChange?.(option)\n    inputRef.current?.blur()\n  }\n\n  return (\n    <Command shouldFilter className={cn(\"relative size-auto overflow-visible bg-transparent p-0\", className)}>\n      <div className=\"flex h-9 items-center gap-2 rounded-md border border-input px-3 text-sm transition-colors focus-within:ring-1 focus-within:ring-ring\">\n        <CommandPrimitive.Input\n          ref={inputRef}\n          value={query}\n          onValueChange={isLoading ? undefined : setQuery}\n          onFocus={() => setOpen(true)}\n          onBlur={() => {\n            setOpen(false)\n            setQuery(value?.label ?? \"\")\n          }}\n          disabled={disabled}\n          placeholder={placeholder}\n          className=\"w-full bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\"\n        />\n        {isLoading && <Loader2Icon className=\"size-4 animate-spin text-muted-foreground\" />}\n      </div>\n\n      <AnimatePresence>\n        {open && !disabled && (\n          <motion.div\n            initial={{ opacity: 0, y: -5, scale: 0.98 }}\n            animate={{ opacity: 1, y: 0, scale: 1 }}\n            exit={{ opacity: 0, y: -5, scale: 0.98 }}\n            transition={{ duration: 0.15 }}\n            className=\"absolute inset-x-0 top-full z-50 mt-1 origin-top rounded-md border bg-popover py-1 text-popover-foreground shadow-md\"\n          >\n            <CommandList style={{ maxHeight: maxDropdownHeight }}>\n              {options.length === 0 ? (\n                <div className=\"py-6 text-center text-sm text-muted-foreground\">{emptyMessage}</div>\n              ) : (\n                <CommandGroup>\n                  {options.map((option) => (\n                    <CommandItem\n                      key={option.value}\n                      value={option.label}\n                      onMouseDown={(e) => e.preventDefault()}\n                      onSelect={() => select(option)}\n                    >\n                      {option.label}\n                    </CommandItem>\n                  ))}\n                </CommandGroup>\n              )}\n            </CommandList>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </Command>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/auto-complete.tsx"
+    }
+  ],
+  "categories": [
+    "form",
+    "interactive"
+  ],
+  "type": "registry:component"
+}
