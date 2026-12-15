@@ -41,6 +41,19 @@ describe("app key auth", () => {
   });
 });
 
+describe("the visitor behind an app's server", () => {
+  it("is the forwarded address, so two visitors of one school do not share a limit", async () => {
+    const env = await makeEnv();
+    const from = (ip: string) => hw({ "cf-connecting-ip": "203.0.113.9", "x-forwarded-for": ip });
+    await post(env, { description: goodBug }, from("198.51.100.1"));
+    await post(env, { description: goodBug }, from("198.51.100.2"));
+    await post(env, { description: goodBug }, from("198.51.100.2, 203.0.113.9"));
+    const keys = (env as any).db.raw.prepare("SELECT reporter_key FROM rejects UNION ALL SELECT reporter_key FROM reports").all().map((r: any) => r.reporter_key);
+    expect(new Set(keys).size).toBe(2);
+    expect(keys).toHaveLength(2); // the third is the second visitor again, so it is a repeat and not a new report
+  });
+});
+
 describe("origin check", () => {
   it("a browser Origin outside the app's list is 403; none (Android) and allowed ones pass", async () => {
     const env = await makeEnv();

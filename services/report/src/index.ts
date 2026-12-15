@@ -66,7 +66,9 @@ export default {
         if (!ownsKey(auth.appId, r?.screenshotKey) || !ownsKey(auth.appId, r?.voiceKey) || !evidence.every((k) => ownsKey(auth.appId, k))) {
           return json({ error: "unknown upload key" }, 400, h);
         }
-        const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "0.0.0.0";
+        // The caller holds the app key, so it is the app's server: cf-connecting-ip is that server, and every visitor of the
+        // app would share one rate limit. The visitor is the address the server forwards.
+        const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("cf-connecting-ip") || "0.0.0.0";
         const result = await runReport({ env }, auth.appId, auth.app, raw, ip);
         return json(result, 200, h);
       }
