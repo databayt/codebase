@@ -9,6 +9,7 @@
  */
 import { z } from "zod";
 import * as db from "./db";
+import { handleLoop } from "./loop";
 import { sha256Hex, timingSafeEqual } from "./security";
 import { scrubText } from "./text";
 import type { Env } from "./types";
@@ -52,11 +53,14 @@ async function one(env: Env, ref: string) {
 
 /** null = not a judge route, so the caller goes on. */
 export async function handleJudge(req: Request, env: Env, url: URL, path: string): Promise<Response | null> {
+  const loop = /^\/v1\/(?:loop|claims)(?:\/|$)/.test(path);
   const m = path.match(/^\/v1\/(?:(queue)|reports\/(rp[0-9a-z]{10})(?:\/(decision)|\/evidence\/(\d))?)$/);
-  if (!m) return null;
+  if (!m && !loop) return null;
   const given = req.headers.get("authorization")?.match(/^Bearer (\S+)$/)?.[1] ?? "";
   const ok = timingSafeEqual(await sha256Hex(given), (env.JUDGE_KEY_HASH ?? "").toLowerCase());
   if (!env.JUDGE_KEY_HASH || !given || !ok) return json({ error: "invalid judge credentials" }, 401);
+
+  if (!m) return (await handleLoop(req, env, path)) ?? json({ error: "not found" }, 404);
 
   const [, queue, ref, decision, nth] = m;
   if (queue && req.method === "GET") {
@@ -71,11 +75,11 @@ export async function handleJudge(req: Request, env: Env, url: URL, path: string
     const d = decisionSchema.safeParse(await req.json().catch(() => null));
     if (!d.success) return json({ error: "invalid", issues: d.error.issues.map((i) => i.path.join(".")) }, 422);
     const { verdict, by, proof, ...why } = d.data;
-    // a person's decision stands: the judge never overrides it
+    // the judge decides a report once: a person's decision stands, and of two machines the first one wins
     const changed = await db.decide(env.DB, ref!, {
       verdict: verdict === "undo" ? null : verdict, by, proof, json: JSON.stringify({ ...why, reasonEn: scrubText(why.reasonEn ?? ""), reasonAr: scrubText(why.reasonAr ?? "") }),
     });
-    if (!changed) return json({ error: "already decided by a person" }, 409);
+    if (!changed) return json({ error: "already decided" }, 409);
     const now = (await one(env, ref!))!;
     return json(summary(now.row, now.reporters));
   }

@@ -111,7 +111,7 @@ export async function queue(db: D1Database, after: number, waiting: boolean, lim
   return rows.results;
 }
 
-/** Records a decision. The judge ("auto") never replaces a person's: then nothing changes and the answer is false. */
+/** Records a decision. The judge ("auto") only decides a report that has no decision: otherwise nothing changes and the answer is false. */
 export async function decide(
   db: D1Database, ref: string, d: { verdict: string | null; by: string; proof?: Proof; json: string },
 ): Promise<boolean> {
@@ -119,7 +119,7 @@ export async function decide(
   const res = await db
     .prepare(
       `UPDATE reports SET verdict = ?, decided_by = ?, decided_at = ?, decision_json = ?, proof = COALESCE(?, proof), updated_at = ?
-       WHERE ref = ? AND (? <> 'auto' OR decided_by IS NULL OR decided_by = 'auto')`,
+       WHERE ref = ? AND (? <> 'auto' OR verdict IS NULL)`,
     )
     .bind(d.verdict, d.by, t, d.json, d.proof ?? null, t, ref, d.by)
     .run();

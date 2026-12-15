@@ -59,7 +59,10 @@ Streams to R2, so a recording fits: images 10 MB, audio 20 MB, video 95 MB (Clou
 - `GET /v1/queue?after=<unix>&waiting=1` — reports by last change, oldest first; repeats are counted in `reporters`, not listed. `waiting` = not decided.
 - `GET /v1/reports/:ref` — the words, the metadata, the decision. `GET /v1/reports/:ref/evidence/:n` — a file.
 - `POST /v1/reports/:ref/decision` `{verdict: reject|support|take|hold|undo, by: "auto"|<login>, kind?, confidence?, proof?, reasonEn?, reasonAr?}`.
-  A person's decision is never replaced by `auto` (409). The service stores the decision; Kun edits the issue.
+  `auto` only decides a report that has no decision (409): a person's stands, and of two machines the first one wins.
+  The service stores the decision; Kun edits the issue.
+- `GET /v1/loop`, `POST /v1/loop/{config,pause,work}`, `POST /v1/claims[/release]` — what the machines share: one config, one
+  pause, who holds a report and how far each fix is (`src/loop.ts`). A claim runs out by itself, so a dead machine holds nothing.
 
 ### POST /v1/github/webhook
 `X-Hub-Signature-256` HMAC (secret `GITHUB_WEBHOOK_SECRET`). Subscribe to **Issues** and **Issue comments**.

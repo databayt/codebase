@@ -177,6 +177,7 @@ describe("the judge's routes", () => {
     expect(r.input.issueBody).toBeUndefined();
     const d = await (await judge(env, `/v1/reports/${ref}/decision`, { verdict: "support", by: "auto", kind: "support", confidence: 8, reasonEn: "Call 0912345678" })).json() as any;
     expect(d).toMatchObject({ verdict: "support", decidedBy: "auto", decision: { confidence: 8, reasonEn: "Call [phone]" } });
+    expect((await judge(env, `/v1/reports/${ref}/decision`, { verdict: "reject", by: "auto" })).status).toBe(409); // another machine, a moment later
     expect((await (await judge(env, "/v1/queue?waiting=1")).json() as any).reports).toHaveLength(0);
     expect((await (await judge(env, "/v1/queue")).json() as any).reports).toHaveLength(1);
   });
