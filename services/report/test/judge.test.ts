@@ -187,7 +187,9 @@ describe("the judge's routes", () => {
     const decide = (b: object) => judge(env, `/v1/reports/${ref}/decision`, b);
     expect((await decide({ verdict: "take", by: "abdout" })).status).toBe(200);
     expect((await decide({ verdict: "reject", by: "auto" })).status).toBe(409);
-    expect((await decide({ verdict: "undo", by: "abdout" })).status).toBe(200);
+    // the labels of the take and of the fixer have moved it on by now
+    await env.DB.prepare("UPDATE reports SET status = 'in-progress' WHERE ref = ?").bind(ref).run();
+    expect((await (await decide({ verdict: "undo", by: "abdout" })).json() as any).status).toBe("open");
     expect((await (await judge(env, "/v1/queue?waiting=1")).json() as any).reports).toHaveLength(1);
     expect((await decide({ verdict: "burn", by: "auto" })).status).toBe(422);
     expect((await judge(env, "/v1/reports/rp0000000000")).status).toBe(404);

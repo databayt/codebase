@@ -118,10 +118,12 @@ export async function decide(
   const t = nowSec();
   const res = await db
     .prepare(
-      `UPDATE reports SET verdict = ?, decided_by = ?, decided_at = ?, decision_json = ?, proof = COALESCE(?, proof), updated_at = ?
+      // an undo opens the report again: a take had moved it on, and the judge only looks at open ones
+      `UPDATE reports SET verdict = ?, decided_by = ?, decided_at = ?, decision_json = ?, proof = COALESCE(?, proof), updated_at = ?,
+         status = CASE WHEN ? = 1 AND status IN ('triaged','in-progress') THEN 'open' ELSE status END
        WHERE ref = ? AND (? <> 'auto' OR verdict IS NULL)`,
     )
-    .bind(d.verdict, d.by, t, d.json, d.proof ?? null, t, ref, d.by)
+    .bind(d.verdict, d.by, t, d.json, d.proof ?? null, t, d.verdict === null ? 1 : 0, ref, d.by)
     .run();
   return (res.meta?.changes ?? 0) > 0;
 }
