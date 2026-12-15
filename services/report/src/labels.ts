@@ -36,6 +36,8 @@ export function colorFor(name: string): string {
   if (name.startsWith("kind:")) return "5319e7";
   if (name.startsWith("app:")) return "ededed";
   if (name.startsWith("type:")) return "5319e7";
+  const priority = { P0: "b60205", P1: "d93f0b", P2: "fbca04", P3: "0e8a16" }[name];
+  if (priority) return priority;
   const known = Object.values(REPORT_LABELS).find((l) => l.name === name);
   return known?.color ?? "ededed";
 }
@@ -63,6 +65,7 @@ export interface LabelArgs {
   /** support only */
   tier?: 1 | 2;
   supportLogin?: string;
+  priority?: string;
 }
 
 /**
@@ -84,6 +87,7 @@ export function labelsFor(a: LabelArgs): string[] {
   }
   if (a.language === "ar") out.push(REPORT_LABELS.langAr.name);
   else if (a.language === "en") out.push(REPORT_LABELS.langEn.name);
+  if (a.priority) out.push(a.priority);
   out.push(`kind:${a.kind}`, `app:${a.app}`);
   return [...new Set(out)];
 }

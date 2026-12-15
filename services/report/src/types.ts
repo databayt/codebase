@@ -1,3 +1,5 @@
+import type { ReportContext } from "./context";
+
 /** Shared types. The wire contract (API v1) is documented in README.md and is additive-only. */
 
 export type Kind = "support" | "bug" | "feature";
@@ -19,7 +21,7 @@ export interface AppConfig {
   teamEmails: string[];
   /** Optional extras (additive). */
   teamDomains?: string[];
-  /** Signed-in reporters on these page hosts count as team (hogwarts demo tenants). */
+  /** Demo schools: anyone can sign in there, so a report from one is not from a real school. (Until 2026-12-15 this made its users team.) */
   teamHosts?: string[];
   /** tenantId -> short slug used in the support case id (`<slug>/<ref>`), e.g. cuid -> "alabidae". */
   tenants?: Record<string, string>;
@@ -39,6 +41,10 @@ export interface Env {
   GITHUB_TOKEN: string;
   GITHUB_WEBHOOK_SECRET?: string;
   REPORT_IP_SALT?: string;
+  /** sha256 hex of the judge's key. Unset = the judge's routes do not exist. */
+  JUDGE_KEY_HASH?: string;
+  /** HMAC secret of the upload tickets. Unset = no tickets. */
+  UPLOAD_TICKET_SECRET?: string;
   TURNSTILE_SECRET?: string;
   /** JSON {appId: secret} — wins over TURNSTILE_SECRET. */
   TURNSTILE_SECRETS?: string;
@@ -79,6 +85,9 @@ export interface ReportInput {
   consoleErrors: string[];
   screenshotKey?: string;
   voiceKey?: string;
+  /** Uploads by key, any kind, at most LIMITS.maxEvidence. */
+  evidence: string[];
+  context?: ReportContext;
   turnstileToken?: string;
 }
 

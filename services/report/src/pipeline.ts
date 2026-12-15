@@ -6,19 +6,21 @@
  * (D1 `rejects`) with its reason. A GitHub outage never loses a report: it is stored `pending` and
  * the cron retry files it.
  */
-import { classifyKind } from "./classify";
+import { classifyKind, SHARED_TOPICS } from "./classify";
 import { buildBody, buildTitle, corroborationComment } from "./content";
 import * as db from "./db";
 import { findDuplicate } from "./dedup";
+import { proofOf, signatureOf } from "./failure";
 import { runPureFilters } from "./filters";
-import { addLabels, createIssue, postComment, type FetchLike, type GhCtx } from "./github";
+import { impactOf, priorityOf, type PriorityFacts } from "./priority";
+import { addLabels, removeLabel, createIssue, postComment, type FetchLike, type GhCtx } from "./github";
 import { LIMITS } from "./limits";
 import { captchaVerdict } from "./captcha";
 import { labelsFor, REPORT_LABELS } from "./labels";
 import { reportBodySchema, toInput, type ReportBody } from "./schema";
 import { computeScore } from "./score";
 import { hashIp, newRef } from "./security";
-import { scrubText } from "./text";
+import { gibberishReason, scrubText } from "./text";
 import { ruleTriage } from "./triage";
 import type { AppConfig, Bucket, Env, Kind, ReportResult, Reporter, Triager } from "./types";
 
@@ -32,23 +34,28 @@ export class InvalidBody extends Error {
   constructor(public issues: Array<{ path: string; message: string }>) { super("invalid body"); }
 }
 
-function detectTeam(app: AppConfig, r: { email?: string; role?: string; kind: string }, pageUrl: string): boolean {
+function detectTeam(app: AppConfig, r: { email?: string; role?: string; kind: string }, demo: boolean): boolean {
   if (r.kind !== "authenticated") return false;
   if ((r.role ?? "").toUpperCase() === "DEVELOPER") return true;
   const email = r.email?.trim().toLowerCase();
   if (email) {
     if ((app.teamEmails ?? []).some((e) => e.trim().toLowerCase() === email)) return true;
-    if ((app.teamDomains ?? []).some((d) => email.endsWith(d.trim().toLowerCase().replace(/^(?!@)/, "@")))) return true;
+    // the demo school's public logins carry our own domain
+    if (!demo && (app.teamDomains ?? []).some((d) => email.endsWith(d.trim().toLowerCase().replace(/^(?!@)/, "@")))) return true;
   }
-  try {
-    const host = new URL(pageUrl).hostname.toLowerCase();
-    if ((app.teamHosts ?? []).some((h) => h.trim().toLowerCase() === host)) return true;
-  } catch { /* no page url */ }
   return false;
 }
 
+/** A demo school is open to anyone, so signing in there proves nothing and breaks nobody's day. */
+function isDemo(app: AppConfig, pageUrl: string): boolean {
+  try {
+    const host = new URL(pageUrl).hostname.toLowerCase();
+    return (app.teamHosts ?? []).some((h) => h.trim().toLowerCase() === host);
+  } catch { return false; }
+}
+
 export async function buildReporter(
-  env: Env, app: AppConfig, body: ReportBody, ip: string, pageUrl: string,
+  env: Env, app: AppConfig, body: ReportBody, ip: string,
 ): Promise<Reporter> {
   const rep = body.reporter ?? {};
   const authenticated = Boolean(rep.id);
@@ -60,7 +67,7 @@ export async function buildReporter(
     role,
     name: rep.name,
     email: rep.email,
-    isTeam: detectTeam(app, { email: rep.email, role, kind: authenticated ? "authenticated" : "anonymous" }, pageUrl),
+    isTeam: detectTeam(app, { email: rep.email, role, kind: authenticated ? "authenticated" : "anonymous" }, isDemo(app, body.pageUrl)),
     ipHash,
     emailVerified: Boolean(rep.email),
     accountAgeDays: 30,
@@ -75,16 +82,19 @@ function tenantSlug(app: AppConfig, tenantId?: string): string | undefined {
 }
 
 function isProdHost(pageUrl: string, app: AppConfig): boolean {
-  try {
-    const u = new URL(pageUrl);
-    if (/^(localhost|127\.|::1)/i.test(u.hostname)) return false;
-    return (app.origins ?? []).some((o) => {
+  try { return ownHost(app, new URL(pageUrl).hostname); } catch { return false; }
+}
+
+/** One of the app's own pages, by its origins. */
+function ownHost(app: AppConfig, hostname: string): boolean {
+  const u = { hostname: hostname.toLowerCase() };
+  if (/^(localhost|127\.|::1)/i.test(u.hostname)) return false;
+  return (app.origins ?? []).some((o) => {
       try {
         const host = new URL(o.replace("*.", "x.").replace(":*", "")).hostname;
         return o.includes("*.") ? u.hostname.endsWith(host.slice(1)) || u.hostname === host.slice(2) : u.hostname === host;
       } catch { return false; }
     });
-  } catch { return false; }
 }
 
 function ghCtx(deps: Deps): GhCtx {
@@ -109,7 +119,7 @@ export async function runReport(
   const body = parseBody(raw); // throws InvalidBody -> 422 (a contract error, not a spam verdict)
   const input = toInput(body);
   const ref = newRef();
-  const reporter = await buildReporter(deps.env, app, body, ip, input.pageUrl);
+  const reporter = await buildReporter(deps.env, app, body, ip);
   const identity = identityOf(reporter);
   const tenantId = input.tenantId;
   const slug = tenantSlug(app, tenantId);
@@ -127,7 +137,7 @@ export async function runReport(
   const cls = classifyKind(input.description, input.category);
   const kind: Kind = cls.kind;
 
-  const pure = runPureFilters(input.description, reporter, kind === "support");
+  const pure = runPureFilters(input.description, reporter, kind === "support", (h) => ownHost(app, h));
   if (pure) return reject(pure.code, pure.detail);
 
   // double-click / retry: hand back the first ref instead of a second issue
@@ -151,9 +161,12 @@ export async function runReport(
 
   // dedupe + corroboration
   const candidates = await db.dupCandidates(D, appId, kind, tenantId ?? null);
-  const dup = findDuplicate(scrubbedText, input.route, candidates);
+  const signature = signatureOf(input);
+  const dup = findDuplicate(scrubbedText, input.route, candidates, {
+    signature, topic: kind === "support" && SHARED_TOPICS.has(cls.topic) ? cls.topic : undefined,
+  });
   if (dup && dup.match.issueNumber != null) {
-    return corroborate(deps, { appId, app, repo, ref, reporter, identity, input, kind, scrubbedText, dup: dup.match, tenantId });
+    return corroborate(deps, { appId, app, repo, ref, reporter, identity, input, kind, scrubbedText, dup: dup.match, tenantId, topic: cls.topic });
   }
 
   // triage (rules by default; AI hook slots in here) -> score
@@ -166,12 +179,21 @@ export async function runReport(
   if (result.bucket === "silent-reject") return reject("score<30", `score ${result.score}`, result.score);
   const bucket = result.bucket as Exclude<Bucket, "silent-reject">;
 
+  const proof = proofOf(input);
+  const facts: PriorityFacts = {
+    kind, proof, severity: triage.severity, others: 0, role: reporter.role,
+    impact: impactOf(input.description, input.category, kind, triage.severity),
+    realSchool: isProdHost(input.pageUrl, app) && !isDemo(app, input.pageUrl),
+    hasEvidence: Boolean(input.screenshotKey || input.voiceKey || input.evidence.length),
+  };
+  const { points, priority } = priorityOf(facts);
+
   const title = buildTitle({ kind, category: input.category, topic: cls.topic, description: input.description, route: input.route });
   const tier: 1 | 2 = ["login", "mic-camera", "live-class", "accounts"].includes(cls.topic) ? 2 : 1;
   const createdAt = new Date().toISOString();
-  const issueBody = buildBody({ ref, app: appId, kind, topic: cls.topic, tenantSlug: slug, tenantId, input, reporter, triage, result, bucket, createdAt, tier });
+  const issueBody = buildBody({ ref, app: appId, kind, topic: cls.topic, tenantSlug: slug, tenantId, input, reporter, triage, result, bucket, createdAt, tier, proof, points, priority });
   const labels = labelsFor({
-    kind, app: appId, bucket, isTeam: reporter.isTeam, severity: triage.severity, language: triage.language, tier, supportLogin: app.supportLogin,
+    kind, app: appId, bucket, isTeam: reporter.isTeam, severity: triage.severity, language: triage.language, tier, supportLogin: app.supportLogin, priority,
   });
 
   const t = db.nowSec();
@@ -179,12 +201,13 @@ export async function runReport(
     ref, app: appId, repo, tenant: tenantId ?? null, reporter_id: reporter.id ?? null, reporter_key: identity, kind, bucket,
     score: result.score, title, status: "pending", issue_number: null, issue_url: null, dedup_of: null,
     category: input.category, route: input.route ?? null, text_key: scrubbedText.slice(0, 600),
-    created_at: t, updated_at: t,
+    created_at: t, updated_at: t, topic: cls.topic, signature: signature ?? null, proof, impact: facts.impact, points, priority,
     payload_json: JSON.stringify({
       ...input, description: scrubbedText, steps: input.steps && scrubText(input.steps), expected: input.expected && scrubText(input.expected),
       actual: input.actual && scrubText(input.actual), consoleErrors: input.consoleErrors.map(scrubText), turnstileToken: undefined,
       labels, issueBody, topic: cls.topic, reporterRole: reporter.role, isTeam: reporter.isTeam,
-    }).slice(0, 60000),
+      tenantSlug: slug, facts, gibberish: gibberishReason(input.description) != null,
+    }),
   };
   await db.insertReport(D, base);
 
@@ -211,7 +234,7 @@ async function corroborate(
   deps: Deps,
   a: {
     appId: string; app: AppConfig; repo: string; ref: string; reporter: Reporter; identity: string;
-    input: ReturnType<typeof toInput>; kind: Kind; scrubbedText: string; dup: { ref: string; issueNumber: number | null }; tenantId?: string;
+    input: ReturnType<typeof toInput>; kind: Kind; scrubbedText: string; dup: { ref: string; issueNumber: number | null }; tenantId?: string; topic: string;
   },
 ): Promise<ReportResult> {
   const D = deps.env.DB;
@@ -227,11 +250,16 @@ async function corroborate(
     kind: a.kind, bucket: existing?.bucket ?? "needs-human", score: existing?.score ?? 0, title: existing?.title ?? "",
     status: existing?.status ?? "open", issue_number: issueNumber, issue_url: existing?.issue_url ?? null, dedup_of: a.dup.ref,
     category: a.input.category, route: a.input.route ?? null, text_key: a.scrubbedText.slice(0, 600), created_at: t, updated_at: t,
-    payload_json: JSON.stringify({ description: a.scrubbedText, route: a.input.route, corroborates: a.dup.ref }),
+    topic: a.topic, signature: signatureOf(a.input) ?? null, proof: proofOf(a.input),
+    payload_json: JSON.stringify({
+      description: a.scrubbedText, route: a.input.route, pageUrl: a.input.pageUrl, context: a.input.context, evidence: a.input.evidence,
+      screenshotKey: a.input.screenshotKey, voiceKey: a.input.voiceKey, reporterRole: a.reporter.role, corroborates: a.dup.ref,
+    }),
   });
 
   const gh = ghCtx(deps);
-  await postComment(gh, a.repo, issueNumber, corroborationComment(a.input, a.reporter, count)).catch(() => {});
+  await postComment(gh, a.repo, issueNumber, corroborationComment(a.input, a.reporter, count, a.kind, a.ref)).catch(() => {});
+  if (existing) await raise(D, gh, existing, count - 1).catch((e) => console.warn("[report] raise failed", e));
   // 3 independent reporters: the original + 2 more -> verified (bug lane only; a support case stays a desk case)
   if (count >= 3 && a.kind !== "support") {
     await addLabels(gh, a.repo, issueNumber, [REPORT_LABELS.verified.name, REPORT_LABELS.corroborated.name]).catch(() => {});
@@ -240,6 +268,18 @@ async function corroborate(
     await addLabels(gh, a.repo, issueNumber, [REPORT_LABELS.corroborated.name]).catch(() => {});
   }
   return resultOf(a.ref, issueNumber, existing?.issue_url ?? null, existing?.bucket ?? "needs-human");
+}
+
+/** One more person hit it: the priority goes up, on the row and on the issue's label. It never goes down here. */
+async function raise(D: D1Database, gh: GhCtx, first: db.ReportRow, others: number): Promise<void> {
+  const facts = (JSON.parse(first.payload_json) as { facts?: PriorityFacts }).facts;
+  if (!facts || first.issue_number == null) return;
+  const next = priorityOf({ ...facts, others });
+  if (next.points <= (first.points ?? 0)) return;
+  await db.setPriorityByIssue(D, first.repo, first.issue_number, next.points, next.priority);
+  if (next.priority === first.priority) return;
+  await addLabels(gh, first.repo, first.issue_number, [next.priority]);
+  if (first.priority) await removeLabel(gh, first.repo, first.issue_number, first.priority);
 }
 
 /** Cron: file reports whose GitHub call failed. */

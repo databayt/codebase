@@ -7,7 +7,7 @@ import { limitsFor, LIMITS } from "./limits";
 import { gibberishReason, letterRatio, linkSpamReason, uniqueMeaningfulTokens } from "./text";
 import type { Reject, Reporter } from "./types";
 
-export function runPureFilters(description: string, reporter: Reporter, isSupport: boolean): Reject | null {
+export function runPureFilters(description: string, reporter: Reporter, isSupport: boolean, own?: (host: string) => boolean): Reject | null {
   const lim = limitsFor(reporter.kind, isSupport);
   const text = description.trim();
 
@@ -27,7 +27,7 @@ export function runPureFilters(description: string, reporter: Reporter, isSuppor
   }
   const g = gibberishReason(text);
   if (g) return { code: "HF7_gibberish", detail: g };
-  const spam = linkSpamReason(text);
+  const spam = linkSpamReason(text, own);
   if (spam) return { code: "HF11_link_spam", detail: spam };
   return null;
 }

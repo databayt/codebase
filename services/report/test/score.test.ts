@@ -50,7 +50,7 @@ describe("limits", () => {
 
 describe("schema", () => {
   it("rejects under the schema floor, accepts short signed-in text", () => {
-    expect(reportBodySchema.safeParse({ description: "too short" }).success).toBe(false);
+    expect(reportBodySchema.safeParse({ description: "short" }).success).toBe(false);
     expect(reportBodySchema.safeParse({ description: "قائمة الطلاب فارغة" }).success).toBe(true);
   });
   it("a malformed optional field never loses the report", () => {
@@ -69,10 +69,13 @@ describe("schema", () => {
 });
 
 describe("pure filters", () => {
-  it("HF1: anonymous under 30 chars is rejected, signed-in clears 10", () => {
+  it("HF1: anonymous under 30 chars is rejected, a signed-in two-word report passes", () => {
     expect(runPureFilters("this is too short ok", anon, false)?.code).toBe("HF1_too_short");
     expect(runPureFilters("this is too short ok", admin, false)).toBeNull();
-    expect(runPureFilters("short one", admin, false)?.code).toBe("HF1_too_short");
+    expect(runPureFilters("no subjects", admin, false)).toBeNull(); // hogwarts#121
+    expect(runPureFilters("hide job", admin, false)).toBeNull(); // hogwarts#242
+    expect(runPureFilters("test", admin, false)?.code).toBe("HF1_too_short");
+    expect(runPureFilters("test test", admin, false)?.code).toBe("HF6_few_tokens");
   });
   it("HF1: support text clears the support floor even anonymous", () => {
     expect(runPureFilters("ما قادر ادخل الحصه", anon, true)).toBeNull();

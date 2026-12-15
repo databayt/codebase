@@ -5,6 +5,8 @@
  * Buckets: <30 silent-reject · 30-54 low-confidence · 55-74 needs-human · >=75 verified-report.
  * Overrides: destructive -> needs-human; feature -> at most needs-human, at least low-confidence;
  *   question -> at most low-confidence; spam x0.2; team never below needs-human; critical hint & >=60 -> verified.
+ * The bucket is the old answer, kept for readers of the labels and the score block. Nothing is decided by it any more: the judge
+ *   reads kind, proof and priority (priority.ts). A low score hides only an anonymous report; a signed-in person is always filed.
  * Support (a person who cannot get in) is never silently dropped by score and never auto-fix: needs-human.
  */
 import type { Bucket, Kind, ReportInput, Reporter, ScoringBreakdown, ScoringResult, TriageResult } from "./types";
@@ -70,6 +72,7 @@ export function computeScore(input: ReportInput, ctx: ScoreContext): ScoringResu
     bucket = "verified-report";
   }
 
+  if (bucket === "silent-reject" && ctx.reporter.kind === "authenticated" && cls !== "spam") bucket = "low-confidence";
   if (ctx.kind === "support") bucket = "needs-human";
 
   return { score: total, breakdown, bucket };

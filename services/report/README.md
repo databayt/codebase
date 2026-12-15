@@ -2,11 +2,11 @@
 
 One Cloudflare Worker that files every app's "report an issue" as a GitHub issue (databayt/codebase#8).
 Replaces the six per-app copies (kun, hogwarts, mkan, space, seek, codebase): one token, one pipeline,
-one deploy updates web and Android at once. Not deployed; no resources created.
+one deploy updates web and Android at once. Live at report.databayt.org.
 
 ```
 POST /v1/reports  ->  schema -> reporter(+team) -> kind -> hard filters -> self-duplicate -> rate limit
-                      -> captcha -> dedupe/corroborate -> triage -> score -> bucket -> GitHub issue -> D1
+                      -> captcha -> group/corroborate -> triage -> proof + priority -> GitHub issue -> D1 -> Kun's judge
 ```
 
 ## API v1 (additive-only: fields are added, never removed or retyped; unknown fields are ignored)
@@ -16,7 +16,7 @@ app's `origins`; calls with no `Origin` (Android, server actions) skip that chec
 origin: 403. Both are loud on purpose, they are integration errors.
 
 ### POST /v1/reports
-Body (JSON). Only `description` is required (>= 10 chars); every optional field that is malformed is dropped, never an error.
+Body (JSON). Only `description` is required (>= 6 chars); every optional field that is malformed is dropped, never an error.
 
 | field | notes |
 |---|---|
@@ -30,24 +30,36 @@ Body (JSON). Only `description` is required (>= 10 chars); every optional field 
 | locale, dir, viewport (`WxH`), userAgent, appVersion, lockVersion | context |
 | consoleErrors | up to 10 strings x 300 chars |
 | screenshotKey, voiceKey | from `/v1/uploads`; must belong to the calling app |
+| evidence | up to 5 upload keys of any kind, from a ticket or `/v1/uploads` |
+| context | what the app knows by itself, all optional: `surface` (web pwa android ios desktop), `build`, `os`, `deviceModel`, `screen`, `pixelRatio`, `touch`, `online`, `connection`, `sincePageLoadSec`, `timeZone`, `lastPages[5]`, `failedRequests[5]` `{method, path, status, requestId}`, `digest` |
 | turnstileToken | anonymous reporters, per app policy |
 
 Response `200 {ref, status: "received" | "filed", issue?: {number, url}}`. The reporter always gets a `ref`. A reject
 (filter, rate limit, captcha, score < 30) is **never revealed**: it answers `received`, is stored in D1 `rejects`
 with its reason. `low-confidence` also answers `received` (and is hidden from `/mine` links) so the two cannot be told apart.
-`422 {error:"invalid", issues}` only for a body that violates the contract (description missing or < 10 chars).
+`422 {error:"invalid", issues}` only for a body that violates the contract (description missing or < 6 chars).
 A GitHub outage never loses a report: it is stored `pending` and the cron retry files it.
 
-Floors (mirror client-side): anonymous 30 chars / 5 tokens; signed-in 10 / 3; **support-kind** text 10 / 3 even anonymous
+Floors (mirror client-side): anonymous 30 chars / 5 tokens; signed-in 6 / 2; **support-kind** text 6 / 2 even anonymous
 (people who cannot sign in are anonymous by definition). Double-click within 60 s returns the first ref.
 
 ### POST /v1/uploads
 `multipart/form-data`, field `file`. png/jpeg/webp <= 2 MB, webm/m4a <= 3 MB; type is sniffed from magic bytes
 (the claimed content-type is not trusted). `201 {key}` with `key = uploads/<appId>/<yyyymmdd>/<random>.<ext>` in R2.
-Keys are private and appear in issues as a key, not a URL. (No presigned PUT: R2 presigning needs S3 credentials; multipart keeps it keyless.)
+Keys are private and appear in issues as a key, not a URL. 
+
+### POST /v1/uploads/ticket
+`{contentType, size}` -> `201 {url, key, expiresIn}`. The client PUTs the file to `url` with no key: the same shape as an S3 presign.
+Streams to R2, so a recording fits: images 10 MB, audio 20 MB, video 95 MB (Cloudflare refuses a body over 100 MB). One ticket, one file, 15 minutes.
 
 ### GET /v1/reports/mine?reporter=<id>
 `{reports:[{ref, title, status, kind, updatedAt, issueUrl?}]}`, scoped to the calling app, newest first, 50 max.
+
+### The judge (private: `Authorization: Bearer <judge key>`, never from a browser)
+- `GET /v1/queue?after=<unix>&waiting=1` — reports by last change, oldest first; repeats are counted in `reporters`, not listed. `waiting` = not decided.
+- `GET /v1/reports/:ref` — the words, the metadata, the decision. `GET /v1/reports/:ref/evidence/:n` — a file.
+- `POST /v1/reports/:ref/decision` `{verdict: reject|support|take|hold|undo, by: "auto"|<login>, kind?, confidence?, proof?, reasonEn?, reasonAr?}`.
+  A person's decision is never replaced by `auto` (409). The service stores the decision; Kun edits the issue.
 
 ### POST /v1/github/webhook
 `X-Hub-Signature-256` HMAC (secret `GITHUB_WEBHOOK_SECRET`). Subscribe to **Issues** and **Issue comments**.
@@ -63,7 +75,8 @@ email not recognised / cannot enter the class / account) | **bug** | **feature**
 
 Buckets (kun/hogwarts scoring, same weights): < 30 silent-reject (D1 only) · 30-54 low-confidence · 55-74 needs-human · >= 75 verified-report.
 Team never below needs-human; 3 independent reporters on one issue -> `verified-report` + `corroborated` (bug lane); support never auto-fix (always needs-human).
-Team = role DEVELOPER, email in `teamEmails`, email domain in `teamDomains`, or signed-in on a host in `teamHosts` (hogwarts demo tenants).
+Team = role DEVELOPER, email in `teamEmails`, or email domain in `teamDomains`. `teamHosts` are demo schools: open to anyone, so they never make a person team, and a report from one is not from a real school.
+The bucket is kept for old readers of the labels; nothing is decided by it. Only an anonymous report is dropped for a low score.
 
 | | bug / feature (the existing `report` lane) | support |
 |---|---|---|
@@ -83,15 +96,21 @@ Bodies are scrubbed: emails, phone-like numbers, codes after pin/otp/password/ر
 Label source of truth: `kun/src/lib/report/labels.ts` is mirrored in `src/labels.ts`. `scripts/bootstrap-report-labels.sh` named in the brief does not exist in
 databayt/codebase yet. Missing labels self-heal: a 422 on issue creation creates the labels, then retries once.
 
+## Proof, priority, grouping
+
+- **Proof**: `signal` when the app itself saw a failure (an error-page digest, a 5xx, a console error that is not browser noise), `reproduced` when the judge says so, else `none`.
+- **Priority** (`src/priority.ts`): impact (blocked 40, wrong data 30, other 20, visual 10) + 10 per extra person (max 30) + real school 15 + staff 10 + evidence 5 + proof 10. 85 = P0, 60 = P1, 35 = P2. A feature is P3. It rises when more people report.
+- **Grouping**: the same server failure, or near-identical words, or (support, 14 days, one school) the same shared-cause topic: live-class, timetable, app. Two lost passwords stay two cases. The second person's words are never posted on a support issue.
+
 ## Config
 
 `APPS` (secret, JSON): `{ "<appId>": { keyHash, repo, origins[], captcha: "required"|"optional", teamEmails[], teamDomains?, teamHosts?, tenants?, supportRepo?, supportLogin? } }`.
 `keyHash` = sha256 hex of the app key (`printf %s "$KEY" | shasum -a 256`). `origins`: `https://x.com`, `https://*.x.com` (also matches the apex), `http://localhost:*`.
-Other secrets: `GITHUB_TOKEN` (the one token), `GITHUB_WEBHOOK_SECRET`, `REPORT_IP_SALT`, optional `TURNSTILE_SECRET` / `TURNSTILE_SECRETS` (`{appId: secret}`).
+Other secrets: `JUDGE_KEY_HASH` (sha256 hex of the judge key), `UPLOAD_TICKET_SECRET`, `GITHUB_TOKEN` (the one token), `GITHUB_WEBHOOK_SECRET`, `REPORT_IP_SALT`, optional `TURNSTILE_SECRET` / `TURNSTILE_SECRETS` (`{appId: secret}`).
 The key of a browser-only app is visible in its bundle: for those the Origin check + Turnstile + rate limit are the guard; apps with a server (hogwarts server action,
 the mobile API route) should call from the server and keep the key secret.
 
-D1 (`migrations/0001_init.sql`): `reports`, `rejects`, `rate`, `corroborations`. Rate limits (fixed window in D1, no Durable Object): 5 per reporter / 10 min, 30 per app+tenant / hour.
+D1 (`migrations/`, apply with `npx wrangler d1 migrations apply databayt-report --remote` before a deploy that needs one): `reports`, `rejects`, `rate`, `corroborations`. Rate limits (fixed window in D1, no Durable Object): 5 per reporter / 10 min, 30 per app+tenant / hour.
 Triage is rules only (`src/triage.ts`); `Triager` in `src/types.ts` is the typed hook for an AI later (subscription-only rule: nothing calls a paid API).
 
 ## Develop
@@ -110,5 +129,5 @@ npx wrangler deploy --dry-run --outdir .wrangler/dry
 3. Turnstile: one widget/secret per app (`TURNSTILE_SECRETS`) is wired; creating the widgets and site keys per app is owed. kun is `required` and fails closed (stored `HF3_captcha`) until its secret exists.
 4. GitHub App token instead of a PAT, and a per-repo webhook (or org webhook) to `/v1/github/webhook`.
 5. Notifying reporters on a status change (push/WhatsApp) is not built: `/mine` is the pull side; the webhook handler is the place to add the push.
-6. Screenshot viewing: keys are private; a signed read route for the team is not built.
+6. Screenshot viewing: through the judge's evidence route, in Kun.
 7. `scripts/bootstrap-report-labels.sh` missing in codebase; this service creates labels lazily instead.

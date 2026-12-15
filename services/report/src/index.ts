@@ -2,6 +2,8 @@
 import { InvalidBody, retryPending, runReport } from "./pipeline";
 import * as db from "./db";
 import { anyOriginAllowed, authenticate, originAllowed, parseApps } from "./security";
+import { handleJudge } from "./judge";
+import { issueTicket, putWithTicket } from "./ticket";
 import { handleUpload, ownsKey } from "./uploads";
 import { handleWebhook } from "./webhook";
 import type { Env } from "./types";
@@ -17,7 +19,7 @@ function cors(req: Request, env: Env, appId?: string): Record<string, string> {
   return {
     "access-control-allow-origin": origin,
     "access-control-allow-headers": CORS_HEADERS,
-    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-methods": "GET, POST, PUT, OPTIONS",
     "access-control-max-age": "86400",
     vary: "origin",
   };
@@ -39,6 +41,15 @@ export default {
     // GitHub signs its own calls; no app key.
     if (path === "/v1/github/webhook" && req.method === "POST") return handleWebhook(req, env);
 
+    const put = path.match(/^\/v1\/uploads\/put\/(uploads\/[\w-]+\/\d{8}\/[0-9a-f]{24}\.\w{2,4})$/);
+    if (put && req.method === "PUT") {
+      const res = await putWithTicket(req, env, put[1]!, url.searchParams);
+      for (const [k, v] of Object.entries(cors(req, env))) res.headers.set(k, v);
+      return res;
+    }
+    const judged = path === "/v1/reports/mine" ? null : await handleJudge(req, env, url, path);
+    if (judged) return judged;
+
     if (!path.startsWith("/v1/")) return json({ error: "not found" }, 404);
 
     const apps = parseApps(env.APPS);
@@ -50,13 +61,20 @@ export default {
       if (path === "/v1/reports" && req.method === "POST") {
         let raw: unknown;
         try { raw = await req.json(); } catch { return json({ error: "invalid json" }, 400, h); }
-        const r = raw as { screenshotKey?: string; voiceKey?: string };
-        if (!ownsKey(auth.appId, r?.screenshotKey) || !ownsKey(auth.appId, r?.voiceKey)) {
+        const r = raw as { screenshotKey?: string; voiceKey?: string; evidence?: unknown };
+        const evidence = Array.isArray(r?.evidence) ? r.evidence.filter((k): k is string => typeof k === "string") : [];
+        if (!ownsKey(auth.appId, r?.screenshotKey) || !ownsKey(auth.appId, r?.voiceKey) || !evidence.every((k) => ownsKey(auth.appId, k))) {
           return json({ error: "unknown upload key" }, 400, h);
         }
         const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "0.0.0.0";
         const result = await runReport({ env }, auth.appId, auth.app, raw, ip);
         return json(result, 200, h);
+      }
+
+      if (path === "/v1/uploads/ticket" && req.method === "POST") {
+        const res = await issueTicket(req, env, auth.appId, url.origin);
+        for (const [k, v] of Object.entries(h)) res.headers.set(k, v);
+        return res;
       }
 
       if (path === "/v1/uploads" && req.method === "POST") {

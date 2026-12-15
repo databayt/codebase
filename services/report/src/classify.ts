@@ -36,7 +36,15 @@ const FEATURE: RegExp[] = [
   /اقترح|اقتراح|نرجو (?:ان )?(?:يتم )?(?:اضافه|توفير)|ياريت|يا ريت|اضافه (?:ميزه|خاصيه|خيار)|ممكن (?:تضيفوا|اضافه|تضيفون)|اريد ان (?:يكون|تضيفوا)/,
 ];
 
+/**
+ * Topics whose cases at one school usually share one cause (the class will not open for anyone), so several reports are one
+ * case. A lost password is never shared: two people who cannot log in are two cases.
+ */
+export const SHARED_TOPICS = new Set(["live-class", "timetable", "app"]);
+
 export const SUPPORT_TOPICS: Array<[string, RegExp]> = [
+  // before login: "cannot enter the class" is about the class, and "enter" is the login word in Arabic (hogwarts#572, #574)
+  ["live-class", /حصه|حصص|لايف|بث مباشر|\b(live class|lesson|meeting)\b|\b(?:enter|join)\b.{0,20}\bclass\b/],
   ["login", /دخول|كلمه السر|كلمه المرور|الرقم السري|رمز|\bpin\b|باسورد|تسجيل|كود|log ?in|sign ?in|password|otp|verification|بريد|ايميل|email/],
   ["mic-camera", /مايك|ميكرو|صوت|كاميرا|سماع|يسمع|\b(mic|microphone|camera|audio)\b/],
   ["live-class", /حصه|لايف|بث|الفصل|الدرس|اجتماع|\b(live|class|lesson|meeting)\b/],

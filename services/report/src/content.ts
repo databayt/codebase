@@ -1,5 +1,8 @@
 /** Issue title + body. Titles never carry raw gibberish; bodies never carry emails/phones/query strings. */
 import { gibberishReason, scrubText, letterRatio } from "./text";
+import { parseDevice } from "./device";
+import type { Proof } from "./failure";
+import type { Priority } from "./priority";
 import type { Bucket, Category, Kind, ReportInput, Reporter, ScoringResult, TriageResult } from "./types";
 
 const TITLE_MAX = 70;
@@ -49,12 +52,35 @@ export interface BodyArgs {
   createdAt: string;
   /** support: SLA tier. */
   tier?: 1 | 2;
+  proof?: Proof;
+  points?: number;
+  priority?: Priority;
 }
 
 function reporterLabel(r: Reporter): string {
   if (r.kind === "anonymous") return "anonymous";
   const who = `${r.role} (id:${(r.id ?? "?").slice(0, 8)}…)`;
   return r.isTeam ? `team · ${who}` : who;
+}
+
+const join = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(" · ");
+
+/** What the app knows about itself, the device and the moment, one clean line each. The raw user agent stays in the service. */
+export function contextLines(input: ReportInput): string[] {
+  const c = input.context ?? {};
+  const d = parseDevice(input.userAgent, { os: c.os, touch: c.touch, screen: c.screen ?? input.viewport });
+  const known = Boolean(input.userAgent || c.os || input.viewport || c.screen);
+  const rows: Array<[string, string]> = [
+    ["Client", join(c.surface && { web: "web", pwa: "installed web app", android: "Android app", ios: "iOS app", desktop: "desktop app" }[c.surface],
+      input.appVersion && `version ${input.appVersion}`, c.build && `build ${c.build.slice(0, 12)}`, input.lockVersion && `lock ${input.lockVersion}`)],
+    ["Device", known ? join(d.form, c.deviceModel, d.browser, d.os, input.viewport && `window ${input.viewport}`,
+      c.screen && `screen ${c.screen}${c.pixelRatio ? ` @${c.pixelRatio}` : ""}`, c.touch && "touch") : ""],
+    ["Language", join(input.locale, input.dir)],
+    ["State", join(c.online === false ? "offline" : c.online && "online", c.connection, c.sincePageLoadSec != null && `${c.sincePageLoadSec} s after the page loaded`, c.timeZone)],
+    ["Came from", (c.lastPages ?? []).map((p) => `\`${scrubText(p)}\``).join(" → ")],
+    ["Error digest", c.digest ? `\`${c.digest}\`` : ""],
+  ];
+  return rows.filter(([, v]) => v).map(([k, v]) => `- **${k}**: ${v.replace(/\n/g, " ")}`);
 }
 
 export function buildBody(a: BodyArgs): string {
@@ -86,13 +112,11 @@ export function buildBody(a: BodyArgs): string {
   lines.push(`- **Category**: ${input.category}`);
   lines.push(`- **Reporter**: ${reporterLabel(a.reporter)}`);
   lines.push(`- **Time**: ${a.createdAt}`);
-  const device = [input.viewport && `viewport ${input.viewport}`, input.dir, input.locale].filter(Boolean).join(" · ");
-  if (device) lines.push(`- **Device**: ${device}`);
-  if (input.userAgent) lines.push(`- **User agent**: ${scrubText(input.userAgent).slice(0, 200)}`);
-  const versions = [input.appVersion && `app ${input.appVersion}`, input.lockVersion && `lock ${input.lockVersion}`].filter(Boolean).join(" · ");
-  if (versions) lines.push(`- **Versions**: ${versions}`);
+  if (a.priority) lines.push(`- **Priority**: ${a.priority} (${a.points ?? 0}) · proof: ${a.proof ?? "none"}`);
+  lines.push(...contextLines(input));
   if (input.screenshotKey) lines.push(`- **Screenshot**: R2 \`${input.screenshotKey}\` (private; open through the report service)`);
   if (input.voiceKey) lines.push(`- **Voice note**: R2 \`${input.voiceKey}\``);
+  if (input.evidence?.length) lines.push(`- **Evidence**: ${input.evidence.length} file(s), private; open in Kun`);
 
   if (a.kind !== "support") {
     if (input.steps?.trim()) lines.push("", "**Steps to reproduce**:", scrubText(input.steps.trim()));
@@ -102,6 +126,10 @@ export function buildBody(a: BodyArgs): string {
 
   if (input.consoleErrors.length > 0) {
     lines.push("", "**Console errors**:", fence(input.consoleErrors.map((e) => scrubText(e)).join("\n")));
+  }
+  const failed = input.context?.failedRequests ?? [];
+  if (failed.length > 0) {
+    lines.push("", "**Failed requests**:", fence(failed.map((r) => [r.status || "no answer", r.method, scrubText(r.path), r.requestId].filter(Boolean).join("  ")).join("\n")));
   }
 
   if (a.kind !== "support" && a.bucket === "needs-human") {
@@ -131,7 +159,7 @@ export function buildBody(a: BodyArgs): string {
   return lines.join("\n");
 }
 
-export function scoreBlock(a: Pick<BodyArgs, "kind" | "reporter" | "result" | "triage" | "bucket">): string {
+export function scoreBlock(a: Pick<BodyArgs, "kind" | "reporter" | "result" | "triage" | "bucket" | "proof" | "points" | "priority">): string {
   const payload = {
     score: a.result.score,
     bucket: a.bucket,
@@ -139,6 +167,9 @@ export function scoreBlock(a: Pick<BodyArgs, "kind" | "reporter" | "result" | "t
     reporterKind: a.reporter.kind,
     classification: a.triage.classification,
     kind: a.kind,
+    proof: a.proof,
+    priority: a.priority,
+    points: a.points,
     severity: a.triage.severity,
     language: a.triage.language,
     scores: a.result.breakdown,
@@ -147,7 +178,15 @@ export function scoreBlock(a: Pick<BodyArgs, "kind" | "reporter" | "result" | "t
   return `<!-- score-block\n${JSON.stringify(payload, null, 2)}\n-->`;
 }
 
-export function corroborationComment(input: ReportInput, reporter: Reporter, count: number): string {
+export function corroborationComment(input: ReportInput, reporter: Reporter, count: number, kind: Kind, ref: string): string {
+  // a support case never carries anyone's words, the second person's no more than the first's
+  if (kind === "support") {
+    return [
+      `Another person reported this (${count} in all). Their message is held by the report service under ref \`${ref}\`; it is not posted here.`,
+      "",
+      "<!-- report-service corroboration -->",
+    ].join("\n");
+  }
   return [
     `+1 corroborated by another reporter (${count} independent reporters)`,
     "",

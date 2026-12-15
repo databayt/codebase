@@ -67,6 +67,11 @@ export function anyOriginAllowed(origin: string, apps: AppsMap): boolean {
   return Object.values(apps).some((a) => originAllowed(origin, a.origins ?? []));
 }
 
+export async function hmacHex(secret: string, message: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", key, enc.encode(message)));
+}
+
 /** X-Hub-Signature-256: "sha256=<hex hmac of raw body>". */
 export async function verifyGithubSignature(secret: string, rawBody: string, header: string | null): Promise<boolean> {
   if (!secret || !header?.startsWith("sha256=")) return false;

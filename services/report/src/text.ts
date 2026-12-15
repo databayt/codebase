@@ -123,8 +123,11 @@ export function gibberishReason(text: string): string | null {
 // ---- links / spam --------------------------------------------------------
 
 const URL_RE = /(?:https?:\/\/|www\.)\S+/gi;
-export function linkSpamReason(text: string): string | null {
-  const urls = text.match(URL_RE) ?? [];
+export function linkSpamReason(text: string, own: (host: string) => boolean = () => false): string | null {
+  // "https://x.balqalam.com/ar/live-classes is broken" is the best kind of report, not a link farm
+  const urls = (text.match(URL_RE) ?? []).filter((u) => {
+    try { return !own(new URL(u.startsWith("www.") ? `https://${u}` : u).hostname); } catch { return true; }
+  });
   if (urls.length >= 3) return `${urls.length} links`;
   const urlChars = urls.reduce((n, u) => n + u.length, 0);
   if (urls.length > 0 && urlChars / Math.max(1, text.length) > 0.5) return "mostly a link";
@@ -146,12 +149,17 @@ export function scrubText(text: string): string {
     });
 }
 
+/** A path with no query and no long secret-looking segment (a reset token or a JWT can sit in the path too). */
+export function safePath(raw: string): string {
+  return raw.split(/[?#]/)[0]!.split("/").map((s) => (s.length > 30 && /\d/.test(s) && !/^[a-z]+(?:-[a-z]+)+$/.test(s) ? "[id]" : s)).join("/");
+}
+
 /** origin + path only: tokens in emailed links live in the query string. */
 export function sanitizePageUrl(raw: string): string {
   try {
     const u = new URL(raw.trim());
     if (u.protocol !== "http:" && u.protocol !== "https:") return "";
-    return `${u.protocol}//${u.host}${u.pathname}`;
+    return `${u.protocol}//${u.host}${safePath(u.pathname)}`;
   } catch {
     return "";
   }

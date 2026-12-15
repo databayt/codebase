@@ -1,6 +1,7 @@
 import { z } from "zod";
+import { contextSchema } from "./context";
 import { LIMITS } from "./limits";
-import { sanitizePageUrl } from "./text";
+import { safePath, sanitizePageUrl } from "./text";
 import type { ReportInput } from "./types";
 
 export const CATEGORIES = ["visual", "broken", "data", "slow", "confusing", "auth", "i18n", "other"] as const;
@@ -42,6 +43,8 @@ export const reportBodySchema = z.object({
     .transform((a) => a.slice(0, LIMITS.consoleErrors.max).map((s) => s.slice(0, LIMITS.consoleErrors.maxChars))),
   screenshotKey: opt(str(300)),
   voiceKey: opt(str(300)),
+  evidence: z.array(str(300)).catch([]).default([]).transform((a) => a.slice(0, LIMITS.maxEvidence)),
+  context: opt(contextSchema),
   turnstileToken: opt(str(2048)),
 });
 
@@ -53,6 +56,7 @@ export function toInput(body: ReportBody): ReportInput {
   if (!route && pageUrl) {
     try { route = new URL(pageUrl).pathname; } catch { /* ignore */ }
   }
+  if (route) route = safePath(route);
   return {
     description: body.description,
     category: body.category,
@@ -72,6 +76,8 @@ export function toInput(body: ReportBody): ReportInput {
     consoleErrors: body.consoleErrors,
     screenshotKey: body.screenshotKey,
     voiceKey: body.voiceKey,
+    evidence: body.evidence,
+    context: body.context,
     turnstileToken: body.turnstileToken,
   };
 }

@@ -54,6 +54,10 @@ export async function postComment(c: GhCtx, repo: string, issueNumber: number, b
   if (!res.ok) throw new Error(`GitHub postComment ${res.status}`);
 }
 
+export async function removeLabel(c: GhCtx, repo: string, issueNumber: number, label: string): Promise<void> {
+  await f(c)(`${API}/repos/${repo}/issues/${issueNumber}/labels/${encodeURIComponent(label)}`, { method: "DELETE", headers: hdrs(c.token) });
+}
+
 export async function addLabels(c: GhCtx, repo: string, issueNumber: number, labels: string[]): Promise<void> {
   const call = () => f(c)(`${API}/repos/${repo}/issues/${issueNumber}/labels`, {
     method: "POST", headers: hdrs(c.token), body: JSON.stringify({ labels }),

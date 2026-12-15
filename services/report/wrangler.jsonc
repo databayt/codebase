@@ -5,6 +5,8 @@
   //   GITHUB_TOKEN         the ONE token that files issues in every app repo
   //   GITHUB_WEBHOOK_SECRET  HMAC secret of the org/repo webhook -> /v1/github/webhook
   //   REPORT_IP_SALT       salt for the reporter ip hash
+  //   JUDGE_KEY_HASH       sha256 hex of the judge key (keychain report-judge-key)
+  //   UPLOAD_TICKET_SECRET HMAC secret of the upload tickets (keychain report-ticket-secret)
   //   TURNSTILE_SECRET / TURNSTILE_SECRETS (optional JSON {appId:secret})
   "name": "databayt-report",
   "main": "src/index.ts",

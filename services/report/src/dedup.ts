@@ -44,20 +44,26 @@ export function similarity(a: string, b: string): number {
   return Math.max(jaccardSimilarity(a, b), trigramSimilarity(a, b));
 }
 
-export interface DupCandidate { ref: string; issueNumber: number | null; description: string; route?: string | null; status: string }
+export interface DupCandidate { ref: string; issueNumber: number | null; description: string; route?: string | null; status: string; topic?: string | null; signature?: string | null }
 
 export function findDuplicate(
   description: string,
   route: string | undefined,
   candidates: DupCandidate[],
+  same: { topic?: string; signature?: string } = {},
 ): { match: DupCandidate; similarity: number } | null {
   let best: { match: DupCandidate; similarity: number } | null = null;
   for (const c of candidates) {
     if (c.issueNumber == null) continue;
+    // the same server failure is the same problem, whatever the words
+    if (same.signature && c.signature === same.signature) return { match: c, similarity: 1 };
     const sim = similarity(description, c.description);
     // same route: the standard bar; a different route must be near-verbatim
     const bar = route && c.route && route !== c.route ? 0.92 : SIM_THRESHOLD;
     if (sim >= bar && (!best || sim > best.similarity)) best = { match: c, similarity: sim };
   }
-  return best;
+  if (best) return best;
+  // the same shared-cause topic at the same school (the pool only carries a topic then): the oldest open case takes it
+  const topical = same.topic ? candidates.filter((c) => c.issueNumber != null && c.topic === same.topic).at(-1) : undefined;
+  return topical ? { match: topical, similarity: 0 } : null;
 }

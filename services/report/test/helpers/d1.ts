@@ -1,10 +1,11 @@
 /** A D1Database stand-in on node:sqlite (in-memory) running the real migration. */
 import { DatabaseSync } from "node:sqlite";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const MIGRATION = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../migrations/0001_init.sql"), "utf8");
+const DIR = join(dirname(fileURLToPath(import.meta.url)), "../../migrations");
+const MIGRATION = readdirSync(DIR).sort().map((f) => readFileSync(join(DIR, f), "utf8")).join("\n");
 
 class Stmt {
   private args: unknown[] = [];

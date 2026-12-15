@@ -30,8 +30,15 @@ export async function makeApps(): Promise<AppsMap> {
 
 export class FakeR2 {
   store = new Map<string, { bytes: Uint8Array; type?: string }>();
-  async put(key: string, v: Uint8Array, o?: { httpMetadata?: { contentType?: string } }) {
-    this.store.set(key, { bytes: v, type: o?.httpMetadata?.contentType });
+  async put(key: string, v: Uint8Array | ReadableStream, o?: { httpMetadata?: { contentType?: string }; onlyIf?: Headers }) {
+    if (o?.onlyIf?.get("if-none-match") === "*" && this.store.has(key)) return null;
+    const bytes = v instanceof Uint8Array ? v : new Uint8Array(await new Response(v).arrayBuffer());
+    this.store.set(key, { bytes, type: o?.httpMetadata?.contentType });
+    return { key };
+  }
+  async get(key: string) {
+    const f = this.store.get(key);
+    return f ? { body: new Response(f.bytes as Uint8Array<ArrayBuffer>).body, size: f.bytes.length, httpMetadata: { contentType: f.type } } : null;
   }
 }
 
