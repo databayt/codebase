@@ -239,3 +239,24 @@ describe("AI hook", () => {
     expect(gh.issues()).toHaveLength(1);
   });
 });
+
+describe("shortReports", () => {
+  it.each(["زر البداية معطل", "button broken", "The title looks bad"])("files a short signed-out %j only for an app that asks for it", async (description) => {
+    for (const shortReports of [true, undefined]) {
+      const env = await makeEnv();
+      const gh = fakeGitHub();
+      const app = { ...(await makeApps()).kun!, captcha: "optional" as const, shortReports };
+      const res = await runReport({ env, fetchImpl: gh.fetchImpl }, "kun", app, { description });
+      expect(res.status).toBe("received"); // a low score is never told apart from a drop
+      expect(gh.issues()).toHaveLength(shortReports ? 1 : 0);
+    }
+  });
+
+  it("still drops gibberish", async () => {
+    const env = await makeEnv();
+    const gh = fakeGitHub();
+    const app = { ...(await makeApps()).kun!, captcha: "optional" as const, shortReports: true };
+    await runReport({ env, fetchImpl: gh.fetchImpl }, "kun", app, { description: "Dhdhh hfjfifdh hcjfuf hfhfudgdhi hdhd" });
+    expect(gh.issues()).toHaveLength(0);
+  });
+});

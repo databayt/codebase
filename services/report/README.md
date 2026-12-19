@@ -107,7 +107,8 @@ databayt/codebase yet. Missing labels self-heal: a 422 on issue creation creates
 
 ## Config
 
-`APPS` (secret, JSON): `{ "<appId>": { keyHash, repo, origins[], captcha: "required"|"optional", teamEmails[], teamDomains?, teamHosts?, tenants?, supportRepo?, supportLogin? } }`.
+`APPS` (secret, JSON): `{ "<appId>": { keyHash, repo, origins[], captcha: "required"|"optional", teamEmails[], teamDomains?, teamHosts?, tenants?, supportRepo?, supportLogin?, shortReports? } }`.
+`shortReports: true` gives signed-out people the signed-in floor (6 characters, 2 words) and never drops their report for a low score; spam and gibberish are still dropped.
 `keyHash` = sha256 hex of the app key (`printf %s "$KEY" | shasum -a 256`). `origins`: `https://x.com`, `https://*.x.com` (also matches the apex), `http://localhost:*`.
 Other secrets: `JUDGE_KEY_HASH` (sha256 hex of the judge key), `UPLOAD_TICKET_SECRET`, `GITHUB_TOKEN` (the one token), `GITHUB_WEBHOOK_SECRET`, `REPORT_IP_SALT`, optional `TURNSTILE_SECRET` / `TURNSTILE_SECRETS` (`{appId: secret}`).
 The key of a browser-only app is visible in its bundle: for those the Origin check + Turnstile + rate limit are the guard; apps with a server (hogwarts server action,

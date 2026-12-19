@@ -32,7 +32,8 @@ export const LIMITS = {
   },
 } as const;
 
-export function limitsFor(kind: "anonymous" | "authenticated", isSupport: boolean) {
+export function limitsFor(kind: "anonymous" | "authenticated", isSupport: boolean, shortReports = false) {
   if (isSupport) return LIMITS.support;
+  if (shortReports) return LIMITS.authenticated;
   return LIMITS[kind];
 }

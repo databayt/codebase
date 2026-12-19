@@ -137,7 +137,7 @@ export async function runReport(
   const cls = classifyKind(input.description, input.category);
   const kind: Kind = cls.kind;
 
-  const pure = runPureFilters(input.description, reporter, kind === "support", (h) => ownHost(app, h));
+  const pure = runPureFilters(input.description, reporter, kind === "support", (h) => ownHost(app, h), app.shortReports);
   if (pure) return reject(pure.code, pure.detail);
 
   // double-click / retry: hand back the first ref instead of a second issue
@@ -173,7 +173,7 @@ export async function runReport(
   const triager = deps.triager ?? ruleTriage;
   const triage = (await triager(input, { app: appId, kind, reporter }).catch(() => null)) ?? (await ruleTriage(input, { app: appId, kind, reporter }))!;
   const result = computeScore(input, {
-    reporter, triage, corroborationCount: 0, ipDailyNoise: 0, hostIsProd: isProdHost(input.pageUrl, app), kind,
+    reporter, triage, corroborationCount: 0, ipDailyNoise: 0, hostIsProd: isProdHost(input.pageUrl, app), kind, shortReports: app.shortReports,
   });
 
   if (result.bucket === "silent-reject") return reject("score<30", `score ${result.score}`, result.score);

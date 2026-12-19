@@ -7,8 +7,8 @@ import { limitsFor, LIMITS } from "./limits";
 import { gibberishReason, letterRatio, linkSpamReason, uniqueMeaningfulTokens } from "./text";
 import type { Reject, Reporter } from "./types";
 
-export function runPureFilters(description: string, reporter: Reporter, isSupport: boolean, own?: (host: string) => boolean): Reject | null {
-  const lim = limitsFor(reporter.kind, isSupport);
+export function runPureFilters(description: string, reporter: Reporter, isSupport: boolean, own?: (host: string) => boolean, shortReports = false): Reject | null {
+  const lim = limitsFor(reporter.kind, isSupport, shortReports);
   const text = description.trim();
 
   if (text.length < lim.minChars) {

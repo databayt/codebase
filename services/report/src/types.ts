@@ -29,6 +29,8 @@ export interface AppConfig {
   supportRepo?: string;
   /** kun login put on support issues as `for:<login>`. */
   supportLogin?: string;
+  /** Take short reports from signed-out people too: the signed-in floor, and no drop for a low score. For a private repo with little traffic. */
+  shortReports?: boolean;
   /** Public repo => scrub harder (always on today; kept for clarity). */
   publicRepo?: boolean;
 }

@@ -27,6 +27,8 @@ export interface ScoreContext {
   ipDailyNoise: number;
   hostIsProd: boolean;
   kind?: Kind;
+  /** The app takes short reports from signed-out people (AppConfig.shortReports). */
+  shortReports?: boolean;
 }
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
@@ -72,7 +74,7 @@ export function computeScore(input: ReportInput, ctx: ScoreContext): ScoringResu
     bucket = "verified-report";
   }
 
-  if (bucket === "silent-reject" && ctx.reporter.kind === "authenticated" && cls !== "spam") bucket = "low-confidence";
+  if (bucket === "silent-reject" && (ctx.reporter.kind === "authenticated" || ctx.shortReports) && cls !== "spam") bucket = "low-confidence";
   if (ctx.kind === "support") bucket = "needs-human";
 
   return { score: total, breakdown, bucket };
