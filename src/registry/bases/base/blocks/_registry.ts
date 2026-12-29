@@ -3040,4 +3040,289 @@ export const blocks: Registry["items"] = [
       iframeHeight: "900px"
     }
   },
+  {
+    name: "search-02",
+    title: "Search 02",
+    description: "Spotlight search opened by a button or Cmd/Ctrl+K, with category shortcuts and results that grow inside the bar.",
+    type: "registry:block",
+    dependencies: [
+      "@base-ui/react",
+      "cmdk",
+      "motion"
+    ],
+    registryDependencies: [
+      "button",
+      "kbd"
+    ],
+    files: [
+      {
+        path: "blocks/search-02/page.tsx",
+        type: "registry:page",
+        target: "app/search-02/page.tsx"
+      },
+      {
+        path: "blocks/search-02/components/search-02-panel.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/search-02/components/search-02.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/search-02/search-02-dictionary.ts",
+        type: "registry:file",
+        target: "app/search-02/search-02-dictionary.ts"
+      }
+    ],
+    categories: [
+      "search"
+    ],
+    meta: {
+      iframeHeight: "800px"
+    }
+  },
+  {
+    name: "gallery-02",
+    title: "Gallery 02",
+    description: "A pinned row of tall photographs walked sideways by page scroll, each growing to fill the screen with its title and a thumbnail strip.",
+    type: "registry:block",
+    dependencies: [
+      "framer-motion"
+    ],
+    registryDependencies: [
+      "button"
+    ],
+    files: [
+      {
+        path: "blocks/gallery-02/page.tsx",
+        type: "registry:page",
+        target: "app/gallery-02/page.tsx"
+      },
+      {
+        path: "blocks/gallery-02/components/gallery-02.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/gallery-02/components/gallery-02-viewer.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/gallery-02/components/gallery-02-art.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/gallery-02/gallery-02-dictionary.ts",
+        type: "registry:file",
+        target: "app/gallery-02/gallery-02-dictionary.ts"
+      }
+    ],
+    categories: [
+      "gallery"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "gallery-03",
+    title: "Gallery 03",
+    description: "A project showcase with a full-height title sheet, a column of drawings with a to-scale minimap, a reading progress bar and an in-place next project.",
+    type: "registry:block",
+    dependencies: [
+      "framer-motion"
+    ],
+    registryDependencies: [
+      "button"
+    ],
+    files: [
+      {
+        path: "blocks/gallery-03/page.tsx",
+        type: "registry:page",
+        target: "app/gallery-03/page.tsx"
+      },
+      {
+        path: "blocks/gallery-03/components/gallery-03.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/gallery-03/components/gallery-03-minimap.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/gallery-03/components/gallery-03-drawing.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/gallery-03/gallery-03-dictionary.ts",
+        type: "registry:file",
+        target: "app/gallery-03/gallery-03-dictionary.ts"
+      }
+    ],
+    categories: [
+      "gallery"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "library-01",
+    title: "Library 01",
+    description: "Book shelves of covers where a chosen book opens in place with its details and more like it.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "button",
+      "@codebase/book-cover"
+    ],
+    files: [
+      {
+        path: "blocks/library-01/page.tsx",
+        type: "registry:page",
+        target: "app/library-01/page.tsx"
+      },
+      {
+        path: "blocks/library-01/components/library-01-detail.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/library-01/components/library-01-shelf.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/library-01/components/library-01.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/library-01/library-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/library-01/library-01-dictionary.ts"
+      }
+    ],
+    categories: [
+      "library"
+    ],
+    meta: {
+      iframeHeight: "1100px"
+    }
+  },
+  {
+    name: "dashboard-02",
+    title: "Dashboard 02",
+    description: "App shell with a sticky blurred top bar of pill navigation and a bottom tab bar on phones.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "avatar",
+      "badge",
+      "button",
+      "card",
+      "dropdown-menu"
+    ],
+    files: [
+      {
+        path: "blocks/dashboard-02/page.tsx",
+        type: "registry:page",
+        target: "app/dashboard-02/page.tsx"
+      },
+      {
+        path: "blocks/dashboard-02/components/dashboard-02-account.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/dashboard-02/components/dashboard-02-content.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/dashboard-02/components/dashboard-02.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/dashboard-02/dashboard-02-dictionary.ts",
+        type: "registry:file",
+        target: "app/dashboard-02/dashboard-02-dictionary.ts"
+      }
+    ],
+    categories: [
+      "header",
+      "dashboard"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "how-it-works-03",
+    title: "How It Works 03",
+    description: "Two selectable audience cards beside the numbered steps for the chosen audience.",
+    type: "registry:block",
+    dependencies: [
+      "@base-ui/react"
+    ],
+    registryDependencies: [],
+    files: [
+      {
+        path: "blocks/how-it-works-03/page.tsx",
+        type: "registry:page",
+        target: "app/how-it-works-03/page.tsx"
+      },
+      {
+        path: "blocks/how-it-works-03/components/how-it-works-03.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/how-it-works-03/how-it-works-03-dictionary.ts",
+        type: "registry:file",
+        target: "app/how-it-works-03/how-it-works-03-dictionary.ts"
+      }
+    ],
+    categories: [
+      "how-it-works"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "team-02",
+    title: "Team 02",
+    description: "A full-width draggable row of tall profile cards under a heading with a view-all link.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "badge",
+      "button",
+      "@codebase/price"
+    ],
+    files: [
+      {
+        path: "blocks/team-02/page.tsx",
+        type: "registry:page",
+        target: "app/team-02/page.tsx"
+      },
+      {
+        path: "blocks/team-02/components/team-02-card.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/team-02/components/team-02-rail.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/team-02/components/team-02.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/team-02/team-02-dictionary.ts",
+        type: "registry:file",
+        target: "app/team-02/team-02-dictionary.ts"
+      }
+    ],
+    categories: [
+      "team"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
 ]

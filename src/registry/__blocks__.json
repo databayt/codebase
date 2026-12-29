@@ -680,5 +680,55 @@
     "categories": [
       "theme"
     ]
+  },
+  {
+    "name": "search-02",
+    "description": "Spotlight search opened by a button or Cmd/Ctrl+K, with category shortcuts and results that grow inside the bar.",
+    "categories": [
+      "search"
+    ]
+  },
+  {
+    "name": "gallery-02",
+    "description": "A pinned row of tall photographs walked sideways by page scroll, each growing to fill the screen with its title and a thumbnail strip.",
+    "categories": [
+      "gallery"
+    ]
+  },
+  {
+    "name": "gallery-03",
+    "description": "A project showcase with a full-height title sheet, a column of drawings with a to-scale minimap, a reading progress bar and an in-place next project.",
+    "categories": [
+      "gallery"
+    ]
+  },
+  {
+    "name": "library-01",
+    "description": "Book shelves of covers where a chosen book opens in place with its details and more like it.",
+    "categories": [
+      "library"
+    ]
+  },
+  {
+    "name": "dashboard-02",
+    "description": "App shell with a sticky blurred top bar of pill navigation and a bottom tab bar on phones.",
+    "categories": [
+      "header",
+      "dashboard"
+    ]
+  },
+  {
+    "name": "how-it-works-03",
+    "description": "Two selectable audience cards beside the numbered steps for the chosen audience.",
+    "categories": [
+      "how-it-works"
+    ]
+  },
+  {
+    "name": "team-02",
+    "description": "A full-width draggable row of tall profile cards under a heading with a view-all link.",
+    "categories": [
+      "team"
+    ]
   }
 ]

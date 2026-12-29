@@ -1460,4 +1460,60 @@ export const Components: Record<string, any> = {
       ) || "theme-01"
     return { default: mod.default || mod[exportName] }
   }),
+  "search-02": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/search-02/page")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "search-02"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "gallery-02": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/gallery-02/page")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "gallery-02"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "gallery-03": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/gallery-03/page")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "gallery-03"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "library-01": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/library-01/page")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "library-01"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "dashboard-02": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/dashboard-02/page")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "dashboard-02"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "how-it-works-03": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/how-it-works-03/page")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "how-it-works-03"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "team-02": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/team-02/page")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "team-02"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

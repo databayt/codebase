@@ -23,6 +23,7 @@ export const registryCategories = [
   { name: "Search", slug: "search", hidden: false },
   { name: "Product", slug: "product", hidden: false },
   { name: "Gallery", slug: "gallery", hidden: false },
+  { name: "Library", slug: "library", hidden: false },
   { name: "Onboarding", slug: "onboarding", hidden: false },
   { name: "Brochure", slug: "brochure", hidden: false },
   { name: "Theme", slug: "theme", hidden: false },
