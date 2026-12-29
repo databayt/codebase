@@ -1,0 +1,49 @@
+---
+title: Flip Card
+description: Card that turns over on hover, tap or key press
+component: true
+---
+
+<ComponentPreview name="flip-card-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/flip-card
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="flip-card" title="components/atom/flip-card.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { FlipCard } from "@/components/atom/flip-card"
+```
+
+```tsx
+<FlipCard front={<span>Planning</span>} back={<span>We start from the goal.</span>} />
+```

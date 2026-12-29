@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blur-in-text",
+  "title": "Blur In Text",
+  "description": "Heading that fades in from a blur",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/blur-in-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { motion, useReducedMotion } from \"framer-motion\"\n\nexport interface BlurInTextProps {\n  children: React.ReactNode\n  as?: \"h1\" | \"h2\" | \"h3\" | \"p\" | \"span\"\n  /** Seconds. */\n  duration?: number\n  delay?: number\n  className?: string\n}\n\n/** Heading that fades in from a blur when it enters the viewport. */\nexport function BlurInText({ children, as = \"h2\", duration = 1, delay = 0, className }: BlurInTextProps) {\n  const reduce = useReducedMotion()\n  const Tag = motion[as]\n\n  return (\n    <Tag\n      initial={{ opacity: 0, filter: \"blur(10px)\" }}\n      whileInView={{ opacity: 1, filter: \"blur(0px)\" }}\n      viewport={{ once: true }}\n      transition={reduce ? { duration: 0 } : { duration, delay }}\n      className={className}\n    >\n      {children}\n    </Tag>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/blur-in-text.tsx"
+    }
+  ],
+  "categories": [
+    "animation",
+    "display"
+  ],
+  "type": "registry:component"
+}

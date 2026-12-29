@@ -1,0 +1,49 @@
+---
+title: Book Cover
+description: Book cover from an image, or drawn from the title and a colour
+component: true
+---
+
+<ComponentPreview name="book-cover-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/book-cover
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="book-cover" title="components/atom/book-cover.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { BookCover } from "@/components/atom/book-cover"
+```
+
+```tsx
+<BookCover title="The River Journey" author="Sara Ali" color="#1d4ed8" />
+```

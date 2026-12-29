@@ -1,0 +1,49 @@
+---
+title: Price
+description: Localized price with an optional previous amount
+component: true
+---
+
+<ComponentPreview name="price-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/price
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="price" title="components/atom/price.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Price } from "@/components/atom/price"
+```
+
+```tsx
+<Price amount={49} compareAt={65.5} currency="USD" locale="en" />
+```

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "book-cover",
+  "title": "Book Cover",
+  "description": "Book cover from an image, or drawn from the title and a colour",
+  "registryDependencies": [
+    "@codebase/blur-image"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/book-cover.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { BlurImage } from \"@/components/atom/blur-image\"\nimport { blurFromColor } from \"@/components/atom/blur-placeholder\"\n\nexport interface BookCoverProps {\n  title: string\n  author?: string\n  src?: string | null\n  /** Hex colour of the drawn cover, and of the placeholder while a photo loads. */\n  color?: string | null\n  sizes?: string\n  className?: string\n}\n\n/** Book cover from an image; draws a titled cover when there is none or it fails. */\nexport function BookCover({\n  title,\n  author,\n  src,\n  color,\n  sizes = \"(min-width: 768px) 200px, 40vw\",\n  className,\n}: BookCoverProps) {\n  const [failedSrc, setFailedSrc] = React.useState<string | null>(null)\n\n  return (\n    <div\n      className={cn(\n        \"@container relative aspect-[2/3] w-full overflow-hidden rounded-sm rounded-e-md bg-primary text-primary-foreground shadow-md\",\n        className\n      )}\n      style={color ? { backgroundColor: color, color: \"white\" } : undefined}\n    >\n      {src && src !== failedSrc ? (\n        <BlurImage\n          src={src}\n          alt={title}\n          fill\n          sizes={sizes}\n          blurDataURL={blurFromColor(color)}\n          onError={() => setFailedSrc(src)}\n          className=\"object-cover\"\n        />\n      ) : (\n        <div className=\"flex size-full flex-col items-center justify-center gap-1 p-4 text-center\">\n          <p className=\"line-clamp-4 text-[clamp(0.75rem,10cqi,1.5rem)] leading-snug font-bold text-balance\">{title}</p>\n          {author && <p className=\"line-clamp-2 text-[clamp(0.625rem,7cqi,1rem)] opacity-75\">{author}</p>}\n        </div>\n      )}\n      {/* Hinge line on the spine side. */}\n      <span\n        aria-hidden=\"true\"\n        className=\"absolute inset-y-0 start-0 w-[6%] border-e border-black/15 bg-linear-to-r from-black/20 to-transparent rtl:bg-linear-to-l\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/book-cover.tsx"
+    }
+  ],
+  "categories": [
+    "display"
+  ],
+  "type": "registry:component"
+}

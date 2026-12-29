@@ -947,4 +947,354 @@ export const components: Registry["items"] = [
     ],
     categories: ["navigation", "interactive"],
   },
+  {
+    name: "blur-image",
+    title: "Blur Image",
+    description: "Image that arrives blurred and sharpens as it loads",
+    type: "registry:component",
+    files: [
+      {
+        path: "components/atom/blur-image.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "components/atom/blur-placeholder.ts",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display", "animation"],
+  },
+  {
+    name: "number-stepper",
+    title: "Number Stepper",
+    description: "Number field with minus and plus buttons and a range",
+    type: "registry:component",
+    registryDependencies: ["button", "button-group", "input"],
+    files: [
+      {
+        path: "components/atom/number-stepper.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "phone-input",
+    title: "Phone Input",
+    description: "International phone field with a searchable country picker",
+    type: "registry:component",
+    dependencies: ["libphonenumber-js", "react-circle-flags"],
+    registryDependencies: ["command", "input-group", "popover"],
+    files: [
+      {
+        path: "components/atom/phone-input.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "country-dropdown",
+    title: "Country Dropdown",
+    description: "Searchable country select with flags and localized names",
+    type: "registry:component",
+    dependencies: ["country-data-list", "react-circle-flags"],
+    registryDependencies: ["button", "command", "popover"],
+    files: [
+      {
+        path: "components/atom/country-dropdown.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "search-input",
+    title: "Search Input",
+    description: "Debounced search field with a clear button",
+    type: "registry:component",
+    registryDependencies: ["input-group"],
+    files: [
+      {
+        path: "components/atom/search-input.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "view-toggle",
+    title: "View Toggle",
+    description: "Segmented switch between a list and a grid",
+    type: "registry:component",
+    registryDependencies: ["toggle-group"],
+    files: [
+      {
+        path: "components/atom/view-toggle.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["interactive", "data"],
+  },
+  {
+    name: "empty-state",
+    title: "Empty State",
+    description: "Empty state for lists and tables with an icon, text and an action",
+    type: "registry:component",
+    registryDependencies: ["empty"],
+    files: [
+      {
+        path: "components/atom/empty-state.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display", "data"],
+  },
+  {
+    name: "count-badge",
+    title: "Count Badge",
+    description: "Unread count on the corner of an icon",
+    type: "registry:component",
+    registryDependencies: ["badge"],
+    files: [
+      {
+        path: "components/atom/count-badge.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display"],
+  },
+  {
+    name: "action-menu",
+    title: "Action Menu",
+    description: "Three-dot row menu for tables and cards",
+    type: "registry:component",
+    registryDependencies: ["button", "dropdown-menu"],
+    files: [
+      {
+        path: "components/atom/action-menu.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["interactive", "data"],
+  },
+  {
+    name: "toolbar",
+    title: "Toolbar",
+    description: "Wrapping row of search, filters and actions above a list",
+    type: "registry:component",
+    registryDependencies: ["separator"],
+    files: [
+      {
+        path: "components/atom/toolbar.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["layout", "data"],
+  },
+  {
+    name: "encrypted-text",
+    title: "Encrypted Text",
+    description: "Text that decodes itself, in Latin or Arabic script",
+    type: "registry:component",
+    dependencies: ["framer-motion"],
+    files: [
+      {
+        path: "components/atom/encrypted-text.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["animation", "display"],
+  },
+  {
+    name: "blur-in-text",
+    title: "Blur In Text",
+    description: "Heading that fades in from a blur",
+    type: "registry:component",
+    dependencies: ["framer-motion"],
+    files: [
+      {
+        path: "components/atom/blur-in-text.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["animation", "display"],
+  },
+  {
+    name: "star-rating",
+    title: "Star Rating",
+    description: "Star row with partial stars, read-only or clickable",
+    type: "registry:component",
+    files: [
+      {
+        path: "components/atom/star-rating.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display", "interactive"],
+  },
+  {
+    name: "book-cover",
+    title: "Book Cover",
+    description: "Book cover from an image, or drawn from the title and a colour",
+    type: "registry:component",
+    registryDependencies: ["@codebase/blur-image"],
+    files: [
+      {
+        path: "components/atom/book-cover.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display"],
+  },
+  {
+    name: "image-carousel",
+    title: "Image Carousel",
+    description: "Card photo strip with native swipe, hover arrows and sliding dots",
+    type: "registry:component",
+    registryDependencies: ["@codebase/blur-image"],
+    files: [
+      {
+        path: "components/atom/image-carousel.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display", "interactive"],
+  },
+  {
+    name: "availability-calendar",
+    title: "Availability Calendar",
+    description: "Inline booking calendar with blocked dates and a nights count",
+    type: "registry:component",
+    dependencies: ["react-day-picker"],
+    registryDependencies: ["button", "calendar"],
+    files: [
+      {
+        path: "components/atom/availability-calendar.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["form", "interactive"],
+  },
+  {
+    name: "laurel-rating",
+    title: "Laurel Rating",
+    description: "Large score framed by a laurel wreath",
+    type: "registry:component",
+    files: [
+      {
+        path: "components/atom/laurel-rating.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display"],
+  },
+  {
+    name: "media-frame",
+    title: "Media Frame",
+    description: "Fixed-ratio image slot with a patterned placeholder",
+    type: "registry:component",
+    registryDependencies: ["@codebase/blur-image"],
+    files: [
+      {
+        path: "components/atom/media-frame.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display", "layout"],
+  },
+  {
+    name: "price",
+    title: "Price",
+    description: "Localized price with an optional previous amount",
+    type: "registry:component",
+    files: [
+      {
+        path: "components/atom/price.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display"],
+  },
+  {
+    name: "flip-card",
+    title: "Flip Card",
+    description: "Card that turns over on hover, tap or key press",
+    type: "registry:component",
+    files: [
+      {
+        path: "components/atom/flip-card.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["card", "animation", "interactive"],
+  },
+  {
+    name: "scroll-words",
+    title: "Scroll Words",
+    description: "Paragraph whose words light up as it scrolls into view",
+    type: "registry:component",
+    dependencies: ["framer-motion"],
+    files: [
+      {
+        path: "components/atom/scroll-words.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["animation", "display"],
+  },
+  {
+    name: "reveal",
+    title: "Reveal",
+    description: "Fade and rise once on scroll, visible without JavaScript",
+    type: "registry:component",
+    files: [
+      {
+        path: "components/atom/reveal.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["animation", "layout"],
+  },
+  {
+    name: "counter",
+    title: "Counter",
+    description: "Number that counts up once in view, with localized digits",
+    type: "registry:component",
+    dependencies: ["framer-motion"],
+    files: [
+      {
+        path: "components/atom/counter.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["animation", "display"],
+  },
+  {
+    name: "stepper-flow",
+    title: "Stepper Flow",
+    description: "Vertical list of steps with done, current, upcoming and blocked states",
+    type: "registry:component",
+    files: [
+      {
+        path: "components/atom/stepper-flow.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["display", "navigation"],
+  },
+  {
+    name: "kpi-card",
+    title: "Kpi Card",
+    description: "Headline number with a label, a change and a hint",
+    type: "registry:component",
+    registryDependencies: ["card"],
+    files: [
+      {
+        path: "components/atom/kpi-card.tsx",
+        type: "registry:component",
+      },
+    ],
+    categories: ["card", "data"],
+  },
 ]

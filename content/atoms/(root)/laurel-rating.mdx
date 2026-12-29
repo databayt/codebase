@@ -1,0 +1,49 @@
+---
+title: Laurel Rating
+description: Large score framed by a laurel wreath
+component: true
+---
+
+<ComponentPreview name="laurel-rating-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/laurel-rating
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="laurel-rating" title="components/atom/laurel-rating.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { LaurelRating } from "@/components/atom/laurel-rating"
+```
+
+```tsx
+<LaurelRating value="4.9" title="Top rated" />
+```

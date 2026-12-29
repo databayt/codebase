@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-words",
+  "title": "Scroll Words",
+  "description": "Paragraph whose words light up as it scrolls into view",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/scroll-words.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from \"framer-motion\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {\n  const opacity = useTransform(progress, range, [0.2, 1])\n  return <motion.span style={{ opacity }}>{children}</motion.span>\n}\n\n/** Paragraph whose words light up one by one as it scrolls through the viewport. */\nexport function ScrollWords({ text, className }: { text: string; className?: string }) {\n  const ref = React.useRef<HTMLParagraphElement>(null)\n  const reduce = useReducedMotion()\n  const { scrollYProgress } = useScroll({ target: ref, offset: [\"start 0.85\", \"end 0.4\"] })\n  const words = text.split(/\\s+/).filter(Boolean)\n\n  return (\n    <p ref={ref} className={cn(\"relative text-2xl font-medium text-pretty md:text-4xl\", className)}>\n      <span className=\"sr-only\">{text}</span>\n      <span aria-hidden=\"true\">\n        {reduce\n          ? text\n          : words.map((word, i) => (\n              <React.Fragment key={i}>\n                <Word progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>\n                  {word}\n                </Word>{\" \"}\n              </React.Fragment>\n            ))}\n      </span>\n    </p>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/scroll-words.tsx"
+    }
+  ],
+  "categories": [
+    "animation",
+    "display"
+  ],
+  "type": "registry:component"
+}

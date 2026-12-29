@@ -1,0 +1,49 @@
+---
+title: Number Stepper
+description: Number field with minus and plus buttons and a range
+component: true
+---
+
+<ComponentPreview name="number-stepper-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/number-stepper
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="number-stepper" title="components/atom/number-stepper.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { NumberStepper } from "@/components/atom/number-stepper"
+```
+
+```tsx
+<NumberStepper value={guests} onValueChange={setGuests} min={1} max={16} />
+```

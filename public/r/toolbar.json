@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "title": "Toolbar",
+  "description": "Wrapping row of search, filters and actions above a list",
+  "registryDependencies": [
+    "separator"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/toolbar.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Separator } from \"@/components/ui/separator\"\n\n/** Row of search, filters and actions above a list; wraps on small screens. */\nexport function Toolbar({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      role=\"group\"\n      data-slot=\"toolbar\"\n      className={cn(\"flex w-full flex-wrap items-center gap-2\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function ToolbarGroup({\n  align = \"start\",\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  /** \"end\" pushes the group to the far side. */\n  align?: \"start\" | \"end\"\n}) {\n  return (\n    <div\n      data-slot=\"toolbar-group\"\n      className={cn(\"flex flex-wrap items-center gap-2\", align === \"end\" && \"ms-auto\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function ToolbarSeparator({ className }: { className?: string }) {\n  return <Separator orientation=\"vertical\" className={cn(\"h-5 self-center!\", className)} />\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/toolbar.tsx"
+    }
+  ],
+  "categories": [
+    "layout",
+    "data"
+  ],
+  "type": "registry:component"
+}

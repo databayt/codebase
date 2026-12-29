@@ -1,0 +1,49 @@
+---
+title: Country Dropdown
+description: Searchable country select with flags and localized names
+component: true
+---
+
+<ComponentPreview name="country-dropdown-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/country-dropdown
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="country-dropdown" title="components/atom/country-dropdown.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { CountryDropdown } from "@/components/atom/country-dropdown"
+```
+
+```tsx
+<CountryDropdown value={code} onValueChange={setCode} locale="ar" />
+```

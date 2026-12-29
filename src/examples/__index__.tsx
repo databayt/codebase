@@ -12,6 +12,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "accordion-multiple",
       "filePath": "src/examples/base/accordion-multiple.tsx"
     },
+    "action-menu-demo": {
+      "name": "action-menu-demo",
+      "filePath": "src/examples/base/action-menu-demo.tsx"
+    },
     "activity-goal-demo": {
       "name": "activity-goal-demo",
       "filePath": "src/examples/base/activity-goal-demo.tsx"
@@ -43,6 +47,22 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "auto-complete-demo": {
       "name": "auto-complete-demo",
       "filePath": "src/examples/base/auto-complete-demo.tsx"
+    },
+    "availability-calendar-demo": {
+      "name": "availability-calendar-demo",
+      "filePath": "src/examples/base/availability-calendar-demo.tsx"
+    },
+    "blur-image-demo": {
+      "name": "blur-image-demo",
+      "filePath": "src/examples/base/blur-image-demo.tsx"
+    },
+    "blur-in-text-demo": {
+      "name": "blur-in-text-demo",
+      "filePath": "src/examples/base/blur-in-text-demo.tsx"
+    },
+    "book-cover-demo": {
+      "name": "book-cover-demo",
+      "filePath": "src/examples/base/book-cover-demo.tsx"
     },
     "button-group-demo": {
       "name": "button-group-demo",
@@ -88,6 +108,18 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "confetti-demo",
       "filePath": "src/examples/base/confetti-demo.tsx"
     },
+    "count-badge-demo": {
+      "name": "count-badge-demo",
+      "filePath": "src/examples/base/count-badge-demo.tsx"
+    },
+    "counter-demo": {
+      "name": "counter-demo",
+      "filePath": "src/examples/base/counter-demo.tsx"
+    },
+    "country-dropdown-demo": {
+      "name": "country-dropdown-demo",
+      "filePath": "src/examples/base/country-dropdown-demo.tsx"
+    },
     "date-range-demo": {
       "name": "date-range-demo",
       "filePath": "src/examples/base/date-range-demo.tsx"
@@ -100,6 +132,14 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "divider-with-text-demo",
       "filePath": "src/examples/base/divider-with-text-demo.tsx"
     },
+    "empty-state-demo": {
+      "name": "empty-state-demo",
+      "filePath": "src/examples/base/empty-state-demo.tsx"
+    },
+    "encrypted-text-demo": {
+      "name": "encrypted-text-demo",
+      "filePath": "src/examples/base/encrypted-text-demo.tsx"
+    },
     "expand-button-demo": {
       "name": "expand-button-demo",
       "filePath": "src/examples/base/expand-button-demo.tsx"
@@ -111,6 +151,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "faceted-demo": {
       "name": "faceted-demo",
       "filePath": "src/examples/base/faceted-demo.tsx"
+    },
+    "flip-card-demo": {
+      "name": "flip-card-demo",
+      "filePath": "src/examples/base/flip-card-demo.tsx"
     },
     "fonts-demo": {
       "name": "fonts-demo",
@@ -140,6 +184,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "icons-demo",
       "filePath": "src/examples/base/icons-demo.tsx"
     },
+    "image-carousel-demo": {
+      "name": "image-carousel-demo",
+      "filePath": "src/examples/base/image-carousel-demo.tsx"
+    },
     "infinite-cards-demo": {
       "name": "infinite-cards-demo",
       "filePath": "src/examples/base/infinite-cards-demo.tsx"
@@ -147,6 +195,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "infinite-slider-demo": {
       "name": "infinite-slider-demo",
       "filePath": "src/examples/base/infinite-slider-demo.tsx"
+    },
+    "kpi-card-demo": {
+      "name": "kpi-card-demo",
+      "filePath": "src/examples/base/kpi-card-demo.tsx"
     },
     "labeled-input-demo": {
       "name": "labeled-input-demo",
@@ -160,9 +212,17 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "labeled-textarea-demo",
       "filePath": "src/examples/base/labeled-textarea-demo.tsx"
     },
+    "laurel-rating-demo": {
+      "name": "laurel-rating-demo",
+      "filePath": "src/examples/base/laurel-rating-demo.tsx"
+    },
     "loading-demo": {
       "name": "loading-demo",
       "filePath": "src/examples/base/loading-demo.tsx"
+    },
+    "media-frame-demo": {
+      "name": "media-frame-demo",
+      "filePath": "src/examples/base/media-frame-demo.tsx"
     },
     "metric-demo": {
       "name": "metric-demo",
@@ -188,6 +248,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "native-select-demo",
       "filePath": "src/examples/base/native-select-demo.tsx"
     },
+    "number-stepper-demo": {
+      "name": "number-stepper-demo",
+      "filePath": "src/examples/base/number-stepper-demo.tsx"
+    },
     "oauth-button-demo": {
       "name": "oauth-button-demo",
       "filePath": "src/examples/base/oauth-button-demo.tsx"
@@ -207,6 +271,14 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "payment-method-selector-demo": {
       "name": "payment-method-selector-demo",
       "filePath": "src/examples/base/payment-method-selector-demo.tsx"
+    },
+    "phone-input-demo": {
+      "name": "phone-input-demo",
+      "filePath": "src/examples/base/phone-input-demo.tsx"
+    },
+    "price-demo": {
+      "name": "price-demo",
+      "filePath": "src/examples/base/price-demo.tsx"
     },
     "progressive-blur-demo": {
       "name": "progressive-blur-demo",
@@ -228,6 +300,18 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "response-demo",
       "filePath": "src/examples/base/response-demo.tsx"
     },
+    "reveal-demo": {
+      "name": "reveal-demo",
+      "filePath": "src/examples/base/reveal-demo.tsx"
+    },
+    "scroll-words-demo": {
+      "name": "scroll-words-demo",
+      "filePath": "src/examples/base/scroll-words-demo.tsx"
+    },
+    "search-input-demo": {
+      "name": "search-input-demo",
+      "filePath": "src/examples/base/search-input-demo.tsx"
+    },
     "settings-toggle-row-demo": {
       "name": "settings-toggle-row-demo",
       "filePath": "src/examples/base/settings-toggle-row-demo.tsx"
@@ -244,9 +328,17 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "sortable-demo",
       "filePath": "src/examples/base/sortable-demo.tsx"
     },
+    "star-rating-demo": {
+      "name": "star-rating-demo",
+      "filePath": "src/examples/base/star-rating-demo.tsx"
+    },
     "stats-demo": {
       "name": "stats-demo",
       "filePath": "src/examples/base/stats-demo.tsx"
+    },
+    "stepper-flow-demo": {
+      "name": "stepper-flow-demo",
+      "filePath": "src/examples/base/stepper-flow-demo.tsx"
     },
     "sticky-scroll-demo": {
       "name": "sticky-scroll-demo",
@@ -260,6 +352,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "theme-provider-demo",
       "filePath": "src/examples/base/theme-provider-demo.tsx"
     },
+    "toolbar-demo": {
+      "name": "toolbar-demo",
+      "filePath": "src/examples/base/toolbar-demo.tsx"
+    },
     "two-buttons-demo": {
       "name": "two-buttons-demo",
       "filePath": "src/examples/base/two-buttons-demo.tsx"
@@ -271,6 +367,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "user-info-card-demo": {
       "name": "user-info-card-demo",
       "filePath": "src/examples/base/user-info-card-demo.tsx"
+    },
+    "view-toggle-demo": {
+      "name": "view-toggle-demo",
+      "filePath": "src/examples/base/view-toggle-demo.tsx"
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "counter",
+  "title": "Counter",
+  "description": "Number that counts up once in view, with localized digits",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/counter.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { animate, useInView, useReducedMotion } from \"framer-motion\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface CounterProps {\n  value: number\n  prefix?: string\n  suffix?: string\n  /** Seconds. */\n  duration?: number\n  /** BCP 47 locale, e.g. \"ar-EG\" for Arabic digits. */\n  locale?: string\n  className?: string\n}\n\n/** Counts from zero to a number once in view; the server renders the final number. */\nexport function Counter({ value, prefix = \"\", suffix = \"\", duration = 1.6, locale = \"en\", className }: CounterProps) {\n  const ref = React.useRef<HTMLSpanElement>(null)\n  const inView = useInView(ref, { once: true, amount: 0.4 })\n  const reduce = useReducedMotion()\n  const [current, setCurrent] = React.useState<number | null>(null)\n\n  React.useEffect(() => {\n    if (!inView || reduce) return\n    const controls = animate(0, value, {\n      duration,\n      ease: \"easeOut\",\n      onUpdate: setCurrent,\n      onComplete: () => setCurrent(null),\n    })\n    return () => controls.stop()\n  }, [inView, reduce, value, duration])\n\n  // Count in the precision of the target, so 4.9 does not flash 2.4137.\n  const digits = (String(value).split(\".\")[1] ?? \"\").length\n  const format = (n: number) =>\n    `${prefix}${new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n)}${suffix}`\n\n  return (\n    <span ref={ref} className={cn(\"inline-block tabular-nums\", className)}>\n      <span className=\"sr-only\">{format(value)}</span>\n      <bdi aria-hidden=\"true\">{format(current ?? value)}</bdi>\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/counter.tsx"
+    }
+  ],
+  "categories": [
+    "animation",
+    "display"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,49 @@
+---
+title: Stepper Flow
+description: Vertical list of steps with done, current, upcoming and blocked states
+component: true
+---
+
+<ComponentPreview name="stepper-flow-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/stepper-flow
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="stepper-flow" title="components/atom/stepper-flow.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { StepperFlow } from "@/components/atom/stepper-flow"
+```
+
+```tsx
+<StepperFlow steps={[{ title: "Order received", status: "done" }]} />
+```

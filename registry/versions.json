@@ -1,4 +1,12 @@
 {
+  "action-menu": {
+    "version": "1.0.0",
+    "hash": "320d87de15930e6a6fd21a69b62f6d8152ae5c9be9e31cbbac9dc80ed82af285",
+    "files": {
+      "src/components/atom/action-menu.tsx": "62ef987b460bc85092ca2de22e3802c9cd0e67c919886eaf602615f77a051df5"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
   "activity-goal": {
     "version": "1.0.0",
     "hash": "1c7e896348f11e27464a4b4de3b567e524a9c01de486e8092f7a8bc4fc9a5b28",
@@ -74,6 +82,14 @@
     },
     "updatedAt": "2026-12-11T15:47:28.688Z"
   },
+  "availability-calendar": {
+    "version": "1.0.0",
+    "hash": "0429f591d977ad213f6db6494285e84fba6d2e806f164e46b05fe0590ea4581d",
+    "files": {
+      "src/components/atom/availability-calendar.tsx": "fed5e670f594b670be7654aea6a82be534cbc2f93b6148e00b43badb292db726"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
   "blog-01": {
     "version": "1.0.0",
     "hash": "c229b0b06e8d7d13b284efe0bb1c7c51111bcb02e1a8f9ba7e84ca5ec848406e",
@@ -84,6 +100,31 @@
       "src/registry/bases/base/blocks/blog-01/blog-01-dictionary.ts": "e91129b5e3c4f9c51d81db8d8641a426a48cee1d821477057896d0c84ae5b57a"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "blur-image": {
+    "version": "1.0.0",
+    "hash": "c8f5689a6722b3a7ca7735b7f3b457cb3d68a9045135d3c4a19001894df6b42d",
+    "files": {
+      "src/components/atom/blur-image.tsx": "0ace9bd394003f7dee0263d2ee2bb4d7b1450545d6e2d04dd8a8f067b4a8634d",
+      "src/components/atom/blur-placeholder.ts": "cf78c433acf724cac184bfc037ee946d033b136b92bfcad6fe6cdf3d46acad9f"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "blur-in-text": {
+    "version": "1.0.0",
+    "hash": "2a90e965638a0941f486192d5e227834d9348a21c4743c3bac811b649f0a28e5",
+    "files": {
+      "src/components/atom/blur-in-text.tsx": "932c6c56c84a559932cabe4cf02fb7e85bd96c990c3e7cef38a1b307c84057d3"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "book-cover": {
+    "version": "1.0.0",
+    "hash": "ecc1f690b5a603dae6d960fae2864dee551e69776348177d856ed2e599e5b94a",
+    "files": {
+      "src/components/atom/book-cover.tsx": "edbcc016db6099afe57350c2e99f5b5bf990f93457da933546a62dc53fe3e05d"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
   },
   "button-group": {
     "version": "1.0.0",
@@ -196,6 +237,30 @@
     },
     "updatedAt": "2026-12-11T15:47:28.688Z"
   },
+  "count-badge": {
+    "version": "1.0.0",
+    "hash": "2471f7f621c2c1ed716e315aa347d515881e5e1f83611d4b541d4c1749dd105f",
+    "files": {
+      "src/components/atom/count-badge.tsx": "73a4b6559dbe9eff1a8ba5e9a9a70721d7296b5f226015573a57d0fb5bd87011"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "counter": {
+    "version": "1.0.0",
+    "hash": "d6b85277ace114e6db9125631b84390fe36ba8d9c5136569acc6bce71e861e69",
+    "files": {
+      "src/components/atom/counter.tsx": "aeddf79a3661a0e3ff4fa3b495c545cf00b641b189e115f182f2eaddaf09a033"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "country-dropdown": {
+    "version": "1.0.0",
+    "hash": "9dc1215cdd112088de45f0f885c263707d6ebad8e441a4db7ac4fb3799d0921d",
+    "files": {
+      "src/components/atom/country-dropdown.tsx": "0dfe4b32bf81fff4965dc34d12ccd0b3c2b88837728eb42d4bf36444b4dd6e34"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
   "cta-01": {
     "version": "1.0.0",
     "hash": "df29b86f3ceb0c62818b6b41958ae2e51af7e99f5a1e84fecf405fccfe2f52a8",
@@ -267,6 +332,22 @@
       "src/components/atom/divider-with-text.tsx": "1ca52eb8730bdf81bfdc33c19ec6b927bb2d96daa1d95fc45ce338265381a409"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "empty-state": {
+    "version": "1.0.0",
+    "hash": "c8d1f8ba4456b761094bdeadd978d5791be029a2e81a5733637ba572668cfcfe",
+    "files": {
+      "src/components/atom/empty-state.tsx": "cfaf58bb87cc71e184cacb5e19e264b0854dc5a77b5aa4f95c06b4c1342d6c14"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "encrypted-text": {
+    "version": "1.0.0",
+    "hash": "86fddc505d8e7f55a98d677c36c497b46db144c760e12b68369ecac360503fda",
+    "files": {
+      "src/components/atom/encrypted-text.tsx": "5dadd4c4c0fed535421bff50f8e7b3da1e782462842236b4a96e5a06bf2cc10f"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
   },
   "event-01": {
     "version": "1.0.0",
@@ -362,6 +443,14 @@
       "src/registry/bases/base/blocks/features-04/features-04-dictionary.ts": "1909c1e65119e0cc6d9d60832528c1dba912b8fa9633e70f46d555a253954558"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "flip-card": {
+    "version": "1.0.0",
+    "hash": "5b70aaf5562f6d9b708c190bea186b52b88de7aa12225721989bb9db1f7ad235",
+    "files": {
+      "src/components/atom/flip-card.tsx": "66aa473ce441320225b3316f6c6adcbd2035fbf77b2367406db565427a9cbde5"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
   },
   "fonts": {
     "version": "1.0.0",
@@ -644,6 +733,14 @@
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
+  "image-carousel": {
+    "version": "1.0.0",
+    "hash": "548be7515b5f66f888cfa54deb19bf42e3e711c74841f51b5b328c397b6411a2",
+    "files": {
+      "src/components/atom/image-carousel.tsx": "91bf220eaa822ff0cedcebce5a729706e04b26d6cf2eff7b33194c67c88fde97"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
   "infinite-cards": {
     "version": "1.0.0",
     "hash": "89c6da1d2f29caa0dfab60b6a549cf96e2bf0dac8c400fe7aec58b1aafd0ad51",
@@ -659,6 +756,14 @@
       "src/components/atom/infinite-slider.tsx": "c5dcd80cfdd33a46e2f64f3aebff9e1a92e7e4a0e35638084a2ab1df2b3b4610"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "kpi-card": {
+    "version": "1.0.0",
+    "hash": "959421e1c66033320369153bce8b303ab0b6067dad86c901fe1110c71399cd69",
+    "files": {
+      "src/components/atom/kpi-card.tsx": "5204df58cd422ef05bae6e3196a186f77b0ce27974b289c35819cc787f05adec"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
   },
   "labeled-input": {
     "version": "1.0.0",
@@ -683,6 +788,14 @@
       "src/components/atom/labeled-textarea.tsx": "11dd7eac5c283c2671dda31138a943d95f045b4b12ea43bc5bac669e83351b86"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "laurel-rating": {
+    "version": "1.0.0",
+    "hash": "91a2a1d57731368056a63538d524fc5ba3e42c78ed1afd7a478674a93d41ced3",
+    "files": {
+      "src/components/atom/laurel-rating.tsx": "c02a9a821f38134cdc6700aecde9eda7fa9069d841236e019106b0e1cd99e829"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
   },
   "leads-01": {
     "version": "1.0.0",
@@ -752,6 +865,14 @@
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
+  "media-frame": {
+    "version": "1.0.0",
+    "hash": "4789ca263dcb9c641ad520d3299d27fda69334710fbb32ae10be092bebb30ff3",
+    "files": {
+      "src/components/atom/media-frame.tsx": "e43409f9ede29816ad37ecddbc436ceffa9434e3fd12636198c3652e753e34a2"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
   "metric": {
     "version": "1.0.0",
     "hash": "09cdb552fe95bd41c30f6bc23ea705b51102619b6acc578315a3121b657c9165",
@@ -809,6 +930,14 @@
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
+  "number-stepper": {
+    "version": "1.0.0",
+    "hash": "000003f5fff70e249cb322366f91f938979722be7d67045d146eeb8951ac1288",
+    "files": {
+      "src/components/atom/number-stepper.tsx": "30ef02ed2dd4f5b574a0f6f25b9787fd05912f98bc67c5d57fe419291d46ece0"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
   "oauth-button": {
     "version": "1.0.0",
     "hash": "66db833b30bb1cab8f1657370bb11b3c6d5e805c0a89d47100c60f65cbea1429",
@@ -848,6 +977,22 @@
       "src/components/atom/payment-method-selector.tsx": "7cf92660b03d36ca3e8050b0cc98554d07668a5b29f7cc6856c897616f4e10f7"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "phone-input": {
+    "version": "1.0.0",
+    "hash": "7211b7041e532e983d0a030e6b3c7c4ae67cdf1eee75a2ed45a23cd2c66c6e32",
+    "files": {
+      "src/components/atom/phone-input.tsx": "9b42b5746595deb50d131b97eda6689d76f08a48996ab251d80f191a77ba82bc"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "price": {
+    "version": "1.0.0",
+    "hash": "1c0decc00e6d478496e52f8dce21ad64c34072d3389582127d0b77284dccf52a",
+    "files": {
+      "src/components/atom/price.tsx": "d8feccd5a3465f4adaf91ffecb01d616bab058f22535bb2ac4109f5ae4552f23"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
   },
   "pricing-01": {
     "version": "1.0.0",
@@ -922,6 +1067,30 @@
       "src/components/atom/response.tsx": "c5f3ec350d660107d898ff23f5d78d7bd17151f65b40db2cb505e918521c0e04"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "reveal": {
+    "version": "1.0.0",
+    "hash": "81472a1a2dcbe7617470b9f6c806c850ed8ebe70945c35c0e06cfa44ef5c70b6",
+    "files": {
+      "src/components/atom/reveal.tsx": "f115ab42275bda2f7277779eace515d2b8be80b0e7a0790eb9c9088094f80397"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "scroll-words": {
+    "version": "1.0.0",
+    "hash": "e6d71a13d38b590eba565e0b14e1a2f534e0477e4f4204b852ee1688654ced10",
+    "files": {
+      "src/components/atom/scroll-words.tsx": "c2c85f532dca2e3627deef8fd08903471de38f99a251b099af01b73eef019040"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "search-input": {
+    "version": "1.0.0",
+    "hash": "bbb60ab264cb76a947cb80e8c63e0a6b65d3361f0523f41d44b0a4f37ab20a1b",
+    "files": {
+      "src/components/atom/search-input.tsx": "f1fb2590056ac2ff3909bf888a224a691c8233cdfe3f3964fb66ac1564718d7e"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
   },
   "settings-toggle-row": {
     "version": "1.0.0",
@@ -1192,6 +1361,14 @@
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
+  "star-rating": {
+    "version": "1.0.0",
+    "hash": "d0216c3c0580c2185e669560af2dae248e44628f124f69c1d92e4a2b9a9dfea1",
+    "files": {
+      "src/components/atom/star-rating.tsx": "e08a068503d0170a7a411dbef04f9ed90bf5adac82e5c098cd968438054c18c7"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
   "stats": {
     "version": "1.0.0",
     "hash": "a0084672b534ea58e315217d7cf20a07d192e87da2ea61dacdd28fd3f969ab31",
@@ -1219,6 +1396,14 @@
       "src/registry/bases/base/blocks/stats-02/stats-02-dictionary.ts": "f1595f83f3c87a2ede5c9473cbce5623500b0fdcd563bb13fc36fedf92e90b45"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "stepper-flow": {
+    "version": "1.0.0",
+    "hash": "96abdfe8a6030fbaa58fc6e9b75bcf63fd9c1d13413101153bf291bacead0889",
+    "files": {
+      "src/components/atom/stepper-flow.tsx": "19cc2e946555fabc392b5516dca25aa1c3a8e6f08db9b00adb195bb40223b8a9"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
   },
   "sticky-scroll": {
     "version": "1.0.0",
@@ -1336,6 +1521,14 @@
     },
     "updatedAt": "2026-12-11T15:47:28.688Z"
   },
+  "toolbar": {
+    "version": "1.0.0",
+    "hash": "49f7e232c38a800d4c22bc076c785103549acf709906ef4cf25583758d1f214b",
+    "files": {
+      "src/components/atom/toolbar.tsx": "5cbea1379bc6266e6ca2c54a32fd601da930ab4831fb5d84f7ce49bd7b803c82"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
   "two-buttons": {
     "version": "1.0.0",
     "hash": "e99edfdd0ee7a48fac5ec575d9471ead57c111f0bf257506a13ea979eb3cb92a",
@@ -1370,5 +1563,13 @@
       "src/registry/bases/base/blocks/videos-01/videos-01-dictionary.ts": "4167c61f52d04ce15b873078871e323a7863a9ac5fa466c5a972608290c19927"
     },
     "updatedAt": "2026-12-11T15:47:28.688Z"
+  },
+  "view-toggle": {
+    "version": "1.0.0",
+    "hash": "9392cbb9d89ea302d7c4ccad780cb4a43f9301454f7ef7754478e9ee352d28d4",
+    "files": {
+      "src/components/atom/view-toggle.tsx": "29c7ff0ca25159cd8ac288f91f5c393619e75924c24c6ecc9f13172d30c5bb29"
+    },
+    "updatedAt": "2026-12-29T06:09:50.374Z"
   }
 }

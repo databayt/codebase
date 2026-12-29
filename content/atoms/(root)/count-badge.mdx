@@ -1,0 +1,51 @@
+---
+title: Count Badge
+description: Unread count on the corner of an icon
+component: true
+---
+
+<ComponentPreview name="count-badge-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/count-badge
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="count-badge" title="components/atom/count-badge.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { CountBadge } from "@/components/atom/count-badge"
+```
+
+```tsx
+<CountBadge count={3}>
+  <BellIcon />
+</CountBadge>
+```

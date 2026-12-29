@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-frame",
+  "title": "Media Frame",
+  "description": "Fixed-ratio image slot with a patterned placeholder",
+  "registryDependencies": [
+    "@codebase/blur-image"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/media-frame.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { BlurImage, type BlurImageProps } from \"@/components/atom/blur-image\"\n\nconst ratios = {\n  \"16/9\": \"aspect-video\",\n  \"4/3\": \"aspect-[4/3]\",\n  \"3/2\": \"aspect-[3/2]\",\n  \"1/1\": \"aspect-square\",\n  \"4/5\": \"aspect-[4/5]\",\n  \"21/9\": \"aspect-[21/9]\",\n}\n\nexport interface MediaFrameProps extends Omit<BlurImageProps, \"src\" | \"alt\" | \"fill\" | \"width\" | \"height\"> {\n  src?: BlurImageProps[\"src\"] | null\n  alt?: string\n  ratio?: keyof typeof ratios\n  /** Caption inside the placeholder, e.g. \"Photo coming soon\". */\n  label?: string\n  /** Classes for the image itself; `className` goes to the frame. */\n  imageClassName?: string\n}\n\n/** Fixed-ratio image slot; shows a patterned placeholder until there is a photo. */\nexport function MediaFrame({\n  src,\n  alt = \"\",\n  ratio = \"4/3\",\n  label,\n  sizes = \"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw\",\n  imageClassName,\n  className,\n  ...props\n}: MediaFrameProps) {\n  const pattern = React.useId()\n\n  return (\n    <div className={cn(\"relative w-full overflow-hidden rounded-xl bg-muted\", ratios[ratio], className)}>\n      {src ? (\n        <BlurImage src={src} alt={alt} fill sizes={sizes} className={cn(\"object-cover\", imageClassName)} {...props} />\n      ) : (\n        <div className=\"absolute inset-0 flex items-end p-4 text-muted-foreground\">\n          <svg aria-hidden=\"true\" className=\"absolute inset-0 size-full opacity-15\">\n            <defs>\n              <pattern id={pattern} width=\"28\" height=\"28\" patternUnits=\"userSpaceOnUse\">\n                <path d=\"M14 0 28 14 14 28 0 14Z\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.25\" />\n                <circle cx=\"14\" cy=\"14\" r=\"2\" fill=\"currentColor\" />\n              </pattern>\n            </defs>\n            <rect width=\"100%\" height=\"100%\" fill={`url(#${pattern})`} />\n          </svg>\n          {label && <span className=\"relative text-xs font-medium\">{label}</span>}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/media-frame.tsx"
+    }
+  ],
+  "categories": [
+    "display",
+    "layout"
+  ],
+  "type": "registry:component"
+}

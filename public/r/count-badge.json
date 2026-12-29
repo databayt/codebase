@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count-badge",
+  "title": "Count Badge",
+  "description": "Unread count on the corner of an icon",
+  "registryDependencies": [
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/count-badge.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Badge } from \"@/components/ui/badge\"\n\nexport interface CountBadgeProps {\n  count: number\n  /** Past this the badge shows \"99+\". */\n  max?: number\n  /** The icon the count rides on. */\n  children?: React.ReactNode\n  className?: string\n}\n\n/** Unread count on the corner of an icon; renders the icon alone at zero. */\nexport function CountBadge({ count, max = 99, children, className }: CountBadgeProps) {\n  return (\n    <span className=\"relative inline-flex\">\n      {children}\n      {count > 0 && (\n        <Badge\n          variant=\"destructive\"\n          className={cn(\n            \"pointer-events-none absolute -end-2 -top-2 h-4 min-w-4 animate-in justify-center bg-destructive px-1 dark:bg-destructive text-[10px] leading-none font-semibold text-white tabular-nums dark:text-background duration-200 fade-in-0 zoom-in-0\",\n            className\n          )}\n        >\n          <bdi dir=\"ltr\">{count > max ? `${max}+` : count}</bdi>\n        </Badge>\n      )}\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/count-badge.tsx"
+    }
+  ],
+  "categories": [
+    "display"
+  ],
+  "type": "registry:component"
+}

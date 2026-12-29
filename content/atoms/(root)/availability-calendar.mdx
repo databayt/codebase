@@ -1,0 +1,49 @@
+---
+title: Availability Calendar
+description: Inline booking calendar with blocked dates and a nights count
+component: true
+---
+
+<ComponentPreview name="availability-calendar-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/availability-calendar
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="availability-calendar" title="components/atom/availability-calendar.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { AvailabilityCalendar } from "@/components/atom/availability-calendar"
+```
+
+```tsx
+<AvailabilityCalendar value={range} onValueChange={setRange} blockedDates={taken} />
+```

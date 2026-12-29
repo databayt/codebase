@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "encrypted-text",
+  "title": "Encrypted Text",
+  "description": "Text that decodes itself, in Latin or Arabic script",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/encrypted-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useInView, useReducedMotion } from \"framer-motion\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst LATIN = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+\"\nconst ARABIC = \"ابتثجحخدذرزسشصضطظعغفقكلمنهوي\"\n\nexport interface EncryptedTextProps {\n  text: string\n  /** Milliseconds per revealed character. */\n  speed?: number\n  /** Characters to scramble with; picked from the text's script by default. */\n  charset?: string\n  /** Classes for the part that is still scrambled. */\n  scrambledClassName?: string\n  className?: string\n}\n\n/** Text that decodes itself, one character at a time, when it scrolls into view. */\nexport function EncryptedText({ text, speed = 50, charset, scrambledClassName, className }: EncryptedTextProps) {\n  const ref = React.useRef<HTMLSpanElement>(null)\n  const inView = useInView(ref, { once: true })\n  const reduce = useReducedMotion()\n  const [frame, setFrame] = React.useState<{ shown: string; scrambled: string } | null>(null)\n\n  React.useEffect(() => {\n    if (!inView || reduce) return\n    const set = charset ?? (/[\\u0600-\\u06FF]/.test(text) ? ARABIC : LATIN)\n    const chars = Array.from(text)\n    let revealed = 0\n\n    const timer = setInterval(() => {\n      if (revealed > chars.length) {\n        clearInterval(timer)\n        setFrame(null)\n        return\n      }\n      setFrame({\n        shown: chars.slice(0, revealed).join(\"\"),\n        scrambled: chars\n          .slice(revealed)\n          .map((char) => (/\\s/.test(char) ? char : set[Math.floor(Math.random() * set.length)]))\n          .join(\"\"),\n      })\n      revealed += 1\n    }, speed)\n\n    return () => clearInterval(timer)\n  }, [inView, reduce, text, speed, charset])\n\n  return (\n    <span ref={ref} className={className}>\n      <span className=\"sr-only\">{text}</span>\n      <span aria-hidden=\"true\">\n        {frame ? (\n          <>\n            {frame.shown}\n            <span className={cn(\"text-muted-foreground\", scrambledClassName)}>{frame.scrambled}</span>\n          </>\n        ) : (\n          text\n        )}\n      </span>\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/encrypted-text.tsx"
+    }
+  ],
+  "categories": [
+    "animation",
+    "display"
+  ],
+  "type": "registry:component"
+}

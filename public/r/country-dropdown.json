@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "country-dropdown",
+  "title": "Country Dropdown",
+  "description": "Searchable country select with flags and localized names",
+  "dependencies": [
+    "country-data-list",
+    "react-circle-flags"
+  ],
+  "registryDependencies": [
+    "button",
+    "command",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/country-dropdown.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { lookup } from \"country-data-list\"\nimport { CheckIcon, ChevronsUpDownIcon } from \"lucide-react\"\nimport { CircleFlag } from \"react-circle-flags\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Command,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from \"@/components/ui/command\"\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\n\nexport interface CountryDropdownProps {\n  /** ISO 3166-1 alpha-2 code, e.g. \"SD\". */\n  value?: string\n  onValueChange?: (code: string) => void\n  /** BCP 47 locale for the country names. */\n  locale?: string\n  placeholder?: string\n  searchPlaceholder?: string\n  emptyMessage?: string\n  disabled?: boolean\n  className?: string\n}\n\nconst countries: { alpha2: string; name: string }[] = lookup.countries({ status: \"assigned\" })\n\n/** Searchable country select with flags; matches the localized and the English name. */\nexport function CountryDropdown({\n  value,\n  onValueChange,\n  locale = \"en\",\n  placeholder = \"Select country\",\n  searchPlaceholder = \"Search country...\",\n  emptyMessage = \"No country found.\",\n  disabled,\n  className,\n}: CountryDropdownProps) {\n  const [open, setOpen] = React.useState(false)\n\n  const options = React.useMemo(() => {\n    const names = new Intl.DisplayNames([locale], { type: \"region\" })\n    return countries\n      .map(({ alpha2, name }) => ({ code: alpha2, english: name, name: names.of(alpha2) ?? name }))\n      .sort((a, b) => a.name.localeCompare(b.name, locale))\n  }, [locale])\n  const selected = options.find((option) => option.code === value)\n\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger\n        disabled={disabled}\n        render={\n          <Button\n            variant=\"outline\"\n            role=\"combobox\"\n            aria-expanded={open}\n            className={cn(\"w-full justify-between font-normal\", !selected && \"text-muted-foreground\", className)}\n          />\n        }\n      >\n        {selected ? (\n          <span className=\"flex min-w-0 items-center gap-2\">\n            <CircleFlag countryCode={selected.code.toLowerCase()} alt=\"\" className=\"size-4 shrink-0\" />\n            <span className=\"truncate\">{selected.name}</span>\n          </span>\n        ) : (\n          placeholder\n        )}\n        <ChevronsUpDownIcon className=\"opacity-50\" />\n      </PopoverTrigger>\n      <PopoverContent align=\"start\" className=\"w-(--anchor-width) min-w-60 p-0\">\n        <Command>\n          <CommandInput placeholder={searchPlaceholder} />\n          <CommandList>\n            <CommandEmpty>{emptyMessage}</CommandEmpty>\n            <CommandGroup>\n              {options.map((option) => (\n                <CommandItem\n                  key={option.code}\n                  value={`${option.name} ${option.english} ${option.code}`}\n                  onSelect={() => {\n                    onValueChange?.(option.code)\n                    setOpen(false)\n                  }}\n                >\n                  <CircleFlag\n                    countryCode={option.code.toLowerCase()}\n                    alt=\"\"\n                    loading=\"lazy\"\n                    className=\"size-4 shrink-0\"\n                  />\n                  <span className=\"truncate\">{option.name}</span>\n                  <CheckIcon className={cn(\"ms-auto size-4\", option.code !== value && \"invisible\")} />\n                </CommandItem>\n              ))}\n            </CommandGroup>\n          </CommandList>\n        </Command>\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/country-dropdown.tsx"
+    }
+  ],
+  "categories": [
+    "form",
+    "interactive"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blur-image",
+  "title": "Blur Image",
+  "description": "Image that arrives blurred and sharpens as it loads",
+  "files": [
+    {
+      "path": "src/components/atom/blur-image.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport Image, { type ImageProps } from \"next/image\"\n\nimport { cn } from \"@/lib/utils\"\nimport { NEUTRAL_BLUR } from \"@/components/atom/blur-placeholder\"\n\nexport type BlurImageProps = ImageProps & {\n  /** Fade only, no blur. Use for small icons, logos and avatars. */\n  plain?: boolean\n}\n\n/**\n * next/image drop-in: the photo arrives blurred and sharpens as it loads.\n * The parent owns the box (`relative overflow-hidden bg-muted` plus an aspect\n * ratio), which also keeps the slight scale from spilling.\n */\nexport function BlurImage({\n  className,\n  onLoad,\n  plain = false,\n  placeholder,\n  blurDataURL,\n  alt,\n  ...props\n}: BlurImageProps) {\n  const [loaded, setLoaded] = React.useState(false)\n\n  // Static imports carry their own blurDataURL.\n  const staticBlur = typeof props.src === \"object\" && \"blurDataURL\" in props.src\n  const blur = blurDataURL ?? (staticBlur ? undefined : NEUTRAL_BLUR)\n\n  return (\n    <Image\n      {...props}\n      alt={alt}\n      placeholder={placeholder ?? (plain ? \"empty\" : \"blur\")}\n      blurDataURL={plain ? undefined : blur}\n      data-loaded={loaded ? \"\" : undefined}\n      onLoad={(event) => {\n        setLoaded(true)\n        onLoad?.(event)\n      }}\n      className={cn(\n        \"transition-[filter,scale,opacity] duration-700 ease-out motion-reduce:transition-none\",\n        loaded\n          ? \"scale-100 opacity-100 blur-none\"\n          : plain\n            ? \"opacity-0\"\n            : \"scale-105 blur-xl motion-reduce:scale-100 motion-reduce:blur-none\",\n        className\n      )}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/blur-image.tsx"
+    },
+    {
+      "path": "src/components/atom/blur-placeholder.ts",
+      "content": "// Plain module (no \"use client\"): server components compute a `blurDataURL`\n// here, and calling a function exported from a client module would throw.\n\n/** Neutral 16×10 placeholder for images with no stored blur; reads in light and dark. */\nexport const NEUTRAL_BLUR =\n  \"data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoQAAwAA4BaJaQAA3AA/vEAgAA=\"\n\n/** A solid-colour placeholder from a hex the data already carries. */\nexport function blurFromColor(color: string | null | undefined) {\n  const hex = color?.trim()\n  if (!hex || !/^#[0-9a-fA-F]{3,8}$/.test(hex)) return undefined\n  return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect width='1' height='1' fill='%23${hex.slice(1)}'/%3E%3C/svg%3E`\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/blur-placeholder.ts"
+    }
+  ],
+  "categories": [
+    "display",
+    "animation"
+  ],
+  "type": "registry:component"
+}

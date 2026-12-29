@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-input",
+  "title": "Search Input",
+  "description": "Debounced search field with a clear button",
+  "registryDependencies": [
+    "input-group"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/search-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { SearchIcon, XIcon } from \"lucide-react\"\n\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupButton,\n  InputGroupInput,\n} from \"@/components/ui/input-group\"\n\nexport interface SearchInputProps {\n  value: string\n  onValueChange: (value: string) => void\n  /** Delay in ms before a keystroke is reported. */\n  debounceMs?: number\n  placeholder?: string\n  /** Accessible name; defaults to the placeholder. */\n  label?: string\n  clearLabel?: string\n  className?: string\n}\n\n/** Search field that reports changes after a pause and clears at once. */\nexport function SearchInput({\n  value,\n  onValueChange,\n  debounceMs = 300,\n  placeholder = \"Search...\",\n  label = placeholder,\n  clearLabel = \"Clear search\",\n  className,\n}: SearchInputProps) {\n  const [local, setLocal] = React.useState(value)\n  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)\n  const reported = React.useRef(value)\n\n  // Follow outside changes, but not the echo of our own report: that would\n  // drop whatever was typed since.\n  React.useEffect(() => {\n    if (value === reported.current) return\n    clearTimeout(timer.current)\n    reported.current = value\n    setLocal(value)\n  }, [value])\n\n  React.useEffect(() => () => clearTimeout(timer.current), [])\n\n  const report = (next: string) => {\n    reported.current = next\n    onValueChange(next)\n  }\n\n  return (\n    <InputGroup className={className}>\n      <InputGroupAddon>\n        <SearchIcon />\n      </InputGroupAddon>\n      <InputGroupInput\n        type=\"search\"\n        aria-label={label}\n        placeholder={placeholder}\n        value={local}\n        onChange={(event) => {\n          const next = event.target.value\n          setLocal(next)\n          clearTimeout(timer.current)\n          timer.current = setTimeout(() => report(next), debounceMs)\n        }}\n        className=\"[&::-webkit-search-cancel-button]:appearance-none\"\n      />\n      {local && (\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupButton\n            size=\"icon-xs\"\n            aria-label={clearLabel}\n            onClick={() => {\n              clearTimeout(timer.current)\n              setLocal(\"\")\n              report(\"\")\n            }}\n          >\n            <XIcon />\n          </InputGroupButton>\n        </InputGroupAddon>\n      )}\n    </InputGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/search-input.tsx"
+    }
+  ],
+  "categories": [
+    "form",
+    "interactive"
+  ],
+  "type": "registry:component"
+}

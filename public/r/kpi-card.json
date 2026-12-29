@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kpi-card",
+  "title": "Kpi Card",
+  "description": "Headline number with a label, a change and a hint",
+  "registryDependencies": [
+    "card"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/kpi-card.tsx",
+      "content": "import * as React from \"react\"\nimport { TrendingDownIcon, TrendingUpIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Card, CardContent, CardDescription, CardTitle } from \"@/components/ui/card\"\n\nexport interface KpiCardProps {\n  label: string\n  value: React.ReactNode\n  hint?: string\n  /** Change text, e.g. \"+12%\". */\n  change?: string\n  trend?: \"up\" | \"down\"\n  className?: string\n}\n\n/** One headline number with a label, an optional change and a hint. */\nexport function KpiCard({ label, value, hint, change, trend, className }: KpiCardProps) {\n  const TrendIcon = trend === \"down\" ? TrendingDownIcon : TrendingUpIcon\n\n  return (\n    <Card size=\"sm\" className={className}>\n      <CardContent className=\"flex flex-col gap-1.5\">\n        <CardDescription>{label}</CardDescription>\n        <CardTitle className=\"text-2xl font-semibold tabular-nums group-data-[size=sm]/card:text-2xl\">{value}</CardTitle>\n        {(change || hint) && (\n          <p className=\"flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground\">\n            {change && (\n              <span\n                className={cn(\n                  \"inline-flex items-center gap-1 font-medium text-foreground\",\n                  trend === \"down\" && \"text-destructive\"\n                )}\n              >\n                {trend && <TrendIcon aria-hidden=\"true\" className=\"size-3.5\" />}\n                <bdi>{change}</bdi>\n              </span>\n            )}\n            {hint}\n          </p>\n        )}\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/kpi-card.tsx"
+    }
+  ],
+  "categories": [
+    "card",
+    "data"
+  ],
+  "type": "registry:component"
+}

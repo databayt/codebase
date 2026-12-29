@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal",
+  "title": "Reveal",
+  "description": "Fade and rise once on scroll, visible without JavaScript",
+  "files": [
+    {
+      "path": "src/components/atom/reveal.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface RevealProps extends React.ComponentProps<\"div\"> {\n  /** Milliseconds; stagger siblings with it. */\n  delay?: number\n}\n\n/**\n * Fade and small rise, once, as the block scrolls into view. The server sends\n * it visible and only blocks below the fold are hidden after mount, so no-JS\n * and reduced-motion readers always see the content.\n */\nexport function Reveal({ delay = 0, className, style, ...props }: RevealProps) {\n  const ref = React.useRef<HTMLDivElement>(null)\n\n  React.useEffect(() => {\n    const el = ref.current\n    if (!el || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return\n    if (el.getBoundingClientRect().top < window.innerHeight) return\n\n    el.dataset.reveal = \"hidden\"\n    const observer = new IntersectionObserver(\n      ([entry]) => {\n        if (!entry.isIntersecting) return\n        el.dataset.reveal = \"shown\"\n        observer.disconnect()\n      },\n      { rootMargin: \"0px 0px -80px 0px\" }\n    )\n    observer.observe(el)\n    return () => {\n      observer.disconnect()\n      delete el.dataset.reveal\n    }\n  }, [])\n\n  return (\n    <div\n      ref={ref}\n      style={{ transitionDelay: `${delay}ms`, ...style }}\n      className={cn(\n        \"data-[reveal=hidden]:translate-y-6 data-[reveal=hidden]:opacity-0 data-[reveal=shown]:transition-[opacity,translate] data-[reveal=shown]:duration-700 data-[reveal=shown]:ease-out\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/reveal.tsx"
+    }
+  ],
+  "categories": [
+    "animation",
+    "layout"
+  ],
+  "type": "registry:component"
+}

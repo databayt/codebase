@@ -1,0 +1,51 @@
+---
+title: Blur Image
+description: Image that arrives blurred and sharpens as it loads
+component: true
+---
+
+<ComponentPreview name="blur-image-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/blur-image
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="blur-image" title="components/atom/blur-image.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { BlurImage } from "@/components/atom/blur-image"
+```
+
+```tsx
+<div className="relative aspect-video overflow-hidden bg-muted">
+  <BlurImage src={src} alt="" fill className="object-cover" />
+</div>
+```

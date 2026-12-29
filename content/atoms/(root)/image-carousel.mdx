@@ -1,0 +1,49 @@
+---
+title: Image Carousel
+description: Card photo strip with native swipe, hover arrows and sliding dots
+component: true
+---
+
+<ComponentPreview name="image-carousel-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/image-carousel
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="image-carousel" title="components/atom/image-carousel.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ImageCarousel } from "@/components/atom/image-carousel"
+```
+
+```tsx
+<ImageCarousel images={[{ src, alt }]} />
+```

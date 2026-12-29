@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "laurel-rating",
+  "title": "Laurel Rating",
+  "description": "Large score framed by a laurel wreath",
+  "files": [
+    {
+      "path": "src/components/atom/laurel-rating.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Leaves along one branch: x, y, rotation. The other side is mirrored.\nconst leaves = [\n  [33, 88, 62],\n  [22, 77, 42],\n  [14, 63, 22],\n  [11, 47, 4],\n  [14, 31, -16],\n  [22, 17, -36],\n] as const\n\nfunction Laurel({ className }: { className?: string }) {\n  return (\n    <svg viewBox=\"0 0 48 100\" fill=\"currentColor\" aria-hidden=\"true\" className={cn(\"h-[1.4em] w-auto\", className)}>\n      <path d=\"M42 95C20 86 10 62 26 12\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n      {leaves.map(([x, y, angle]) => (\n        <ellipse key={y} cx={x} cy={y} rx=\"4.5\" ry=\"9.5\" transform={`rotate(${-angle} ${x} ${y})`} />\n      ))}\n    </svg>\n  )\n}\n\nexport interface LaurelRatingProps {\n  /** The number between the branches, e.g. \"4.9\". */\n  value: React.ReactNode\n  title?: string\n  description?: string\n  className?: string\n}\n\n/** Large score framed by a laurel wreath, for a top-rated item. */\nexport function LaurelRating({ value, title, description, className }: LaurelRatingProps) {\n  return (\n    <div className={cn(\"flex flex-col items-center text-center\", className)}>\n      {/* The wreath is symmetric, so its halves keep their sides in RTL. */}\n      <div dir=\"ltr\" className=\"flex items-center gap-1 text-6xl font-semibold tracking-tight tabular-nums\">\n        <Laurel />\n        <span>{value}</span>\n        <Laurel className=\"-scale-x-100\" />\n      </div>\n      {title && <p className=\"mt-3 text-lg font-semibold\">{title}</p>}\n      {description && <p className=\"mt-1 max-w-xs text-sm text-balance text-muted-foreground\">{description}</p>}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/laurel-rating.tsx"
+    }
+  ],
+  "categories": [
+    "display"
+  ],
+  "type": "registry:component"
+}

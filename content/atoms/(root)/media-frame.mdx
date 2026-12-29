@@ -1,0 +1,49 @@
+---
+title: Media Frame
+description: Fixed-ratio image slot with a patterned placeholder
+component: true
+---
+
+<ComponentPreview name="media-frame-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/media-frame
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="media-frame" title="components/atom/media-frame.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MediaFrame } from "@/components/atom/media-frame"
+```
+
+```tsx
+<MediaFrame src={photo} alt="" ratio="16/9" label="Photo coming soon" />
+```

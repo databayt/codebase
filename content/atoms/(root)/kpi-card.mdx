@@ -1,0 +1,49 @@
+---
+title: Kpi Card
+description: Headline number with a label, a change and a hint
+component: true
+---
+
+<ComponentPreview name="kpi-card-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/kpi-card
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="kpi-card" title="components/atom/kpi-card.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { KpiCard } from "@/components/atom/kpi-card"
+```
+
+```tsx
+<KpiCard label="Revenue" value="$45,231" change="+20%" trend="up" />
+```

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-stepper",
+  "title": "Number Stepper",
+  "description": "Number field with minus and plus buttons and a range",
+  "registryDependencies": [
+    "button",
+    "button-group",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "src/components/atom/number-stepper.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { MinusIcon, PlusIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\nimport { Input } from \"@/components/ui/input\"\n\nexport interface NumberStepperProps {\n  value: number\n  onValueChange: (value: number) => void\n  min?: number\n  max?: number\n  step?: number\n  disabled?: boolean\n  /** Accessible name of the field. */\n  label?: string\n  decrementLabel?: string\n  incrementLabel?: string\n  className?: string\n}\n\n/** Number field with minus and plus buttons; typed values are clamped on blur. */\nexport function NumberStepper({\n  value,\n  onValueChange,\n  min = 0,\n  max = 999,\n  step = 1,\n  disabled,\n  label = \"Quantity\",\n  decrementLabel = \"Decrease\",\n  incrementLabel = \"Increase\",\n  className,\n}: NumberStepperProps) {\n  // Held while typing, so the field can be empty or out of range for a moment.\n  const [draft, setDraft] = React.useState<string | null>(null)\n  const clamp = (n: number) => Math.min(max, Math.max(min, n))\n\n  const commit = () => {\n    if (draft === null) return\n    const parsed = Number(draft)\n    if (draft.trim() !== \"\" && Number.isFinite(parsed)) onValueChange(clamp(parsed))\n    setDraft(null)\n  }\n\n  return (\n    <ButtonGroup className={className}>\n      <Button\n        type=\"button\"\n        variant=\"outline\"\n        size=\"icon\"\n        aria-label={decrementLabel}\n        disabled={disabled || value <= min}\n        onClick={() => onValueChange(clamp(value - step))}\n      >\n        <MinusIcon />\n      </Button>\n      <Input\n        inputMode=\"numeric\"\n        aria-label={label}\n        disabled={disabled}\n        value={draft ?? value}\n        onChange={(event) => setDraft(event.target.value)}\n        onBlur={commit}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\") commit()\n        }}\n        className=\"w-14 text-center tabular-nums\"\n      />\n      <Button\n        type=\"button\"\n        variant=\"outline\"\n        size=\"icon\"\n        aria-label={incrementLabel}\n        disabled={disabled || value >= max}\n        onClick={() => onValueChange(clamp(value + step))}\n      >\n        <PlusIcon />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/atom/number-stepper.tsx"
+    }
+  ],
+  "categories": [
+    "form",
+    "interactive"
+  ],
+  "type": "registry:component"
+}

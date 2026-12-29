@@ -1,0 +1,49 @@
+---
+title: Phone Input
+description: International phone field with a searchable country picker
+component: true
+---
+
+<ComponentPreview name="phone-input-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/phone-input
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="phone-input" title="components/atom/phone-input.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PhoneInput } from "@/components/atom/phone-input"
+```
+
+```tsx
+<PhoneInput value={phone} onValueChange={setPhone} defaultCountry="SD" locale="ar" />
+```
