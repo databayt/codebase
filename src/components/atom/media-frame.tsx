@@ -45,9 +45,8 @@ export function MediaFrame({
         <div className="absolute inset-0 flex items-end p-4 text-muted-foreground">
           <svg aria-hidden="true" className="absolute inset-0 size-full opacity-15">
             <defs>
-              <pattern id={pattern} width="28" height="28" patternUnits="userSpaceOnUse">
-                <path d="M14 0 28 14 14 28 0 14Z" fill="none" stroke="currentColor" strokeWidth="1.25" />
-                <circle cx="14" cy="14" r="2" fill="currentColor" />
+              <pattern id={pattern} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M0 0V10" stroke="currentColor" strokeWidth="2" />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill={`url(#${pattern})`} />

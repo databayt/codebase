@@ -866,12 +866,12 @@
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
   "media-frame": {
-    "version": "1.0.0",
-    "hash": "4789ca263dcb9c641ad520d3299d27fda69334710fbb32ae10be092bebb30ff3",
+    "version": "1.0.1",
+    "hash": "8734a0108653d318e7266f081da6b41a8099a022528c033d929ca8e9f066a78b",
     "files": {
-      "src/components/atom/media-frame.tsx": "e43409f9ede29816ad37ecddbc436ceffa9434e3fd12636198c3652e753e34a2"
+      "src/components/atom/media-frame.tsx": "b7a08c85eaff0f37ec087e0e5639367207099ba0da122a8e1be937f9fd30fddf"
     },
-    "updatedAt": "2026-12-29T06:09:50.374Z"
+    "updatedAt": "2026-12-29T06:13:05.077Z"
   },
   "metric": {
     "version": "1.0.0",
