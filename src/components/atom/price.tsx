@@ -29,7 +29,11 @@ export function Price({
       currencyDisplay: "narrowSymbol",
       // Whole amounts drop the ".00".
       ...(Number.isInteger(value) && { minimumFractionDigits: 0 }),
-    }).format(value)
+    })
+      .formatToParts(value)
+      // Isolated, or the "$" of "US$" jumps to its other side in Arabic.
+      .map((part) => (part.type === "currency" ? `\u2068${part.value}\u2069` : part.value))
+      .join("")
 
   return (
     <span className={cn("inline-flex items-baseline gap-2 whitespace-nowrap tabular-nums", className)}>

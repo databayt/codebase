@@ -85,7 +85,13 @@ export function AvailabilityCalendar({
               formatWeekdayName: (date) => date.toLocaleDateString(locale?.code ?? "en", { weekday: "narrow" }),
             }}
             // Side by side only when the container, not the viewport, has room.
-            classNames={{ months: "relative flex w-fit flex-col gap-6 @min-[600px]:flex-row", month: "flex w-fit flex-col gap-4" }}
+            classNames={{
+              months: "relative flex w-fit flex-col gap-6 @min-[600px]:flex-row",
+              month: "flex w-fit flex-col gap-4",
+              // A site's own table styles would draw a line under every row.
+              weekdays: "flex border-0",
+              week: "mt-2 flex w-full border-0",
+            }}
             className="max-w-full p-0 [--cell-size:--spacing(10)]"
           />
         )}
