@@ -2517,4 +2517,527 @@ export const blocks: Registry["items"] = [
       iframeHeight: "600px",
     },
   },
+  {
+    name: "articles-02",
+    title: "Articles 02",
+    description: "Editorial front page with a lead banner, ruled sections, article rows with bylines, media cards and a load-more list.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "avatar",
+      "button",
+      "@codebase/media-frame"
+    ],
+    files: [
+      {
+        path: "blocks/articles-02/page.tsx",
+        type: "registry:page",
+        target: "app/articles-02/page.tsx"
+      },
+      {
+        path: "blocks/articles-02/components/articles-02-cards.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/articles-02/components/articles-02-list.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/articles-02/components/articles-02.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/articles-02/articles-02-dictionary.ts",
+        type: "registry:file",
+        target: "app/articles-02/articles-02-dictionary.ts"
+      }
+    ],
+    categories: [
+      "blog"
+    ],
+    meta: {
+      iframeHeight: "1800px"
+    }
+  },
+  {
+    name: "brochure-01",
+    title: "Brochure 01",
+    description: "Printable tri-fold brochure with outside and inside A4 landscape sheets, scaled to fit on screen and stacked on small screens.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "button",
+      "@codebase/media-frame"
+    ],
+    files: [
+      {
+        path: "blocks/brochure-01/page.tsx",
+        type: "registry:page",
+        target: "app/brochure-01/page.tsx"
+      },
+      {
+        path: "blocks/brochure-01/components/brochure-01-parts.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/brochure-01/components/brochure-01-sheets.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/brochure-01/components/brochure-01.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/brochure-01/brochure-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/brochure-01/brochure-01-dictionary.ts"
+      }
+    ],
+    categories: [
+      "brochure"
+    ],
+    meta: {
+      iframeHeight: "1800px"
+    }
+  },
+  {
+    name: "features-05",
+    title: "Features 05",
+    description: "Offer switcher with a vertical tab list that changes a large media and detail panel.",
+    type: "registry:block",
+    dependencies: [
+      "@base-ui/react"
+    ],
+    registryDependencies: [
+      "badge",
+      "button",
+      "tabs",
+      "@codebase/media-frame"
+    ],
+    files: [
+      {
+        path: "blocks/features-05/page.tsx",
+        type: "registry:page",
+        target: "app/features-05/page.tsx"
+      },
+      {
+        path: "blocks/features-05/components/features-05.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/features-05/features-05-dictionary.ts",
+        type: "registry:file",
+        target: "app/features-05/features-05-dictionary.ts"
+      }
+    ],
+    categories: [
+      "features"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "gallery-01",
+    title: "Gallery 01",
+    description: "Five-photo grid that opens a full-screen photo tour with room thumbnails and photos grouped by room.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "button",
+      "dialog",
+      "@codebase/media-frame"
+    ],
+    files: [
+      {
+        path: "blocks/gallery-01/page.tsx",
+        type: "registry:page",
+        target: "app/gallery-01/page.tsx"
+      },
+      {
+        path: "blocks/gallery-01/components/gallery-01.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/gallery-01/components/gallery-01-tour.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/gallery-01/gallery-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/gallery-01/gallery-01-dictionary.ts"
+      }
+    ],
+    categories: [
+      "gallery"
+    ],
+    meta: {
+      iframeHeight: "700px"
+    }
+  },
+  {
+    name: "hero-10",
+    title: "Hero 10",
+    description: "Hero with a claim-your-link field between two drifting columns of profile cards with drawn avatars.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "button",
+      "input-group"
+    ],
+    files: [
+      {
+        path: "blocks/hero-10/page.tsx",
+        type: "registry:page",
+        target: "app/hero-10/page.tsx"
+      },
+      {
+        path: "blocks/hero-10/components/hero-10.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/hero-10/components/hero-10-claim.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/hero-10/components/hero-10-showcase.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/hero-10/hero-10-dictionary.ts",
+        type: "registry:file",
+        target: "app/hero-10/hero-10-dictionary.ts"
+      }
+    ],
+    categories: [
+      "hero"
+    ],
+    meta: {
+      iframeHeight: "800px"
+    }
+  },
+  {
+    name: "hero-11",
+    title: "Hero 11",
+    description: "Full-screen hero slider with drawn scenes, autoplay with pause, swipe, arrow keys and right-to-left support.",
+    type: "registry:block",
+    dependencies: [
+      "framer-motion"
+    ],
+    registryDependencies: [
+      "button"
+    ],
+    files: [
+      {
+        path: "blocks/hero-11/page.tsx",
+        type: "registry:page",
+        target: "app/hero-11/page.tsx"
+      },
+      {
+        path: "blocks/hero-11/components/hero-11-scenes.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/hero-11/components/hero-11.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/hero-11/hero-11-dictionary.ts",
+        type: "registry:file",
+        target: "app/hero-11/hero-11-dictionary.ts"
+      }
+    ],
+    categories: [
+      "hero"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "listing-01",
+    title: "Listing 01",
+    description: "Rental detail page with photo grid, amenities, availability calendar, reviews, host and a reservation card that becomes a bottom bar on phones.",
+    type: "registry:block",
+    dependencies: [
+      "react-day-picker"
+    ],
+    registryDependencies: [
+      "avatar",
+      "button",
+      "dialog",
+      "@codebase/availability-calendar",
+      "@codebase/laurel-rating",
+      "@codebase/media-frame",
+      "@codebase/number-stepper",
+      "@codebase/price"
+    ],
+    files: [
+      {
+        path: "blocks/listing-01/page.tsx",
+        type: "registry:page",
+        target: "app/listing-01/page.tsx"
+      },
+      {
+        path: "blocks/listing-01/components/listing-01.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/listing-01/components/listing-01-header.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/listing-01/components/listing-01-photos.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/listing-01/components/listing-01-sections.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/listing-01/components/listing-01-reserve.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/listing-01/listing-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/listing-01/listing-01-dictionary.ts"
+      }
+    ],
+    categories: [
+      "product"
+    ],
+    meta: {
+      iframeHeight: "1000px"
+    }
+  },
+  {
+    name: "onboarding-01",
+    title: "Onboarding 01",
+    description: "Full-height four-step setup wizard with selection cards, counters, validated text fields, a review step and a segmented progress footer.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "button",
+      "input",
+      "radio-group",
+      "textarea",
+      "@codebase/number-stepper"
+    ],
+    files: [
+      {
+        path: "blocks/onboarding-01/page.tsx",
+        type: "registry:page",
+        target: "app/onboarding-01/page.tsx"
+      },
+      {
+        path: "blocks/onboarding-01/components/onboarding-01.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/onboarding-01/components/onboarding-01-steps.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/onboarding-01/onboarding-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/onboarding-01/onboarding-01-dictionary.ts"
+      }
+    ],
+    categories: [
+      "onboarding"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "product-01",
+    title: "Product 01",
+    description: "Product detail page with a thumbnail rail and swipeable gallery, colour and size radio groups, add to bag, favourite toggle and accordion details.",
+    type: "registry:block",
+    dependencies: [
+      "@base-ui/react"
+    ],
+    registryDependencies: [
+      "accordion",
+      "button",
+      "radio-group",
+      "@codebase/media-frame",
+      "@codebase/price",
+      "@codebase/star-rating"
+    ],
+    files: [
+      {
+        path: "blocks/product-01/page.tsx",
+        type: "registry:page",
+        target: "app/product-01/page.tsx"
+      },
+      {
+        path: "blocks/product-01/components/product-01.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/product-01/components/product-01-gallery.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/product-01/components/product-01-options.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/product-01/product-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/product-01/product-01-dictionary.ts"
+      }
+    ],
+    categories: [
+      "product"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "product-02",
+    title: "Product 02",
+    description: "Product listing with a result count, collapsible checkbox filters, a sort menu, a mobile filter sheet, a card grid and an empty state.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "accordion",
+      "badge",
+      "button",
+      "checkbox",
+      "dropdown-menu",
+      "sheet",
+      "@codebase/empty-state",
+      "@codebase/media-frame",
+      "@codebase/price"
+    ],
+    files: [
+      {
+        path: "blocks/product-02/page.tsx",
+        type: "registry:page",
+        target: "app/product-02/page.tsx"
+      },
+      {
+        path: "blocks/product-02/components/product-02.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/product-02/components/product-02-card.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/product-02/components/product-02-filters.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/product-02/product-02-dictionary.ts",
+        type: "registry:file",
+        target: "app/product-02/product-02-dictionary.ts"
+      }
+    ],
+    categories: [
+      "product"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "search-01",
+    title: "Search 01",
+    description: "Segmented where, dates and guests search bar with popovers on desktop and a full-height sheet on phones.",
+    type: "registry:block",
+    dependencies: [
+      "react-day-picker"
+    ],
+    registryDependencies: [
+      "button",
+      "calendar",
+      "input",
+      "popover",
+      "sheet",
+      "@codebase/number-stepper"
+    ],
+    files: [
+      {
+        path: "blocks/search-01/page.tsx",
+        type: "registry:page",
+        target: "app/search-01/page.tsx"
+      },
+      {
+        path: "blocks/search-01/components/search-01.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/search-01/components/search-01-panels.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/search-01/components/search-01-mobile.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/search-01/search-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/search-01/search-01-dictionary.ts"
+      }
+    ],
+    categories: [
+      "search"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
+  {
+    name: "theme-01",
+    title: "Theme 01",
+    description: "Theme gallery with a light, dark and system switch, searchable presets and a scoped live preview.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: [
+      "badge",
+      "button",
+      "card",
+      "input",
+      "label",
+      "toggle-group",
+      "@codebase/search-input"
+    ],
+    files: [
+      {
+        path: "blocks/theme-01/page.tsx",
+        type: "registry:page",
+        target: "app/theme-01/page.tsx"
+      },
+      {
+        path: "blocks/theme-01/components/theme-01-preview.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/theme-01/components/theme-01.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "blocks/theme-01/theme-01-dictionary.ts",
+        type: "registry:file",
+        target: "app/theme-01/theme-01-dictionary.ts"
+      },
+      {
+        path: "blocks/theme-01/theme-01-presets.ts",
+        type: "registry:file",
+        target: "app/theme-01/theme-01-presets.ts"
+      }
+    ],
+    categories: [
+      "theme"
+    ],
+    meta: {
+      iframeHeight: "900px"
+    }
+  },
 ]

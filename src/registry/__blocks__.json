@@ -596,5 +596,89 @@
     "categories": [
       "header"
     ]
+  },
+  {
+    "name": "articles-02",
+    "description": "Editorial front page with a lead banner, ruled sections, article rows with bylines, media cards and a load-more list.",
+    "categories": [
+      "blog"
+    ]
+  },
+  {
+    "name": "brochure-01",
+    "description": "Printable tri-fold brochure with outside and inside A4 landscape sheets, scaled to fit on screen and stacked on small screens.",
+    "categories": [
+      "brochure"
+    ]
+  },
+  {
+    "name": "features-05",
+    "description": "Offer switcher with a vertical tab list that changes a large media and detail panel.",
+    "categories": [
+      "features"
+    ]
+  },
+  {
+    "name": "gallery-01",
+    "description": "Five-photo grid that opens a full-screen photo tour with room thumbnails and photos grouped by room.",
+    "categories": [
+      "gallery"
+    ]
+  },
+  {
+    "name": "hero-10",
+    "description": "Hero with a claim-your-link field between two drifting columns of profile cards with drawn avatars.",
+    "categories": [
+      "hero"
+    ]
+  },
+  {
+    "name": "hero-11",
+    "description": "Full-screen hero slider with drawn scenes, autoplay with pause, swipe, arrow keys and right-to-left support.",
+    "categories": [
+      "hero"
+    ]
+  },
+  {
+    "name": "listing-01",
+    "description": "Rental detail page with photo grid, amenities, availability calendar, reviews, host and a reservation card that becomes a bottom bar on phones.",
+    "categories": [
+      "product"
+    ]
+  },
+  {
+    "name": "onboarding-01",
+    "description": "Full-height four-step setup wizard with selection cards, counters, validated text fields, a review step and a segmented progress footer.",
+    "categories": [
+      "onboarding"
+    ]
+  },
+  {
+    "name": "product-01",
+    "description": "Product detail page with a thumbnail rail and swipeable gallery, colour and size radio groups, add to bag, favourite toggle and accordion details.",
+    "categories": [
+      "product"
+    ]
+  },
+  {
+    "name": "product-02",
+    "description": "Product listing with a result count, collapsible checkbox filters, a sort menu, a mobile filter sheet, a card grid and an empty state.",
+    "categories": [
+      "product"
+    ]
+  },
+  {
+    "name": "search-01",
+    "description": "Segmented where, dates and guests search bar with popovers on desktop and a full-height sheet on phones.",
+    "categories": [
+      "search"
+    ]
+  },
+  {
+    "name": "theme-01",
+    "description": "Theme gallery with a light, dark and system switch, searchable presets and a scoped live preview.",
+    "categories": [
+      "theme"
+    ]
   }
 ]

@@ -20,6 +20,12 @@ export const registryCategories = [
   { name: "Contact", slug: "contact", hidden: false },
   { name: "Newsletter", slug: "newsletter", hidden: false },
   { name: "Blog", slug: "blog", hidden: false },
+  { name: "Search", slug: "search", hidden: false },
+  { name: "Product", slug: "product", hidden: false },
+  { name: "Gallery", slug: "gallery", hidden: false },
+  { name: "Onboarding", slug: "onboarding", hidden: false },
+  { name: "Brochure", slug: "brochure", hidden: false },
+  { name: "Theme", slug: "theme", hidden: false },
   { name: "CTA", slug: "cta", hidden: false },
   { name: "Footer", slug: "footer", hidden: false },
 ]
