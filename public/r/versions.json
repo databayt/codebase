@@ -86,6 +86,19 @@
     },
     "updatedAt": "2026-12-29T06:40:13.035Z"
   },
+  "audio-player": {
+    "version": "1.0.1",
+    "hash": "bcf0f2b16a8d5e150f4cc26d01a0c10a6e98a7ff9df5f55b921a6f5e089c8317",
+    "files": {
+      "src/registry/bases/base/blocks/audio-player/components/audio-player/audio-player.tsx": "db8f0441e2833c69218e3bb222abe0ed69e4c80c28148eaf5ecc45e16c212a19",
+      "src/registry/bases/base/blocks/audio-player/components/audio-player/dictionary.ts": "26fa100efe4879cafa2d7aa56c234fed64fa920d6bb688f7e6c27753db9653b3",
+      "src/registry/bases/base/blocks/audio-player/components/audio-player/index.ts": "f9f684b476b258cca156c402cbd207ed38a2fd46e4448cbbf954755a891ba545",
+      "src/registry/bases/base/blocks/audio-player/components/audio-player/logic.ts": "b01c7af7406647bc555d277a0256324f1f06783462df84900ef79bcea35620ea",
+      "src/registry/bases/base/blocks/audio-player/components/audio-player/transcript.tsx": "79420100eef86032f7bccf23d612166dda6f7b36b8df9623d04bcff89be2f31f",
+      "src/registry/bases/base/blocks/audio-player/components/audio-player/use-player.ts": "ef29b37dfce0798cfae14a6e330128e080c8efe7c9896cfbfdc628f365055988"
+    },
+    "updatedAt": "2026-12-30T20:29:53.542Z"
+  },
   "auth-flow": {
     "version": "1.0.0",
     "hash": "b795029e5636446c402f4513f6313d103ad3ad8aae184a2693b16738af267669",
@@ -154,6 +167,25 @@
       "src/components/atom/book-cover.tsx": "edbcc016db6099afe57350c2e99f5b5bf990f93457da933546a62dc53fe3e05d"
     },
     "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "book-reader": {
+    "version": "1.0.1",
+    "hash": "d341abc83a234302d8a3aeae78255b622fa260182b5301a5adbe1a4c3c7c3b63",
+    "files": {
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/block-view.tsx": "1708184018fb43763d8daa917500387b955fc432bd822c66f1602dd6ef0f6d4f",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/book-reader.tsx": "ebc34616c9ab0841dafa154cc702801a7eca93bf370604e81cbe47cbe6422003",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/dictionary.ts": "74378d7f1f389e386723b9cb96eced104ab8566c2d1a71193df001781ab85857",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/index.ts": "64c98d80f2a13ce69cf25b6bb703d2da59b950c1e5f941ff4b7838872f0ed107",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/panels.tsx": "c442d9d06449ce6aab27cb15343bf930e7f4a341280e4bf45da0dc8cf0597547",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/settings.ts": "a37ae4b682ab9650aba3d8203bce2e23a812aef46b57429422d569baa2020b10",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/text.ts": "614682d086a5b81ca8b3e4b3f091e681f2b22f08e902ea24c293f09add6c38d4",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/types.ts": "a34037eab69726ac7722e71e55e8fb5d3b28fa9904f53ea1f72137b7f4b6f4cb",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/use-chapters.ts": "8db331d3b6410168846cade337f1f79063f33051785ac60ad39d5be1810f47ae",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/use-position.ts": "a00c8b84591949df0f6a376e83f5f1527b0d5d77cbf1248675309d4d63050aa1",
+      "src/registry/bases/base/blocks/book-reader/components/book-reader/use-records.ts": "f94b5939cfe96ffd517fccc9aaaa16183403943ca1e5224fcb79dd127a0aa0cb"
+    },
+    "updatedAt": "2026-12-30T20:29:53.542Z"
   },
   "booking": {
     "version": "1.0.1",
@@ -362,6 +394,21 @@
       "src/components/atom/country-dropdown.tsx": "0dfe4b32bf81fff4965dc34d12ccd0b3c2b88837728eb42d4bf36444b4dd6e34"
     },
     "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "course-player": {
+    "version": "1.0.1",
+    "hash": "da9ed76898cf8277a5c34a017672c11e850fda9381d51451b115b4b03c710bb1",
+    "files": {
+      "src/registry/bases/base/blocks/course-player/components/course-player/course-player.tsx": "f07499824cf4fcdb4bf6f727be2b1950cd874839cc109b95b1984117190add1b",
+      "src/registry/bases/base/blocks/course-player/components/course-player/dictionary.ts": "31ab17051ac6dc212dced14bec23846b1e09909b923a6b756f3a74158eb19d20",
+      "src/registry/bases/base/blocks/course-player/components/course-player/index.ts": "3af56d4daa3f25b682aa5d2c4cdb0d48cd0bea93b43bb732ebe4f8cfda4ef069",
+      "src/registry/bases/base/blocks/course-player/components/course-player/lesson-video.tsx": "05e56fef7d0e07b2a137d310eb67581fbf544e0d9b7f435bd564265d3c033112",
+      "src/registry/bases/base/blocks/course-player/components/course-player/logic.ts": "db0e0d4b42f42f25f8e28d4bd7ce4f266e1a765fb3e4b65cddfa186f332f4ac8",
+      "src/registry/bases/base/blocks/course-player/components/course-player/notes.tsx": "41000bdcbd8db3afb9d2dc5067275bbcccb9d105b2330b2fe810385eb054055c",
+      "src/registry/bases/base/blocks/course-player/components/course-player/types.ts": "05a31f2c427a44a457b12d067b99a76e80be4bb72fa0dbb014316085d3959868",
+      "src/registry/bases/base/blocks/course-player/components/course-player/use-progress.ts": "ddea8aa94fd9fcb6a1877640ab9771a479f99cc8f4e7165089e52fa2cac3c092"
+    },
+    "updatedAt": "2026-12-30T20:29:53.542Z"
   },
   "cta-01": {
     "version": "1.0.0",

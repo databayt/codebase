@@ -1,0 +1,133 @@
+---
+title: Book Reader
+description: A reader for a book given as data, with contents, search in Arabic and English, reading settings, bookmarks and highlights.
+component: true
+---
+
+<ComponentPreview name="book-reader-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+- The book is data: chapters of headings, paragraphs, quotes, lists, images and footnotes. No HTML is read.
+- The text takes its direction from the book, the controls from the interface.
+- Search ignores Arabic vowel marks and the ways hamza, ta marbuta and alif maqsura are written.
+- Text size, line spacing, page colour and width are kept on the device.
+- The reading place is a chapter and a block, so it survives a new text size or another screen.
+- Bookmarks, and highlights with a note.
+- Chapters can be loaded when they are first opened.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/book-reader
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn component it uses.</Step>
+
+```bash
+npx shadcn@latest add button
+```
+
+<Step>Copy the eleven files of `components/book-reader` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { BookReader } from "@/components/book-reader"
+
+export function Read({ book, position, bookmarks, highlights }) {
+  return (
+    <BookReader
+      book={book}
+      position={position}
+      loadChapter={loadChapter}
+      onPositionChange={savePosition}
+      bookmarks={bookmarks}
+      onAddBookmark={addBookmark}
+      onRemoveBookmark={removeBookmark}
+      highlights={highlights}
+      onAddHighlight={addHighlight}
+      onRemoveHighlight={removeHighlight}
+    />
+  )
+}
+```
+
+A book is `{ id, title, author?, lang, dir?, chapters }`. A chapter is
+`{ id, title, blocks? }`. A block is one of:
+
+- `{ id, type: "heading" | "paragraph", text }`
+- `{ id, type: "quote", text, cite? }`
+- `{ id, type: "list", items, ordered? }`
+- `{ id, type: "image", src, alt, caption? }`
+- `{ id, type: "footnote", text, marker? }`
+
+Block ids must stay the same between releases of a book, or saved places,
+bookmarks and highlights will point nowhere.
+
+`loadChapter(id)` answers `{ ok: true, blocks }`. `onPositionChange` gets
+`{ bookId, chapterId, blockId, progress }`, `progress` from 0 to 1. The add calls
+get an `idempotencyKey` and answer with the new `id`. Every call may answer
+`{ ok: false, error? }`, and a throw counts as a failure.
+
+`position` is read once, when the book opens. A later value does not move the page.
+It wins over the place kept on the device, so leave it out if you do not save places.
+A report that fails is sent again with the next move or when the page closes: send
+with `keepalive`, so the last one gets through.
+
+## What the server must do
+
+- Check that the person may read the book, and each chapter, before sending it.
+- Check ids and offsets in every write, and limit the length of notes.
+- Store `idempotencyKey`, so a repeat is saved once.
+- Serve images from addresses the browser can load.
+
+## API Reference
+
+### `<BookReader />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `book` | `Book` | | |
+| `position` | `Place \| null` | the device's | `{ chapterId, blockId }` |
+| `loadChapter` | `(id) => Promise<ChapterResult>` | | for chapters without `blocks` |
+| `onPositionChange` | `(report) => Promise<Answer>` | | |
+| `bookmarks` | `Bookmark[]` | none | |
+| `onAddBookmark` / `onRemoveBookmark` | | | |
+| `highlights` | `Highlight[]` | none | |
+| `onAddHighlight` / `onRemoveHighlight` | | | |
+| `storageKey` | `string` | `"book-reader"` | settings and places on the device |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language of the controls |
+| `strings` | `Partial<BookReaderStrings>` | | per-key overrides |
+| `className` | `string` | | extra classes |
+
+## Limits
+
+- One chapter scrolls at a time. No turning pages.
+- Search covers the chapters already on the page or loaded, and stops at 100 matches.
+- A highlight stays inside one paragraph or list item. Notes cannot be edited.
+- The place is kept to the block: inside a very long paragraph it returns to its start.
+- A place that did not reach the server stays on the device and is not sent again until the reader moves.
+- No export, printing, reading aloud, dictionary or line numbers.

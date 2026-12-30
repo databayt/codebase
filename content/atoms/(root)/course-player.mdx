@@ -1,0 +1,133 @@
+---
+title: Course Player
+description: A course page with sections and lessons, video, text and file lessons, resume, completion by real watched time and timed notes.
+component: true
+---
+
+<ComponentPreview name="course-player-demo" />
+
+The preview plays a tone made in the browser where a video would be, and fakes the server.
+
+## About
+
+- Sections and lessons with progress. A locked lesson says why.
+- Video, text or file lessons, with attached files.
+- The video starts where the person stopped. It never starts by itself.
+- A lesson is done when enough of the video was really played, or by the button.
+  Jumping to the end does not count.
+- The place is saved every few seconds, on pause, on leaving a lesson and on closing the page.
+- Notes keep the time they were written at and jump the video there.
+
+For a test after a lesson, install the `quiz` block and return it from `renderAfter`.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/course-player
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn component it uses.</Step>
+
+```bash
+npx shadcn@latest add button
+```
+
+<Step>Copy the eight files of `components/course-player` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { CoursePlayer } from "@/components/course-player"
+
+export function Learn({ course, progress, notes }) {
+  return (
+    <CoursePlayer
+      course={course}
+      progress={progress}
+      notes={notes}
+      onSaveProgress={savePlace}
+      onComplete={completeLesson}
+      onAddNote={addNote}
+      onDeleteNote={deleteNote}
+    />
+  )
+}
+```
+
+A lesson is one of:
+
+- `{ type: "video", src, poster?, captions? }`
+- `{ type: "text", body: string[] }`
+- `{ type: "file", file: { name, href } }`
+
+Every lesson also has `id`, `title`, and may have `duration`, `attachments` and
+`locked`, a sentence that says why it is closed.
+
+`progress` maps a lesson id to `{ done?, position?, watched? }`. Keep `watched`
+as it was sent: without it, half a video today and half tomorrow never adds up.
+
+`onSaveProgress` gets `{ courseId, lessonId, position, duration, watched, leaving }`.
+When `leaving` is true the page may be closing, so send with `keepalive`.
+`onComplete` gets `{ courseId, lessonId, by }`. `onAddNote` gets
+`{ courseId, lessonId, at, text, idempotencyKey }` and answers with the new `id`.
+Each answers `{ ok: true }` or `{ ok: false, error? }`. A throw counts as a failure.
+
+## What the server must do
+
+- Check that the person is enrolled, on every call and before giving out a video address.
+- Never send the `src`, text or files of a locked lesson. The lock on screen is only a sign.
+- Treat `watched`, `position` and `by` as claims. A browser can send anything.
+- Store `idempotencyKey`, so a repeated note is saved once.
+- Keep newer progress when an older save arrives late.
+
+## API Reference
+
+### `<CoursePlayer />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `course` | `Course` | | id, title, sections of lessons |
+| `progress` | `CourseProgress` | none | saved earlier |
+| `notes` | `CourseNote[]` | none | `{ id, lessonId, at, text }` |
+| `lessonId` | `string` | first unfinished | controls the open lesson |
+| `onLessonChange` | `(id) => void` | | |
+| `onSaveProgress` | `(request) => Promise<Answer>` | | |
+| `onComplete` | `(request) => Promise<Answer>` | | |
+| `onAddNote` | `(request) => Promise<AddNoteResult>` | | notes are hidden without it |
+| `onDeleteNote` | `(request) => Promise<Answer>` | | |
+| `completeAt` | `number` | `0.9` | share of the video to be played |
+| `saveEvery` | `number` | `10` | seconds |
+| `renderAfter` | `(lesson) => ReactNode` | | a test, a discussion |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<CourseStrings>` | | per-key overrides |
+| `className` | `string` | | extra classes |
+
+Captions are `track` files you give. Files from another address need CORS headers.
+
+## Limits
+
+- The browser's own video controls. No quality menu and no protection against downloading.
+- A video whose length the browser cannot tell is completed by the button only.
+- Watched time is measured while this page is open. It is not proof that anyone looked.
+- A save that failed is tried again at the next save, and is not kept after the page closes.
+- Notes cannot be edited, only deleted.

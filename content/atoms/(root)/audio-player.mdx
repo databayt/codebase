@@ -1,0 +1,97 @@
+---
+title: Audio Player
+description: Shows and episodes, or one list of tracks, with resume, a queue, a transcript that follows the sound and lock screen controls.
+component: true
+---
+
+<ComponentPreview name="audio-player-demo" />
+
+The preview makes its own test tones in the browser. No file is downloaded.
+
+## About
+
+- Play, pause, a slider that works with the keyboard, back 15 and forward 30 seconds.
+- Speed, volume, previous and next track, and a queue.
+- Each track resumes where this device left it.
+- A transcript marks the line being spoken. Press a line to jump there.
+- Title and controls on the lock screen, in browsers that have Media Session.
+- When another sound on the page starts, this one pauses.
+- A file that fails shows a retry button, and the place is kept.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/audio-player
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn component it uses.</Step>
+
+```bash
+npx shadcn@latest add button
+```
+
+<Step>Copy the six files of `components/audio-player` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { AudioPlayer } from "@/components/audio-player"
+
+export function Listen({ episodes }) {
+  return <AudioPlayer tracks={episodes} storageKey="listen" />
+}
+```
+
+A track is `{ id, title, src, show?, duration?, artwork?, transcript? }`. Tracks
+with the same `show` are listed together. A transcript is a list of
+`{ start, end?, speaker?, text }` in order of `start`, in seconds.
+
+## What your app must provide
+
+- The files, at addresses the browser can play, and the right content type.
+- For private audio, signed addresses. Check who may listen before you sign one.
+- A server that answers range requests, or jumping far ahead will not work.
+
+The `id` decides what is loaded. A new `src` for the track that is playing is used
+at the next load, so an address that changes on every refresh does not restart it.
+
+## API Reference
+
+### `<AudioPlayer />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `tracks` | `AudioTrack[]` | | episodes or one track list |
+| `storageKey` | `string` | `"audio-player"` | where places, speed and volume are kept |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<AudioPlayerStrings>` | | per-key overrides |
+| `className` | `string` | | extra classes |
+
+## Limits
+
+- Places are kept on the device only, up to 200 tracks. Nothing is sent to a server.
+- The queue is lost when the page is reloaded and cannot be reordered.
+- Playing stops when the player leaves the page. Put it in a layout to keep it going.
+- Some phones ignore the volume slider.
+- A sound made with `new Audio()` and never added to the page is not noticed.
+- No download, sleep timer or video.

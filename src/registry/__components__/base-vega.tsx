@@ -1740,4 +1740,28 @@ export const Components: Record<string, any> = {
       ) || "help-center"
     return { default: mod.default || mod[exportName] }
   }),
+  "book-reader": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/book-reader/components/book-reader/block-view")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "book-reader"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "course-player": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/course-player/components/course-player/course-player")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "course-player"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "audio-player": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/audio-player/components/audio-player/audio-player")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "audio-player"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

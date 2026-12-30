@@ -7162,6 +7162,193 @@ export const Index: Record<string, Record<string, any>> = {
         "mobile": "component",
         "iframeHeight": "720px"
       }
+    },
+    "book-reader": {
+      "name": "book-reader",
+      "title": "Book Reader",
+      "description": "Reads a book given as data: contents, Arabic-aware search, settings, a place that survives resizing, bookmarks and highlights. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/block-view.tsx",
+          "type": "registry:component",
+          "target": "components/book-reader/block-view.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/book-reader.tsx",
+          "type": "registry:component",
+          "target": "components/book-reader/book-reader.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/book-reader/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/index.ts",
+          "type": "registry:component",
+          "target": "components/book-reader/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/panels.tsx",
+          "type": "registry:component",
+          "target": "components/book-reader/panels.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/settings.ts",
+          "type": "registry:component",
+          "target": "components/book-reader/settings.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/text.ts",
+          "type": "registry:component",
+          "target": "components/book-reader/text.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/types.ts",
+          "type": "registry:component",
+          "target": "components/book-reader/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/use-chapters.ts",
+          "type": "registry:component",
+          "target": "components/book-reader/use-chapters.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/use-keep-focus.ts",
+          "type": "registry:hook",
+          "target": "components/book-reader/use-keep-focus.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/use-position.ts",
+          "type": "registry:component",
+          "target": "components/book-reader/use-position.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/book-reader/components/book-reader/use-records.ts",
+          "type": "registry:component",
+          "target": "components/book-reader/use-records.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "760px"
+      }
+    },
+    "course-player": {
+      "name": "course-player",
+      "title": "Course Player",
+      "description": "Lessons with locks and progress, resume, completion by time really watched, attachments and timed notes. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/course-player/components/course-player/course-player.tsx",
+          "type": "registry:component",
+          "target": "components/course-player/course-player.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/course-player/components/course-player/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/course-player/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/course-player/components/course-player/index.ts",
+          "type": "registry:component",
+          "target": "components/course-player/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/course-player/components/course-player/lesson-video.tsx",
+          "type": "registry:component",
+          "target": "components/course-player/lesson-video.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/course-player/components/course-player/logic.ts",
+          "type": "registry:component",
+          "target": "components/course-player/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/course-player/components/course-player/notes.tsx",
+          "type": "registry:component",
+          "target": "components/course-player/notes.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/course-player/components/course-player/types.ts",
+          "type": "registry:component",
+          "target": "components/course-player/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/course-player/components/course-player/use-progress.ts",
+          "type": "registry:component",
+          "target": "components/course-player/use-progress.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
+    },
+    "audio-player": {
+      "name": "audio-player",
+      "title": "Audio Player",
+      "description": "Episodes or a track list: resume, queue, speed, a transcript that follows the sound, lock screen controls and retry. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/audio-player/components/audio-player/audio-player.tsx",
+          "type": "registry:component",
+          "target": "components/audio-player/audio-player.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/audio-player/components/audio-player/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/audio-player/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/audio-player/components/audio-player/index.ts",
+          "type": "registry:component",
+          "target": "components/audio-player/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/audio-player/components/audio-player/logic.ts",
+          "type": "registry:component",
+          "target": "components/audio-player/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/audio-player/components/audio-player/transcript.tsx",
+          "type": "registry:component",
+          "target": "components/audio-player/transcript.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/audio-player/components/audio-player/use-player.ts",
+          "type": "registry:component",
+          "target": "components/audio-player/use-player.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
     }
   }
 }

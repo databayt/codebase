@@ -916,14 +916,6 @@ export const Components: Record<string, any> = {
       ) || "stats-demo"
     return { default: mod.default || mod[exportName] }
   }),
-  "stay-search-demo": React.lazy(async () => {
-    const mod = await import("@/examples/base/stay-search-demo")
-    const exportName =
-      Object.keys(mod).find(
-        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
-      ) || "stay-search-demo"
-    return { default: mod.default || mod[exportName] }
-  }),
   "stepper-flow-demo": React.lazy(async () => {
     const mod = await import("@/examples/base/stepper-flow-demo")
     const exportName =

@@ -460,10 +460,6 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "stats-demo",
       "filePath": "src/examples/base/stats-demo.tsx"
     },
-    "stay-search-demo": {
-      "name": "stay-search-demo",
-      "filePath": "src/examples/base/stay-search-demo.tsx"
-    },
     "stepper-flow-demo": {
       "name": "stepper-flow-demo",
       "filePath": "src/examples/base/stepper-flow-demo.tsx"
