@@ -116,6 +116,15 @@ describe("people", () => {
     await next(env, "a");
     expect(await onIssueEvent(env, "issues", ev("closed"))).toBeNull();
   });
+  it("the machine's own needs:human label, arriving late, does not hide the issue it asks about", async () => {
+    const env = await env0();
+    await onIssueEvent(env, "issues", ev("opened"));
+    await next(env, "a");
+    await call(env, "/v1/issues/state", { repo: "kun", number: 7, by: "a", state: "asks", why: "which one?" });
+    expect(await onIssueEvent(env, "issues", ev("labeled", {}, { label: { name: "needs:human" } }))).toBeNull();
+    expect((await list(env))[0].state).toBe("asks");
+    expect(await onIssueEvent(env, "issues", ev("closed"))).toBe("gone");
+  });
   it("the list needs the key", async () => {
     const env = await env0();
     expect((await call(env, "/v1/issues", undefined, "nope")).status).toBe(401);

@@ -96,8 +96,9 @@ export async function onIssueEvent(env: Env, event: string, p: IssuePayload): Pr
     )) ? "waits again" : null;
   }
   if (["closed", "deleted", "transferred"].includes(p.action ?? "") || (p.action === "labeled" && kept(p.label?.name))) {
+    // One that asks keeps its place: the machine labels it needs:human itself, and that event can arrive after its answer.
     const why = p.action === "labeled" ? `labelled ${p.label?.name}` : `${p.action}`;
-    return (await run("UPDATE issues SET state = 'gone', why = ?, updated_at = ? WHERE repo = ? AND number = ? AND state IN ('waiting','asks')", why, now, name, i.number)) ? "gone" : null;
+    return (await run("UPDATE issues SET state = 'gone', why = ?, updated_at = ? WHERE repo = ? AND number = ? AND (state = 'waiting' OR (state = 'asks' AND ? = 0))", why, now, name, i.number, p.action === "labeled" ? 1 : 0)) ? "gone" : null;
   }
   return null;
 }
