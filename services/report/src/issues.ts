@@ -4,7 +4,7 @@
  *
  *   GET  /v1/issues          {now, config, issues[]}
  *   POST /v1/issues/config   {on, repos[], delay?}                     lead: whose issues run without a yes
- *   POST /v1/issues/next     {by, wait?}                               the next issue, or {issue: null} after `wait` seconds
+ *   POST /v1/issues/next     {by, wait?, repos?}                       the next issue (of these repos), or {issue: null} after `wait` seconds
  *   POST /v1/issues/state    {repo, number, by, state, why?, delay?}   running renews the hold · waiting puts it back · asks | done
  */
 import { z } from "zod";
@@ -24,7 +24,7 @@ const by = z.string().trim().regex(/^[A-Za-z0-9-]{1,60}$/);
 const repo = z.string().regex(/^[\w.-]{1,60}$/);
 const bodies = {
   "/v1/issues/config": z.object({ on: z.boolean(), repos: z.array(repo).max(30), delay: z.number().int().min(0).max(86_400).optional(), lead: z.string().regex(/^[A-Za-z0-9-]{1,39}$/) }),
-  "/v1/issues/next": z.object({ by, wait: z.number().int().min(0).max(25).optional() }),
+  "/v1/issues/next": z.object({ by, wait: z.number().int().min(0).max(25).optional(), repos: z.array(repo).max(30).optional() }),
   "/v1/issues/state": z.object({ repo, number: z.number().int().positive(), by, state: z.enum(["running", "waiting", "asks", "done"]), why: z.string().max(300).optional(), delay: z.number().int().min(0).max(86_400).optional() }),
 } as const;
 type Config = z.infer<(typeof bodies)["/v1/issues/config"]>;
@@ -112,14 +112,16 @@ export async function onIssueEvent(env: Env, event: string, p: IssuePayload): Pr
 interface Row { id: number; repo: string; number: number; title: string; author: string; approved: number; state: string; why: string; priority: number; ready_at: number; by: string | null; until: number | null; tries: number; created_at: number; updated_at: number }
 const shown = ({ id: _id, approved, ...r }: Row) => ({ ...r, approved: approved === 1 });
 
-async function take(env: Env, who: string): Promise<Row | null> {
+/** `repos`: what this machine has a copy of and may push to. An issue of another repo stays for a machine that can do it. */
+async function take(env: Env, who: string, repos?: string[]): Promise<Row | null> {
+  if (repos && !repos.length) return null;
   const now = nowSec();
   await env.DB.prepare("UPDATE issues SET state = 'asks', why = 'three machines started it and none finished', updated_at = ? WHERE state = 'running' AND until <= ? AND tries >= ?").bind(now, now, TRIES).run();
   // one statement, so two machines asking at the same moment cannot both be given it
   return env.DB.prepare(
     `UPDATE issues SET state = 'running', why = '', by = ?, until = ?, tries = tries + 1, updated_at = ? WHERE id =
-      (SELECT id FROM issues WHERE (state = 'waiting' AND ready_at <= ?) OR (state = 'running' AND until <= ?) ORDER BY priority, created_at, id LIMIT 1) RETURNING *`,
-  ).bind(who, now + HOLD, now, now, now).first<Row>();
+      (SELECT id FROM issues WHERE ((state = 'waiting' AND ready_at <= ?) OR (state = 'running' AND until <= ?))${repos ? ` AND repo IN (${repos.map(() => "?").join(",")})` : ""} ORDER BY priority, created_at, id LIMIT 1) RETURNING *`,
+  ).bind(who, now + HOLD, now, now, now, ...(repos ?? [])).first<Row>();
 }
 
 /** null = not one of these routes. The caller has checked the key. */
@@ -138,10 +140,10 @@ export async function handleIssues(req: Request, env: Env, path: string, sleep =
     return json({ config: p.data });
   }
   if (path === "/v1/issues/next") {
-    const { by: who, wait = 0 } = p.data as z.infer<(typeof bodies)["/v1/issues/next"]>;
+    const { by: who, wait = 0, repos } = p.data as z.infer<(typeof bodies)["/v1/issues/next"]>;
     if (!(await config(env))?.on) return json({ issue: null, off: true });
     for (let left = wait * 1000; ; left -= STEP_MS) {
-      const row = await take(env, who);
+      const row = await take(env, who, repos);
       if (row) return json({ issue: shown(row) });
       if (left <= 0) return json({ issue: null });
       await sleep(Math.min(left, STEP_MS));

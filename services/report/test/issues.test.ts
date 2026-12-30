@@ -59,6 +59,15 @@ describe("a machine", () => {
     expect(got.filter(Boolean).map((i: any) => i.number).sort()).toEqual([7, 8]);
     expect(got[0].number).toBe(8);
   });
+  it("is given only the repos it can work in", async () => {
+    const env = await env0({ repos: ["kun", "mkan"] });
+    await onIssueEvent(env, "issues", { ...ev("opened"), repository: { full_name: "databayt/mkan" } });
+    const ask = async (repos: string[]) => ((await (await call(env, "/v1/issues/next", { by: "laptop", repos })).json()) as any).issue;
+    expect(await ask(["kun"])).toBeNull();
+    expect(await ask([])).toBeNull();
+    expect((await list(env))[0]).toMatchObject({ state: "waiting", tries: 0 });
+    expect((await ask(["kun", "mkan"])).repo).toBe("mkan");
+  });
   it("that died loses it; after three the owner is asked", async () => {
     const env = await env0();
     await onIssueEvent(env, "issues", ev("opened"));
