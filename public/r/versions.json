@@ -63,6 +63,36 @@
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
+  "approval-queue": {
+    "version": "1.0.0",
+    "hash": "479ec57161f3981660d4cbc942694a59815493b64fda45a44ab993fcf4a484d6",
+    "files": {
+      "src/registry/bases/base/blocks/approval-queue/components/approval-queue/approval-queue.tsx": "4df73aa3cb569fdb8165c5562445df05663a73f2ad9ebd74fa95806257c503d9",
+      "src/registry/bases/base/blocks/approval-queue/components/approval-queue/request-detail.tsx": "7f45974c89073e6518bd748049f261f57fb4e98ccfecc730f1e7b9c3aa69b6c9",
+      "src/registry/bases/base/blocks/approval-queue/components/approval-queue/use-approvals.ts": "3a0257a566f84a013753aec5da5603d83881be3128629342f4bd405337fae1f8",
+      "src/registry/bases/base/blocks/approval-queue/components/approval-queue/logic.ts": "6393cf87527ff6e4bd3c38d47fb84a2e7fed5e996db95d9fde99201f7d77504d",
+      "src/registry/bases/base/blocks/approval-queue/components/approval-queue/types.ts": "b9d6a048520066f881255bbf37aa11502cf2dc4b10663069648c86917235d208",
+      "src/registry/bases/base/blocks/approval-queue/components/approval-queue/dictionary.ts": "d989e50c2ae7c441bf7e8d15a9f9c2f176ef5a9866489fa009bf01a4f1d21b93",
+      "src/registry/bases/base/blocks/approval-queue/components/approval-queue/index.ts": "58c30d9211edb7b21fd2cf1563d84ae2b77be10ea542f8fe9f94e5b13358a1be"
+    },
+    "updatedAt": "2026-12-30T22:02:28.819Z"
+  },
+  "article-editor": {
+    "version": "1.0.1",
+    "hash": "cdc0fe60f16f26ff567eeeb5a8297d1d6ae0e71504bc37ad4235e7407c224b4b",
+    "files": {
+      "src/registry/bases/base/blocks/article-editor/components/article-editor/article-editor.tsx": "9b6cbbd37613dd8a9e61097613ec5028b3a3ff9496731060bf201ef1ed15f904",
+      "src/registry/bases/base/blocks/article-editor/components/article-editor/block-field.tsx": "d1ff826089690a06b3313c6e6ac92f9f11ee1a72a2a8d854a348ac677b8cfb82",
+      "src/registry/bases/base/blocks/article-editor/components/article-editor/image-field.tsx": "59bdd7d2e1edfdc4d539adbd3f7c3ac4305a9cd0f29f77205d19417108857488",
+      "src/registry/bases/base/blocks/article-editor/components/article-editor/preview.tsx": "40dd892323551c7a197b7c8a23ab2d9270e24f7ca9ae220097e32136761425af",
+      "src/registry/bases/base/blocks/article-editor/components/article-editor/use-article.ts": "9dea4f5a8addcf0716c407fa638f7eb39ae0b1067f712d3c753d51adea481a24",
+      "src/registry/bases/base/blocks/article-editor/components/article-editor/text.ts": "99f0099a87bc7b09328cbd8bab9e7b58974b9fbd1c041869ebc9fcc4919f63ac",
+      "src/registry/bases/base/blocks/article-editor/components/article-editor/types.ts": "4ac8536df854a19c3a0a921fae1be0cc61b421b6273f33e49996243734134a3b",
+      "src/registry/bases/base/blocks/article-editor/components/article-editor/dictionary.ts": "6d8004d457fb986ec248c62a9d019894c60758d93157cb57e2b4c50da8a1e42b",
+      "src/registry/bases/base/blocks/article-editor/components/article-editor/index.ts": "fb99033e4c16e04cf87c647c59d0ef77bf1f8aec07e6792ee62417b3f34642cc"
+    },
+    "updatedAt": "2026-12-30T22:04:40.534Z"
+  },
   "articles-01": {
     "version": "1.0.0",
     "hash": "a1636a75b44286cd40f7cc51d442772ec44ddde30086402aa74b000a9c5c0b74",
@@ -85,6 +115,35 @@
       "src/registry/bases/base/blocks/articles-02/articles-02-dictionary.ts": "56bc869b84f572acc94f589aae940fd53276dcc7f19779b897fd62ae73614c1b"
     },
     "updatedAt": "2026-12-29T06:40:13.035Z"
+  },
+  "assignments": {
+    "version": "1.0.0",
+    "hash": "25b91d3a34c5e866dd2895087e0366fdba07492ed3d08f6282eb7f598edad037",
+    "files": {
+      "src/registry/bases/base/blocks/assignments/components/assignments/assignments.tsx": "879092d940296f46926c4e34f52627d002bd5849408c5afad3eff32b31bdd7fc",
+      "src/registry/bases/base/blocks/assignments/components/assignments/dictionary.ts": "213ddee7bc8b55f74c9ed5c563d45059a1023fa09543e92dd87e764762a7570b",
+      "src/registry/bases/base/blocks/assignments/components/assignments/index.ts": "8b373bac9c40b29a17d4d922443f49e403f320d33090db6e5723f48789d2a0ed",
+      "src/registry/bases/base/blocks/assignments/components/assignments/logic.ts": "1889f9cc8fd576df19090dc2914f8e1ad560e8eb23e7410c6ada2a6572383cd9",
+      "src/registry/bases/base/blocks/assignments/components/assignments/marking.ts": "258bb18287cb538c69425f26d3db150751c722258f88519329dfc2a78f088396",
+      "src/registry/bases/base/blocks/assignments/components/assignments/parts.tsx": "8b7190dc2405bc73934cd90e7d7488d31d617bc973fd33e09bdaa371aa1c2b21",
+      "src/registry/bases/base/blocks/assignments/components/assignments/student.tsx": "c9e744e53688bae209102fc0bcce0ff1165be1a8e1244375d60f0480d74cd9a6",
+      "src/registry/bases/base/blocks/assignments/components/assignments/teacher.tsx": "1c4225f795e8aa5fa9132164f5297069598d765d062c7ef561bee576e01a1d55",
+      "src/registry/bases/base/blocks/assignments/components/assignments/work.ts": "de2b8ecb6534c132d7d164f67bf077dba922ba8c42aead24db3e55f4807b9f05"
+    },
+    "updatedAt": "2026-12-30T22:02:28.819Z"
+  },
+  "attendance": {
+    "version": "1.0.0",
+    "hash": "5ef92c0e564116d126bb812be066c4b441ce9f53d7487f8fcf317771a80856ee",
+    "files": {
+      "src/registry/bases/base/blocks/attendance/components/attendance/attendance.tsx": "24e1a7d5e321198e6a0d92bf420ad40a5ad97db142f9a7c5525c33db78f9cd34",
+      "src/registry/bases/base/blocks/attendance/components/attendance/dictionary.ts": "6e65a618b24405c76b24d3b0433acceceace6871fc06a233491c9b27ef56f356",
+      "src/registry/bases/base/blocks/attendance/components/attendance/history.tsx": "50a97f7494b23dcd974802a785d7a1c952fe8f0a9efcff3bbc9f653c134c821a",
+      "src/registry/bases/base/blocks/attendance/components/attendance/index.ts": "4fc2814c38d21dffa8b3ce7fbb939e459ae874b8c144baa7991bbe5f00d0038c",
+      "src/registry/bases/base/blocks/attendance/components/attendance/logic.ts": "fa7dd78d06d3cc4c834bfb52f7f1cb3b2ca4ced8001c3dc6ce2b47fbe15b3c84",
+      "src/registry/bases/base/blocks/attendance/components/attendance/store.ts": "425ae01707d2df807066bed69ff2f9352b98d8d77ac5d69be928c4895233580a"
+    },
+    "updatedAt": "2026-12-30T22:02:28.819Z"
   },
   "audio-player": {
     "version": "1.0.1",
@@ -1503,6 +1562,21 @@
     },
     "updatedAt": "2026-12-30T18:53:10.404Z"
   },
+  "order-queue": {
+    "version": "1.0.0",
+    "hash": "258c23a14f78f55e211fc69604d0817682547dd170c6cc176bb24e321f6153d5",
+    "files": {
+      "src/registry/bases/base/blocks/order-queue/components/order-queue/order-queue.tsx": "0802bc4dcae2bab78b0b7daf59cc1212a2a5f8478b4c27e66ecb6e24c1a7a9b7",
+      "src/registry/bases/base/blocks/order-queue/components/order-queue/order-card.tsx": "90ec8e4af7f612d19d0ee225e444d6bc94e777c40ec7dbb4221c6a828e87fe53",
+      "src/registry/bases/base/blocks/order-queue/components/order-queue/use-order-queue.ts": "3dfaa8899f0446f87c5ca2bbb8483c142aae14252ef2a51a0c4d5f28471a4e5f",
+      "src/registry/bases/base/blocks/order-queue/components/order-queue/board.ts": "d6bbe5d6e59c32509b754bd14355661ce70e02953b24fd6b94eb163ac73af907",
+      "src/registry/bases/base/blocks/order-queue/components/order-queue/sound.ts": "8f72476a6ab055f4acded34943b5b8d132b95dcbb4ecb0e638c6f912422f4b8a",
+      "src/registry/bases/base/blocks/order-queue/components/order-queue/types.ts": "c92e5f320f99bc11d8d2503af89396a2b89b6740eb0ebe8239fa6ff6cd03982b",
+      "src/registry/bases/base/blocks/order-queue/components/order-queue/dictionary.ts": "7b1bb0e2391872da2d9f7c36724939d559424733eac0468fe8e812cf5da3378f",
+      "src/registry/bases/base/blocks/order-queue/components/order-queue/index.ts": "2af36f5033e9320870cca6f8507a5575f1228870831ebc295edfe3d17cf9d5bd"
+    },
+    "updatedAt": "2026-12-30T22:02:28.819Z"
+  },
   "page-actions": {
     "version": "1.0.0",
     "hash": "0f8fc4551a54ad9122726938d36ad430eb644cf870f5afba1cfef4347fbe2f95",
@@ -2291,6 +2365,19 @@
       "src/registry/bases/base/blocks/timeline-01/timeline-01-dictionary.ts": "7c7d749fbd0967cb44df581b936e73ed581b3474938ae88ad2d8538d922ac5c3"
     },
     "updatedAt": "2026-12-11T15:47:28.688Z"
+  },
+  "timetable": {
+    "version": "1.0.0",
+    "hash": "4c1f3c92694109f594313ad47286ba400fc678294f636b96c2abf645fe14c509",
+    "files": {
+      "src/registry/bases/base/blocks/timetable/components/timetable/dictionary.ts": "daed227dd16e09b75d7c364a236ebc9f1175421fd4081e890fbb990a65d705d8",
+      "src/registry/bases/base/blocks/timetable/components/timetable/index.ts": "e3ec3fa10094cc1d349169528b165c6dcab56b53de7a27720bb75f94962b69a2",
+      "src/registry/bases/base/blocks/timetable/components/timetable/lesson-dialog.tsx": "1379ad76b113b4827d60e890ca258793479b11de3ed494717fcf881dc0233d88",
+      "src/registry/bases/base/blocks/timetable/components/timetable/logic.ts": "9a9bbccc899a0cd7d17556ebb4335bacdf4931e62a85238f7642560ff213b3af",
+      "src/registry/bases/base/blocks/timetable/components/timetable/timetable.tsx": "5316e0f9be762eb9b2c9482503b3411dd2b54f16fd08c5ac5d667370be7f49ac",
+      "src/registry/bases/base/blocks/timetable/components/timetable/use-timetable.ts": "dda94aa0948846a0424136d14a6d3225540eb927c3913b8d5783d26a043e5ffc"
+    },
+    "updatedAt": "2026-12-30T22:02:28.819Z"
   },
   "toolbar": {
     "version": "1.0.0",

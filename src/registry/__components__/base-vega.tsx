@@ -1788,4 +1788,44 @@ export const Components: Record<string, any> = {
       ) || "event-tickets"
     return { default: mod.default || mod[exportName] }
   }),
+  "attendance": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/attendance/components/attendance/attendance")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "attendance"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "assignments": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/assignments/components/assignments/assignments")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "assignments"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "order-queue": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/order-queue/components/order-queue/order-queue")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "order-queue"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "approval-queue": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/approval-queue/components/approval-queue/approval-queue")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "approval-queue"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "article-editor": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/article-editor/components/article-editor/article-editor")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "article-editor"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

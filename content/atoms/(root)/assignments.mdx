@@ -1,0 +1,156 @@
+---
+title: Assignments
+description: One assignment from both sides, with drafts, uploads, a single hand-in, marking against a maximum or a rubric, and returning in batches.
+component: true
+---
+
+<ComponentPreview name="assignments-demo" />
+
+The preview fakes the server with short delays.
+
+## About
+
+The `role` prop picks the side.
+
+A student reads the task and its due time, writes, attaches files, saves drafts and
+hands in. Each file has its own progress, retry and removal. Returned marks and
+comments show above the work, and it can be handed in again where you allow it.
+
+A teacher sees who has handed in, who is late and who is missing, opens one
+submission, marks it against a maximum or a rubric, and returns one or several.
+In a batch, each person shows their own outcome, and only the failed ones stay selected.
+
+File links are shown only for relative, `http`, `https` and `mailto` addresses.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/assignments
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input textarea
+```
+
+<Step>Copy the nine files of `components/assignments` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Assignments } from "@/components/assignments"
+
+export function StudentTask({ task, submission, now, zone }) {
+  return (
+    <Assignments
+      role="student"
+      task={task}
+      submission={submission}
+      now={now}
+      timeZone={zone}
+      storageKey={`assignment:${userId}`}
+      onUpload={uploadFile}
+      onSaveDraft={saveDraft}
+      onSubmit={handIn}
+    />
+  )
+}
+
+export function MarkTask({ task, people, submissions, now, zone }) {
+  return (
+    <Assignments
+      role="teacher"
+      task={task}
+      people={people}
+      submissions={submissions}
+      now={now}
+      timeZone={zone}
+      storageKey={`marking:${userId}`}
+      onReturn={returnMarks}
+    />
+  )
+}
+```
+
+`timeZone` is the reader's zone. `now` is the time on your server.
+
+`onUpload` gets `{ assignmentId, file, onProgress, signal }` and returns
+`{ ok: true, file: { id, name, size, url? } }`. `signal` aborts when the person removes the file.
+
+`onSaveDraft` gets `{ assignmentId, text, fileIds, version }` and returns
+`{ ok: true, version }` or `{ ok: false, error?, current? }`. Send `current` when
+the draft changed elsewhere, and the person chooses.
+
+`onSubmit` gets the same with `idempotencyKey`, and returns
+`{ ok: true, version, submittedAt, late? }`. The key stays the same until the
+work changes or it is accepted, also after a reload.
+
+`onReturn` gets `{ assignmentId, returns, idempotencyKey }`, where each return is
+`{ personId, version, score, comment, rubric? }`. It returns
+`{ ok: true, results: [{ personId, ok, error? }] }`.
+
+`version` must change whenever a submission changes. A version this block has
+already moved past is treated as an older copy.
+
+## What the server must do
+
+- Check who is calling: students see only their own work, markers only their own groups.
+- Never send one person's drafts to a marker.
+- Check file type, size and count from the bytes, not from the name. The browser check is only a help.
+- Serve files from your own storage with a safe content type and `Content-Disposition`.
+- Decide lateness and closing by your own clock.
+- Store `idempotencyKey` with what was recorded. A repeat returns that answer. Do not store a refusal: the same key may be sent again.
+- Refuse a return whose `version` is not the latest, and a score above the maximum.
+
+## API Reference
+
+### `<Assignments />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `role` | `"student" \| "teacher"` | | |
+| `task` | `AssignmentTask` | | title, instructions, due, maximum, rubric, limits |
+| `now` | `string` | | instant from your server |
+| `timeZone` | `string` | | the reader's zone |
+| `storageKey` | `string` | `"assignment"` or `"marking"` | prefix for unsaved work |
+| `submission` | `Submission \| null` | none | student only |
+| `onUpload`, `onSaveDraft`, `onSubmit` | functions | | student only |
+| `people` | `{ id, name }[]` | | teacher only |
+| `submissions` | `PersonSubmission[]` | | teacher only |
+| `onReturn` | function | | teacher only |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<AssignmentStrings>` | | per-key overrides |
+| `className` | `string` | | |
+
+`task` also takes `allowLate`, `allowResubmit`, `maxFiles` (5), `maxBytes`
+(10,000,000) and `fileTypes` (extensions without the dot).
+
+## Limits
+
+- Put the signed-in user in `storageKey`. Otherwise someone else on the same device sees their unsaved work.
+- Uploads do not survive a reload, and there is no chunked or resumed upload.
+- Plain text only. No formatting, links as work, group work or peer review.
+- One assignment at a time. No list of assignments.
+- A returned mark from here is shown until your app passes a new submission version.
+- Marks typed against a rubric you later change may need typing again.

@@ -1,0 +1,116 @@
+---
+title: Approval Queue
+description: Requests waiting for a decision, with approve, reject and send back, batches, safe retries and conflicts.
+component: true
+---
+
+<ComponentPreview name="approval-queue-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+A list of requests beside the one being read. You name the kinds of request and
+pass the facts ready to read, so it works for leave, purchases, refunds and more.
+
+- Filter by status and type, and search titles, people and facts.
+- Read facts, attachments, history and the steps still to come.
+- Approve, reject or send back. After a decision the next request opens.
+- Tick several and decide them together. Each one gets its own answer.
+- Nobody decides their own request.
+- If somebody else decided first, their decision is shown.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/approval-queue
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input textarea
+```
+
+<Step>Copy the files of `components/approval-queue` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ApprovalQueue } from "@/components/approval-queue"
+
+export function Approvals({ requests, userId }) {
+  return (
+    <ApprovalQueue
+      requests={requests}
+      kinds={[
+        { id: "leave", name: "Time off" },
+        { id: "purchase", name: "Purchase", reasonFor: ["reject"] },
+      ]}
+      me={userId}
+      timeZone="Africa/Cairo"
+      onDecide={decide}
+    />
+  )
+}
+```
+
+`onDecide` gets `{ id, version, decision, reason, idempotencyKey }` and answers:
+
+- `{ ok: true, request }` with the request as recorded, and a higher `version`.
+- `{ ok: false, conflict: true, request }` when somebody else got there first.
+- `{ ok: false, error? }` when you know nothing was recorded.
+
+Throw when you do not know whether it was recorded. The block then keeps the key
+and sends it again on the next try.
+
+## What the server must do
+
+- Check that the caller may see the request and decide this step.
+- Refuse a decision on the caller's own request.
+- Refuse an old `version` and answer with a conflict.
+- Check that a required reason is there, and its length.
+- Store `idempotencyKey`. A repeat must answer with what was first recorded,
+  even if the repeat asks for something else.
+- Serve attachments only to people allowed to read them.
+
+## API Reference
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `requests` | `ApprovalRequest[]` | | each with its `version` and `status` |
+| `kinds` | `{ id, name, reasonFor? }[]` | | `reasonFor` defaults to reject and return |
+| `me` | `string` | | the signed-in person's id |
+| `timeZone` | `string` | | for every date |
+| `onDecide` | `(request) => Promise<DecisionResult>` | | also used for batches |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<ApprovalStrings>` | | per-key overrides |
+
+## Limits
+
+- No paging. Pass the requests you want listed.
+- Attachment links may be web, mail or a path on your site. Others are shown as text.
+- A batch sends one call after another. Closing the page stops the rest.
+- A key kept after a lost answer is forgotten on reload. The version check still holds.
+- Facts, history actions and names are shown as you pass them.
+- No creating, editing or withdrawing requests.

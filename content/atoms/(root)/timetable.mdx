@@ -1,0 +1,126 @@
+---
+title: Timetable
+description: A weekly timetable by group, teacher or room, with keyboard editing, clash checks, a day list on phones and an A4 print style.
+component: true
+---
+
+<ComponentPreview name="timetable-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+- Periods are rows with their own hours and breaks. Working days are columns, from the first day you choose.
+- View by group, by teacher or by room.
+- Today and the current period are marked from the `now` you pass, read in `timeZone`.
+- On a phone it is a list of one day at a time.
+- Lessons are placed, changed and removed in a dialog. Clashes show before saving, and again when your server reports them.
+- On the grid the arrows move between cells. `M` picks a lesson up, `Enter` drops it, `Escape` leaves it, `Delete` removes it.
+- Print gives the current view as a week, black on white, on A4 landscape.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/timetable
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button dialog input native-select
+```
+
+<Step>Copy the six files of `components/timetable` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Timetable } from "@/components/timetable"
+
+export function Week({ periods, lessons, groups, teachers, rooms, now }) {
+  return (
+    <Timetable
+      periods={periods}
+      lessons={lessons}
+      groups={groups}
+      teachers={teachers}
+      rooms={rooms}
+      firstDay={1}
+      workingDays={[1, 2, 3, 4, 5]}
+      now={now}
+      timeZone="Etc/UTC"
+      onPlace={placeLesson}
+      onUpdate={updateLesson}
+      onRemove={removeLesson}
+    />
+  )
+}
+```
+
+Days are numbers, `0` for Sunday. Period times are `HH:MM` on the clock of `timeZone`.
+
+`onPlace` gets `{ lesson, idempotencyKey }` and returns `{ ok: true, id }`.
+`onUpdate` gets `{ lesson, was, idempotencyKey }` and `onRemove` gets
+`{ lesson, idempotencyKey }`. Both return `{ ok: true }`. All three may return
+`{ ok: false, error?, clashes? }`, where a clash is
+`{ kind: "group" | "teacher" | "room", lessonId }`.
+
+Leave a callback out to turn that action off. With none, the timetable is read only.
+
+## What the server must do
+
+- Check that the caller may change this timetable.
+- Check for clashes itself, at the moment of writing. The check in the browser is only a help.
+- Check `was` against what you hold, and refuse when it differs.
+- Store `idempotencyKey` with what was recorded. A repeat returns that answer. Do not store a refusal: the same key may be sent again.
+
+## API Reference
+
+### `<Timetable />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `periods` | `TimetablePeriod[]` | | `{ id, name, start, end, isBreak? }` |
+| `lessons` | `TimetableLesson[]` | | `{ id, day, periodId, subject, groupId, teacherId?, roomId? }` |
+| `groups` | `TimetableName[]` | | `{ id, name }` |
+| `teachers`, `rooms` | `TimetableName[]` | none | |
+| `firstDay` | `number` | `1` | |
+| `workingDays` | `number[]` | `[1,2,3,4,5]` | |
+| `now` | `string` | none | an instant from your app |
+| `timeZone` | `string` | | |
+| `defaultView` | `{ kind, id }` | first group | |
+| `onViewChange` | `(view) => void` | | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<TimetableStrings>` | | per-key overrides |
+| `className` | `string` | | |
+
+## Limits
+
+- One week that repeats. No dates, terms, alternate weeks or one-off changes.
+- No drag and drop. Use the dialog or the keys.
+- Moving by keys is for the grid. On a phone, move a lesson in its dialog.
+- A lesson has one period. Double periods are two lessons.
+- `now` does not tick by itself. Pass a new one to move the mark.
+- The page size rule for printing applies to the whole page while the timetable is on it.
+- Printing hides nothing else on your page. Hide your own header and sidebar for print.
+- After a change made here, app data equal to what was replaced counts as an old copy. A real change back to it shows only after a reload.

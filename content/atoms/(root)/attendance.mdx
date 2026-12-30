@@ -1,0 +1,135 @@
+---
+title: Attendance
+description: Mark a group present, absent, late or excused for one day, with safe saves, conflicts, offline drafts and a history calendar.
+component: true
+---
+
+<ComponentPreview name="attendance-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+- Four marks for each person, a reason, and minutes late where they apply.
+- One button marks everyone who has no mark as present. It does not change marks already made, and it covers people hidden by the search.
+- Search by name or number. Arabic vowel marks, letter forms and digits are folded.
+- On a mark, `P`, `A`, `L`, `E` or `1` to `4` mark and move to the next person. `Delete` takes back a change not yet saved.
+- Nothing is sent until you press Save. Marks made while a save runs stay.
+- Unsaved marks are kept on the device and come back after a reload.
+- When somebody else changed a person, both marks are shown and you choose.
+- A small month calendar shows one person's history and a rate.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/attendance
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button dialog input
+```
+
+<Step>Copy the six files of `components/attendance` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Attendance } from "@/components/attendance"
+
+export function Register({ group, day, records, version }) {
+  return (
+    <Attendance
+      groupId={group.id}
+      day={day}
+      people={group.people}
+      records={records}
+      version={version}
+      storageKey={`attendance:${userId}`}
+      onSave={saveMarks}
+      loadHistory={loadHistory}
+    />
+  )
+}
+```
+
+`day` is a plain `YYYY-MM-DD`. It is never moved through a time zone, so your
+app decides which day it is.
+
+`version` must change whenever `records` changes. A version this block has
+already moved past is treated as an older copy and ignored.
+
+`onSave` gets `{ groupId, day, session, version, marks, idempotencyKey }`. Each
+mark is `{ personId, status, reason?, minutes?, was }`, where `was` is what was
+saved when the person was marked. It returns `{ ok: true, version, conflicts? }`
+or `{ ok: false, error?, version?, conflicts? }`. A conflict is
+`{ personId, theirs }`, and that person was not written.
+
+A request with no answer is sent again unchanged, with the same key, when the
+person tries again or leaves the page.
+
+`loadHistory` gets `{ groupId, personId, from, to }` and returns
+`{ ok: true, days: [{ day, status }] }`.
+
+## The rate
+
+Present and late days, out of the days that were marked present, late or absent.
+Excused days and days with no record are left out.
+
+## What the server must do
+
+- Check that the caller may mark this group on this day.
+- Check that every person is in the group, and check status, reason length and minutes.
+- Compare each mark's `was` with what you hold. If they differ, do not write it and return it in `conflicts`.
+- Store `idempotencyKey` with what was recorded. A repeat returns that answer. Do not store a refusal: the same key may be sent again.
+- Return a new `version` after every write.
+
+## API Reference
+
+### `<Attendance />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `groupId` | `string` | | |
+| `day` | `string` | | `YYYY-MM-DD` |
+| `session` | `string` | none | a lesson or half day |
+| `people` | `AttendancePerson[]` | | `{ id, name, code? }` |
+| `records` | `AttendanceRecord[]` | | what is saved |
+| `version` | `string` | | of `records` |
+| `onSave` | `(request) => Promise<AttendanceSaveResult>` | | |
+| `loadHistory` | `(request) => Promise<HistoryResult>` | none | adds History |
+| `weekStart` | `number` | `0` | first day in the calendar |
+| `storageKey` | `string` | `"attendance"` | prefix for unsaved marks |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<AttendanceStrings>` | | per-key overrides |
+| `className` | `string` | | |
+
+## Limits
+
+- Put the signed-in user in `storageKey`. Otherwise someone else on the same device sees their unsaved marks, including the reasons.
+- Two tabs on one sheet share one stored copy, and the last change wins there.
+- A mark cannot be removed once saved, only changed.
+- No bulk mark for absent or late, no import, no export.
+- Every person is drawn. Very large groups are not virtualized.
+- The history shows one month at a time.

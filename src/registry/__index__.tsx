@@ -7560,6 +7560,356 @@ export const Index: Record<string, Record<string, any>> = {
         "mobile": "component",
         "iframeHeight": "900px"
       }
+    },
+    "attendance": {
+      "name": "attendance",
+      "title": "Attendance",
+      "description": "Mark a group for a day, with safe saves, per-person conflicts, offline drafts and history. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/attendance/components/attendance/attendance.tsx",
+          "type": "registry:component",
+          "target": "components/attendance/attendance.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/attendance/components/attendance/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/attendance/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/attendance/components/attendance/history.tsx",
+          "type": "registry:component",
+          "target": "components/attendance/history.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/attendance/components/attendance/index.ts",
+          "type": "registry:component",
+          "target": "components/attendance/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/attendance/components/attendance/logic.ts",
+          "type": "registry:component",
+          "target": "components/attendance/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/attendance/components/attendance/store.ts",
+          "type": "registry:component",
+          "target": "components/attendance/store.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "760px"
+      }
+    },
+    "timetable": {
+      "name": "timetable",
+      "title": "Timetable",
+      "description": "Weekly timetable by group, teacher or room, with keyboard editing, clash checks and print. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "native-select"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/timetable/components/timetable/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/timetable/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/timetable/components/timetable/index.ts",
+          "type": "registry:component",
+          "target": "components/timetable/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/timetable/components/timetable/lesson-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/timetable/lesson-dialog.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/timetable/components/timetable/logic.ts",
+          "type": "registry:component",
+          "target": "components/timetable/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/timetable/components/timetable/timetable.tsx",
+          "type": "registry:component",
+          "target": "components/timetable/timetable.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/timetable/components/timetable/use-timetable.ts",
+          "type": "registry:hook",
+          "target": "components/timetable/use-timetable.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "760px"
+      }
+    },
+    "assignments": {
+      "name": "assignments",
+      "title": "Assignments",
+      "description": "One assignment for both sides: hand in text and files, then mark and return with a rubric. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/assignments/components/assignments/assignments.tsx",
+          "type": "registry:component",
+          "target": "components/assignments/assignments.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/assignments/components/assignments/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/assignments/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/assignments/components/assignments/index.ts",
+          "type": "registry:component",
+          "target": "components/assignments/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/assignments/components/assignments/logic.ts",
+          "type": "registry:component",
+          "target": "components/assignments/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/assignments/components/assignments/marking.ts",
+          "type": "registry:component",
+          "target": "components/assignments/marking.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/assignments/components/assignments/parts.tsx",
+          "type": "registry:component",
+          "target": "components/assignments/parts.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/assignments/components/assignments/student.tsx",
+          "type": "registry:component",
+          "target": "components/assignments/student.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/assignments/components/assignments/teacher.tsx",
+          "type": "registry:component",
+          "target": "components/assignments/teacher.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/assignments/components/assignments/work.ts",
+          "type": "registry:component",
+          "target": "components/assignments/work.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "820px"
+      }
+    },
+    "order-queue": {
+      "name": "order-queue",
+      "title": "Order Queue",
+      "description": "A live board of orders by stage with server-clock waiting times, undo, item ticks, cancelling and version conflicts. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/order-queue/components/order-queue/order-queue.tsx",
+          "type": "registry:component",
+          "target": "components/order-queue/order-queue.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-queue/components/order-queue/order-card.tsx",
+          "type": "registry:component",
+          "target": "components/order-queue/order-card.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-queue/components/order-queue/use-order-queue.ts",
+          "type": "registry:component",
+          "target": "components/order-queue/use-order-queue.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-queue/components/order-queue/board.ts",
+          "type": "registry:component",
+          "target": "components/order-queue/board.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-queue/components/order-queue/sound.ts",
+          "type": "registry:component",
+          "target": "components/order-queue/sound.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-queue/components/order-queue/types.ts",
+          "type": "registry:component",
+          "target": "components/order-queue/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-queue/components/order-queue/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/order-queue/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-queue/components/order-queue/index.ts",
+          "type": "registry:component",
+          "target": "components/order-queue/index.ts"
+        }
+      ],
+      "categories": [
+        "ordering"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
+    },
+    "approval-queue": {
+      "name": "approval-queue",
+      "title": "Approval Queue",
+      "description": "Requests to approve, reject or send back, alone or in batches, with safe retries and conflicts shown. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/approval-queue/components/approval-queue/approval-queue.tsx",
+          "type": "registry:component",
+          "target": "components/approval-queue/approval-queue.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/approval-queue/components/approval-queue/request-detail.tsx",
+          "type": "registry:component",
+          "target": "components/approval-queue/request-detail.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/approval-queue/components/approval-queue/use-approvals.ts",
+          "type": "registry:component",
+          "target": "components/approval-queue/use-approvals.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/approval-queue/components/approval-queue/logic.ts",
+          "type": "registry:component",
+          "target": "components/approval-queue/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/approval-queue/components/approval-queue/types.ts",
+          "type": "registry:component",
+          "target": "components/approval-queue/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/approval-queue/components/approval-queue/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/approval-queue/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/approval-queue/components/approval-queue/index.ts",
+          "type": "registry:component",
+          "target": "components/approval-queue/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "800px"
+      }
+    },
+    "article-editor": {
+      "name": "article-editor",
+      "title": "Article Editor",
+      "description": "Write and publish articles as structured data, with autosave, conflicts, a device copy, image upload and scheduling. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/article-editor/components/article-editor/article-editor.tsx",
+          "type": "registry:component",
+          "target": "components/article-editor/article-editor.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/article-editor/components/article-editor/block-field.tsx",
+          "type": "registry:component",
+          "target": "components/article-editor/block-field.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/article-editor/components/article-editor/image-field.tsx",
+          "type": "registry:component",
+          "target": "components/article-editor/image-field.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/article-editor/components/article-editor/preview.tsx",
+          "type": "registry:component",
+          "target": "components/article-editor/preview.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/article-editor/components/article-editor/use-article.ts",
+          "type": "registry:component",
+          "target": "components/article-editor/use-article.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/article-editor/components/article-editor/text.ts",
+          "type": "registry:component",
+          "target": "components/article-editor/text.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/article-editor/components/article-editor/types.ts",
+          "type": "registry:component",
+          "target": "components/article-editor/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/article-editor/components/article-editor/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/article-editor/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/article-editor/components/article-editor/index.ts",
+          "type": "registry:component",
+          "target": "components/article-editor/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
     }
   }
 }

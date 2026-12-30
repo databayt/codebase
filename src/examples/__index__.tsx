@@ -44,6 +44,22 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "announcement-demo",
       "filePath": "src/examples/base/announcement-demo.tsx"
     },
+    "approval-queue-demo": {
+      "name": "approval-queue-demo",
+      "filePath": "src/examples/base/approval-queue-demo.tsx"
+    },
+    "article-editor-demo": {
+      "name": "article-editor-demo",
+      "filePath": "src/examples/base/article-editor-demo.tsx"
+    },
+    "assignments-demo": {
+      "name": "assignments-demo",
+      "filePath": "src/examples/base/assignments-demo.tsx"
+    },
+    "attendance-demo": {
+      "name": "attendance-demo",
+      "filePath": "src/examples/base/attendance-demo.tsx"
+    },
     "audio-player-demo": {
       "name": "audio-player-demo",
       "filePath": "src/examples/base/audio-player-demo.tsx"
@@ -364,6 +380,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "order-menu-demo",
       "filePath": "src/examples/base/order-menu-demo.tsx"
     },
+    "order-queue-demo": {
+      "name": "order-queue-demo",
+      "filePath": "src/examples/base/order-queue-demo.tsx"
+    },
     "page-actions-demo": {
       "name": "page-actions-demo",
       "filePath": "src/examples/base/page-actions-demo.tsx"
@@ -495,6 +515,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "theme-provider-demo": {
       "name": "theme-provider-demo",
       "filePath": "src/examples/base/theme-provider-demo.tsx"
+    },
+    "timetable-demo": {
+      "name": "timetable-demo",
+      "filePath": "src/examples/base/timetable-demo.tsx"
     },
     "toolbar-demo": {
       "name": "toolbar-demo",

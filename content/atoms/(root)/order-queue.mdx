@@ -1,0 +1,124 @@
+---
+title: Order Queue
+description: A live board of orders by stage, with waiting times from the server's clock, undo and safe updates from several screens.
+component: true
+---
+
+<ComponentPreview name="order-queue-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+A board for a counter, a kitchen or a packing desk. You name the stages. Orders
+arrive through props, so polling and sockets both work.
+
+- One press moves an order on. The card stays where it is, with Undo, then moves.
+- Each order can go back a stage, have single items ticked, or be cancelled with a reason.
+- Waiting time is counted from `serverNow`, not from the device's date. A late
+  order says so in words and in colour.
+- A new order is announced. Sound is off until somebody presses the sound button.
+- A card that another screen moves stays behind for a few seconds, so nothing
+  jumps away under a finger.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/order-queue
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button textarea
+```
+
+<Step>Copy the files of `components/order-queue` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { OrderQueue } from "@/components/order-queue"
+
+export function Board({ orders, serverNow }) {
+  return (
+    <OrderQueue
+      orders={orders}
+      serverNow={serverNow}
+      stages={[
+        { id: "new", name: "New" },
+        { id: "preparing", name: "Preparing", lateAfter: 20 },
+        { id: "ready", name: "Ready" },
+        { id: "done", name: "Handed over" },
+      ]}
+      onMove={moveOrder}
+      onItem={markItem}
+      onCancel={cancelOrder}
+      onRefresh={reload}
+    />
+  )
+}
+```
+
+`onMove` gets `{ id, version, to }`, `onItem` gets `{ id, version, itemId, done }`
+and `onCancel` gets `{ id, version, reason }`. All three answer one of:
+
+- `{ ok: true, version }` with the new version.
+- `{ ok: false, conflict: true, order }` with the order as it is now, or `null`.
+- `{ ok: false, error? }`. A throw counts the same.
+
+## What the server must do
+
+- Check that the caller may change the order.
+- Refuse a `version` that is not the current one and answer with a conflict.
+  This is what stops two screens from skipping a stage.
+- Check that the stage in `to` is allowed, and the length of the reason.
+- Raise `version` on every change, and send a new `serverNow` with every answer.
+- Treat a repeated request as a conflict or a success, never as a second step.
+
+## API Reference
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `orders` | `Order[]` | | each with its `version` |
+| `stages` | `{ id, name, lateAfter? }[]` | | in order, the last one is final |
+| `serverNow` | `string` | | the server's clock when the orders were read |
+| `onMove` | `(request) => Promise<ChangeResult>` | | |
+| `onItem` | `(request) => Promise<ChangeResult>` | | |
+| `onCancel` | `(request) => Promise<ChangeResult>` | | |
+| `onRefresh` | `() => unknown` | | adds a button to the out of date notice |
+| `lateAfter` | `number` | `15` | minutes of waiting |
+| `staleAfter` | `number` | `60` | seconds without a new `serverNow` |
+| `undoSeconds` | `number` | `8` | how long a moved card stays |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<QueueStrings>` | | per-key overrides |
+
+## Limits
+
+- Undo sends a move back. Your server sees two changes.
+- Cancelling has no undo. The last stage cannot be cancelled.
+- A call that never answers keeps its card busy. Give your calls a time limit.
+- An answer with an older `serverNow` is ignored whole. A socket update needs a
+  new `serverNow` too.
+- A device that slept may show short waiting times until the next answer.
+- No prices, printing, station filters or paging.

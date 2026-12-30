@@ -1,0 +1,124 @@
+---
+title: Article Editor
+description: Write and publish articles as structured data, with autosave, conflicts, a copy on the device and scheduling.
+component: true
+---
+
+<ComponentPreview name="article-editor-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+A plain editor for articles and announcements. The body is a list of blocks, never
+HTML: heading, paragraph, list, quote, image, code and divider.
+
+- The address is made from the title until somebody edits it. Arabic letters stay.
+- Bold, italic and links are kept as marks on the text.
+- Enter splits a block. Backspace at the start joins it to the one above.
+- Pasted lines become paragraphs, as plain text.
+- Drafts save by themselves after a pause. Published ones wait for the Update button.
+- Unsaved writing is kept on the device and offered back.
+- Publish now, or at a time on a named zone's clock.
+
+| Key | In a text block |
+| --- | --- |
+| Ctrl or Cmd with B, I, K | bold, italic, link |
+| Alt with Up or Down | move the block |
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/article-editor
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input
+```
+
+<Step>Copy the files of `components/article-editor` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ArticleEditor } from "@/components/article-editor"
+
+export function Write({ article }) {
+  return (
+    <ArticleEditor
+      article={article}
+      onSave={saveArticle}
+      onUpload={uploadImage}
+      timeZone="Africa/Cairo"
+      storageKey={`article:${userId}`}
+    />
+  )
+}
+```
+
+`onSave` gets `{ article, id?, version, action, publishAt?, idempotencyKey? }`,
+where `action` is `save`, `publish`, `schedule` or `unpublish`. It answers:
+
+- `{ ok: true, id, version, status, publishAt? }`.
+- `{ ok: false, conflict: true, article }` when the version is old.
+- `{ ok: false, error? }`. A throw means no answer came back.
+
+`onUpload` gets a file and answers `{ ok: true, url }` or `{ ok: false, error? }`.
+
+To show a saved article to readers, use `ArticlePreview` from the same folder.
+
+## What the server must do
+
+- Check that the caller may edit, publish and unpublish.
+- Refuse an old `version` and answer with a conflict.
+- Store `idempotencyKey` on new articles. A repeat must return the first one.
+- Check the whole body: block types, lengths, and that every mark fits its text.
+- Check every link and image address again, and keep the address unique.
+- Check the uploaded file's real type and size.
+- Check that `publishAt` is in the future, and publish it then. The block does not.
+
+## API Reference
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `article` | `Article` | | with `version` and `status`, no `id` when new |
+| `onSave` | `(request) => Promise<SaveResult>` | | |
+| `onUpload` | `(file) => Promise<UploadResult>` | | |
+| `timeZone` | `string` | | the clock for scheduling |
+| `transliterate` | `(title) => string` | | before the address is made |
+| `autosaveMs` | `number` | `2000` | drafts only |
+| `storageKey` | `string` | `article-editor` | names the device copy, add the user |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<ArticleStrings>` | | per-key overrides |
+
+## Limits
+
+- Plain text areas. Marks show in a line under the block, not inside it.
+- No nested lists, tables, embeds, tags, authors or comments.
+- No undo for typing beyond the browser's own. Delete has one step of undo.
+- The browser may not restore its own undo after Enter or a paste splits a block.
+- All new articles share one device copy per `storageKey`.
+- Images are uploaded as chosen. Nothing is resized or cropped.
+- A save cut off by closing the page is offered back from the device, not resent.
