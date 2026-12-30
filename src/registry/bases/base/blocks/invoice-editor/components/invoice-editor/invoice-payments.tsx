@@ -16,6 +16,7 @@ import {
   parseDecimal,
   todayIn,
 } from "./money"
+import { useKeepFocus } from "./use-keep-focus"
 
 export const PAYMENT_METHODS = ["cash", "transfer", "card", "other"] as const
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number]
@@ -75,6 +76,7 @@ export function InvoicePayments({ invoiceId, payments, balance, currency, timeZo
   const [method, setMethod] = React.useState<PaymentMethod>("cash")
   const [problem, setProblem] = React.useState("")
   const [busy, setBusy] = React.useState(false)
+  useKeepFocus(busy)
   const [note, setNote] = React.useState("")
   const running = React.useRef(false)
   const attempt = React.useRef<{ print: string; key: string } | null>(null)

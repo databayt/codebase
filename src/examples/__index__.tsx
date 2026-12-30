@@ -44,6 +44,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "announcement-demo",
       "filePath": "src/examples/base/announcement-demo.tsx"
     },
+    "audio-player-demo": {
+      "name": "audio-player-demo",
+      "filePath": "src/examples/base/audio-player-demo.tsx"
+    },
     "auth-flow-demo": {
       "name": "auth-flow-demo",
       "filePath": "src/examples/base/auth-flow-demo.tsx"
@@ -67,6 +71,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "book-cover-demo": {
       "name": "book-cover-demo",
       "filePath": "src/examples/base/book-cover-demo.tsx"
+    },
+    "book-reader-demo": {
+      "name": "book-reader-demo",
+      "filePath": "src/examples/base/book-reader-demo.tsx"
     },
     "booking-demo": {
       "name": "booking-demo",
@@ -120,6 +128,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "combobox-demo",
       "filePath": "src/examples/base/combobox-demo.tsx"
     },
+    "community-feed-demo": {
+      "name": "community-feed-demo",
+      "filePath": "src/examples/base/community-feed-demo.tsx"
+    },
     "confetti-demo": {
       "name": "confetti-demo",
       "filePath": "src/examples/base/confetti-demo.tsx"
@@ -135,6 +147,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "country-dropdown-demo": {
       "name": "country-dropdown-demo",
       "filePath": "src/examples/base/country-dropdown-demo.tsx"
+    },
+    "course-player-demo": {
+      "name": "course-player-demo",
+      "filePath": "src/examples/base/course-player-demo.tsx"
     },
     "data-export-demo": {
       "name": "data-export-demo",
@@ -443,6 +459,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "stats-demo": {
       "name": "stats-demo",
       "filePath": "src/examples/base/stats-demo.tsx"
+    },
+    "stay-search-demo": {
+      "name": "stay-search-demo",
+      "filePath": "src/examples/base/stay-search-demo.tsx"
     },
     "stepper-flow-demo": {
       "name": "stepper-flow-demo",

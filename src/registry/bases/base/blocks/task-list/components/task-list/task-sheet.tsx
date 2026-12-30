@@ -18,6 +18,7 @@ import {
   type TaskFields,
 } from "./tasks"
 import type { UpdateResult } from "./use-tasks"
+import { useKeepFocus } from "./use-keep-focus"
 
 export const selectClass =
   "h-10 min-w-0 rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -49,6 +50,7 @@ type Props = {
 export function TaskSheet({ task, gone, people, lang, t, onSave, onClose }: Props) {
   const [edit, setEdit] = React.useState({ base: task, draft: task })
   const [busy, setBusy] = React.useState(false)
+  useKeepFocus(busy)
   const [failure, setFailure] = React.useState("")
   const [untitled, setUntitled] = React.useState(false)
   const running = React.useRef(false)

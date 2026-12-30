@@ -21,6 +21,7 @@ import {
 } from "./dates"
 import type { EventCalendarStrings } from "./dictionary"
 import type { UseEventCalendarOptions } from "./use-event-calendar"
+import { useKeepFocus } from "./use-keep-focus"
 
 type Props = Pick<UseEventCalendarOptions, "createEvent" | "updateEvent" | "deleteEvent" | "timeZone"> & {
   t: EventCalendarStrings
@@ -37,6 +38,7 @@ type Props = Pick<UseEventCalendarOptions, "createEvent" | "updateEvent" | "dele
 export function EventDialog({ t, dir, event, initial, timeZone, ...props }: Props) {
   const [form, setForm] = React.useState(initial)
   const [busy, setBusy] = React.useState<"save" | "delete" | null>(null)
+  useKeepFocus(busy !== null)
   const [ask, setAsk] = React.useState<"delete" | "discard" | null>(null)
   const [problem, setProblem] = React.useState<FormProblem | null>(null)
   const [failure, setFailure] = React.useState<string | null>(null)

@@ -5702,6 +5702,11 @@ export const Index: Record<string, Record<string, any>> = {
           "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/index.ts",
           "type": "registry:component",
           "target": "components/event-calendar/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/use-keep-focus.ts",
+          "type": "registry:hook",
+          "target": "components/event-calendar/use-keep-focus.ts"
         }
       ],
       "categories": [
@@ -6254,6 +6259,11 @@ export const Index: Record<string, Record<string, any>> = {
           "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/index.ts",
           "type": "registry:component",
           "target": "components/invoice-editor/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/use-keep-focus.ts",
+          "type": "registry:hook",
+          "target": "components/invoice-editor/use-keep-focus.ts"
         }
       ],
       "categories": [
@@ -6311,6 +6321,11 @@ export const Index: Record<string, Record<string, any>> = {
           "path": "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/index.ts",
           "type": "registry:component",
           "target": "components/expense-tracker/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/use-keep-focus.ts",
+          "type": "registry:hook",
+          "target": "components/expense-tracker/use-keep-focus.ts"
         }
       ],
       "categories": [
@@ -6363,6 +6378,11 @@ export const Index: Record<string, Record<string, any>> = {
           "path": "src/registry/bases/base/blocks/task-list/components/task-list/index.ts",
           "type": "registry:component",
           "target": "components/task-list/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/task-list/components/task-list/use-keep-focus.ts",
+          "type": "registry:hook",
+          "target": "components/task-list/use-keep-focus.ts"
         }
       ],
       "categories": [

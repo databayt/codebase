@@ -293,8 +293,8 @@
     "updatedAt": "2026-12-30T17:38:42.614Z"
   },
   "community-feed": {
-    "version": "1.0.1",
-    "hash": "64492a1362ecf9d3f40faeddfa61cbebe3d2ce576202bccfcd77dc10ee7a99ea",
+    "version": "1.0.2",
+    "hash": "83039f8afb5a594feb38f73f806515cb250524ca523221276ce969c7a3174cf8",
     "files": {
       "src/registry/bases/base/blocks/community-feed/components/community-feed/community-feed.tsx": "075e59ce940aaf9f6996d1f99ed71ba1b85ab508045260dea2ee9a70533012de",
       "src/registry/bases/base/blocks/community-feed/components/community-feed/post-card.tsx": "ea931cfee891dc342240702e143e18e59005174b9ab80e3b10c53d39b6f25fcb",
@@ -306,9 +306,9 @@
       "src/registry/bases/base/blocks/community-feed/components/community-feed/types.ts": "1c65746654516942950aebc6aa7073b48f78dadca9b2b9120828b2299c56717f",
       "src/registry/bases/base/blocks/community-feed/components/community-feed/dictionary.ts": "82b2ab2ce119083b7eeb439c9d0af093c7b81a8f9d67fd408305c2fcbce9ee97",
       "src/registry/bases/base/blocks/community-feed/components/community-feed/index.ts": "11907ded00c660f06e062df0acb9e6f5f87525d6f3a14081a652d9290f1d6b02",
-      "src/registry/bases/base/blocks/community-feed/components/community-feed/use-keep-focus.ts": "5edca17ffc358f9f0319f64272aad3013a42797aec2547b9d151291b525ecb6c"
+      "src/registry/bases/base/blocks/community-feed/components/community-feed/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54"
     },
-    "updatedAt": "2026-12-30T20:03:00.840Z"
+    "updatedAt": "2026-12-30T20:06:55.010Z"
   },
   "confetti": {
     "version": "1.0.0",
@@ -519,8 +519,8 @@
     "updatedAt": "2026-12-11T15:47:28.688Z"
   },
   "event-calendar": {
-    "version": "1.0.0",
-    "hash": "e3ed04585db68466e1154e1c43373c2538c2f923e9fa5562174aab2626dcbe75",
+    "version": "1.0.1",
+    "hash": "758a375aade9e51db934c7398d6b63d44dacaa73b7b4ffc7a6ca07a747dfc84b",
     "files": {
       "src/registry/bases/base/blocks/event-calendar/components/event-calendar/event-calendar.tsx": "554a4e6fa0b28fab7e10ff8f1ea2f57132853c75ab0fbcb5c0b71d6ae052a207",
       "src/registry/bases/base/blocks/event-calendar/components/event-calendar/use-event-calendar.ts": "0066d125f6f60cf92e1c40cef03088a37f122c15999f10fa3059d7d1dd0d3212",
@@ -529,11 +529,12 @@
       "src/registry/bases/base/blocks/event-calendar/components/event-calendar/month-view.tsx": "5b5face8e15fd2c3d7ca9fd1d356885b38de104838ec2524586197dc57e7990b",
       "src/registry/bases/base/blocks/event-calendar/components/event-calendar/week-view.tsx": "a2dc3f8118458b0927fb2f25044454072f7cf2439f2d740468e0f3313a4b7d1d",
       "src/registry/bases/base/blocks/event-calendar/components/event-calendar/agenda-view.tsx": "0735d91507e04539c2d2e8dd0e3169c10be85b05a73702f82526596acafc389c",
-      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/event-dialog.tsx": "9fc6f22127ab5d873cf3e23ce1c01038769a9a51aadd84d83fbd3f491077bb14",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/event-dialog.tsx": "23fbc108da6ac5d22f0f0eb30712900cc5d704b435652315eb656233c9546e91",
       "src/registry/bases/base/blocks/event-calendar/components/event-calendar/dictionary.ts": "43ffedcf4f48d0fc9d56caaaacebe12af9545738ae9c79b28912546f6e5647a0",
-      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/index.ts": "9c36e8f15bc85939de4b749c2c106ddc580916bdaae3ec66b36ef6101f88a28e"
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/index.ts": "9c36e8f15bc85939de4b749c2c106ddc580916bdaae3ec66b36ef6101f88a28e",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54"
     },
-    "updatedAt": "2026-12-30T15:35:35.708Z"
+    "updatedAt": "2026-12-30T20:06:55.010Z"
   },
   "expand-button": {
     "version": "1.0.0",
@@ -552,18 +553,19 @@
     "updatedAt": "2026-12-11T15:47:28.688Z"
   },
   "expense-tracker": {
-    "version": "1.0.1",
-    "hash": "0238bc958967348f30b1eac31fc99682da4444ce6bd33a150a25e66945bd73fe",
+    "version": "1.0.3",
+    "hash": "dfc9bcc82f07fc62d68916b1c630519d7b4550d12c7a52aa8067d7381e532e40",
     "files": {
       "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/expense-tracker.tsx": "ac6748d4d5a2ba85106fe3ac6daa5f9afa77f5dfa2d259005cbc2a865bcdc354",
-      "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/expense-dialog.tsx": "e033511556f7910a402c4c0a9b8a8055837fc65f306cf09dd5e3c17682a31400",
+      "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/expense-dialog.tsx": "edf561a4cdeeafc93f5d5821b03d4d62cac24a9831c7ec92bca475b998f369f3",
       "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/category-totals.tsx": "ac8091b00c3b6ec262b0d27297232642b8d5c93d14d45a203c01692e7c3f55e0",
       "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/use-expenses.ts": "d2d69728c4ab0fc67f39db7ea346aa48a4ee6df32179fe8af9f6ca9367698720",
       "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/expense.ts": "2f34644fef7de39ef6d8e9f9f2c88a1c17d207c2e056078986897e8fb8eed231",
       "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/dictionary.ts": "2dea8eec51f3962f3f8ae94c6967988070e7989db116ac319267b1e2162f855f",
-      "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/index.ts": "61f2220a4948f017420e2379748c723195ef2bce388ae2027a6a62f1d879c0e6"
+      "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/index.ts": "61f2220a4948f017420e2379748c723195ef2bce388ae2027a6a62f1d879c0e6",
+      "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54"
     },
-    "updatedAt": "2026-12-30T19:30:52.441Z"
+    "updatedAt": "2026-12-30T20:09:14.845Z"
   },
   "faceted": {
     "version": "1.0.0",
@@ -888,8 +890,8 @@
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
   "help-center": {
-    "version": "1.0.2",
-    "hash": "1204bce420d1bb49213ed7caac8f13aa732a4465c8cc9f96b0f0a87bbabfa2ac",
+    "version": "1.0.3",
+    "hash": "f5fdfd407aa89a4faee309c45415bff6217a8041581c24c36453091f87df942f",
     "files": {
       "src/registry/bases/base/blocks/help-center/components/help-center/help-center.tsx": "d7d14e238efae3c998502986d6d2cbacc18af4d887c17e14f9af6482ba2e343d",
       "src/registry/bases/base/blocks/help-center/components/help-center/article-view.tsx": "c974af3fce933c2cfb40ebf613b1f80a7b100319b797aef9b4aff1a6dc561824",
@@ -899,9 +901,9 @@
       "src/registry/bases/base/blocks/help-center/components/help-center/types.ts": "0d654e78ac086c4b447a1c7e80f315c26e4772ee1ffa43601e2bf19ca7c51808",
       "src/registry/bases/base/blocks/help-center/components/help-center/dictionary.ts": "41b0bb45bad2b9bdcab0018a901d11e79dd0f017aa9f412d169f5964c0be2121",
       "src/registry/bases/base/blocks/help-center/components/help-center/index.ts": "db988001f96c8b7cc1142786abcfd585cbe0d8e940c9269dbe4e9ad0ecac76d4",
-      "src/registry/bases/base/blocks/help-center/components/help-center/use-keep-focus.ts": "5edca17ffc358f9f0319f64272aad3013a42797aec2547b9d151291b525ecb6c"
+      "src/registry/bases/base/blocks/help-center/components/help-center/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54"
     },
-    "updatedAt": "2026-12-30T20:03:57.062Z"
+    "updatedAt": "2026-12-30T20:06:55.010Z"
   },
   "hero-01": {
     "version": "1.0.0",
@@ -1079,8 +1081,8 @@
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
   "inventory": {
-    "version": "1.0.2",
-    "hash": "9738c40e02e5397a147f048fe2e8779688764e17ba5bd17f65634acb5d3147d0",
+    "version": "1.0.3",
+    "hash": "32e6b4a0aa2099bae8e2f15d2ef235d064cf346244afcb7d002a2f574ebca750",
     "files": {
       "src/registry/bases/base/blocks/inventory/components/inventory/inventory.tsx": "ef8460f58d845eb251df0090903d30ff52f9e812092e46717dc3316c5db80158",
       "src/registry/bases/base/blocks/inventory/components/inventory/item-view.tsx": "4e5e9dbf31eb5656d822cde39e942694505a05e91b8c8d2bc189dc787fe5dae3",
@@ -1089,24 +1091,25 @@
       "src/registry/bases/base/blocks/inventory/components/inventory/quantity.ts": "f484d80af32ff045919168c9f9c2890a6a4030e3f1b6f172421ceafc4cf44ea5",
       "src/registry/bases/base/blocks/inventory/components/inventory/dictionary.ts": "0f41589c8a7be4d9bb74ab4f69d9728862b7d972ceae738e8a0c498627e56f41",
       "src/registry/bases/base/blocks/inventory/components/inventory/index.ts": "3132bb280446c1180b0dc07b825dc504ec1999d41b4ec16bce9b984d23f6e389",
-      "src/registry/bases/base/blocks/inventory/components/inventory/use-keep-focus.ts": "5edca17ffc358f9f0319f64272aad3013a42797aec2547b9d151291b525ecb6c"
+      "src/registry/bases/base/blocks/inventory/components/inventory/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54"
     },
-    "updatedAt": "2026-12-30T20:03:00.840Z"
+    "updatedAt": "2026-12-30T20:06:55.010Z"
   },
   "invoice-editor": {
-    "version": "1.0.1",
-    "hash": "186d71c12557ae053afba432f07552c9f13f34d2111425bae1ef971dc0851653",
+    "version": "1.0.2",
+    "hash": "41f1455ed9c564d83627b85e25d57646e1d205e5ff46b7549429804567ed05cb",
     "files": {
       "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice.tsx": "64e233561889a812dbc261bbf8f424c7a7b77b936fb60b979c5083f6873ccdd7",
       "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice-editor.tsx": "e5ede194d687f899b089da7af1f27292da124d85bbbc24b3347b6639f783fa55",
       "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice-document.tsx": "d6996d1d8dcd1a3facfec314bc3ba997ea6a0b2f0821c666d6fbc62f64b4268f",
-      "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice-payments.tsx": "599c905a775aa6c6a1ecde290bea6075417b6b7dc6662326d3f40ef9a1a3ead4",
+      "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice-payments.tsx": "ba1a37cae42f4db28927bb33b623969a9382ec75a054ecb740a11ecce984a1bf",
       "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/form.ts": "e3baf2769c5842732473cf2487ba1c735d0ebb54886b133e486c259450ace149",
       "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/money.ts": "13073e712505ce440efbece17f84d5743b206f23d9bf9132c27e3cb42266c3ad",
       "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/dictionary.ts": "f71c2811975671caa908db82085a5e59b9fb23f8b81e1723b03dde049ed9a315",
-      "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/index.ts": "632d6ffb1e9299e0613b04ebfe4cba2038b8c92680611c6bd63b576b6041679e"
+      "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/index.ts": "632d6ffb1e9299e0613b04ebfe4cba2038b8c92680611c6bd63b576b6041679e",
+      "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54"
     },
-    "updatedAt": "2026-12-30T19:30:52.441Z"
+    "updatedAt": "2026-12-30T20:06:55.010Z"
   },
   "kpi-card": {
     "version": "1.0.0",
@@ -1266,8 +1269,8 @@
     "updatedAt": "2026-12-29T06:13:05.077Z"
   },
   "messenger": {
-    "version": "1.0.2",
-    "hash": "ceda72a265f5256139f5909659158c92982f153ee7d91b9d3c7ef336fb66a469",
+    "version": "1.0.3",
+    "hash": "299f9321c72362ef89b3bdd92b95cd312956031c2aae9b415fd046f1297dfb69",
     "files": {
       "src/registry/bases/base/blocks/messenger/components/messenger/messenger.tsx": "a7770ed6c7b5213548f074559eaacec0b4df64a8966b8e9d25626ff1cf049c77",
       "src/registry/bases/base/blocks/messenger/components/messenger/conversation-list.tsx": "d551ab9faa4d28b6494832d65f81a90b4c2a5397333751b475860f2b33764e52",
@@ -1279,9 +1282,9 @@
       "src/registry/bases/base/blocks/messenger/components/messenger/types.ts": "fe3d77d1578b5886f6679dfefc4240daa168f5b9b86f5745bb950d9f365f4157",
       "src/registry/bases/base/blocks/messenger/components/messenger/dictionary.ts": "939ca2d88d94d2c7ac6f821992bc1aef63e33223073fa2e4e28d8d22b4f30e57",
       "src/registry/bases/base/blocks/messenger/components/messenger/index.ts": "c7c9e48fe95f9a98553147d58d98290364d80394452d92e0fbd98524afeb714e",
-      "src/registry/bases/base/blocks/messenger/components/messenger/use-keep-focus.ts": "5edca17ffc358f9f0319f64272aad3013a42797aec2547b9d151291b525ecb6c"
+      "src/registry/bases/base/blocks/messenger/components/messenger/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54"
     },
-    "updatedAt": "2026-12-30T20:03:57.062Z"
+    "updatedAt": "2026-12-30T20:06:55.010Z"
   },
   "metric": {
     "version": "1.0.0",
@@ -1444,8 +1447,8 @@
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
   "payment-plan": {
-    "version": "1.0.2",
-    "hash": "cc6ed069515c9bc7c784f00472a08af039719e77b0cc5d541ce0d8ad1916e271",
+    "version": "1.0.3",
+    "hash": "746cb524465de6dd0af6275406acec8c695fd4390b6e3db3222336c8e5ab2279",
     "files": {
       "src/registry/bases/base/blocks/payment-plan/components/payment-plan/payment-plan.tsx": "7a7ed0721af72af078460b4d17496d9661af873c62456161c93c4ece1a7e3d3f",
       "src/registry/bases/base/blocks/payment-plan/components/payment-plan/payment-form.tsx": "732d964edbe28c6ae94e8c9828f792e17d318db1aae2d585cf5ea84c6cf701aa",
@@ -1455,9 +1458,9 @@
       "src/registry/bases/base/blocks/payment-plan/components/payment-plan/money.ts": "0f269c5550ea0047be0119fd946551302b4803f8b7168718a60e91e55527f7ac",
       "src/registry/bases/base/blocks/payment-plan/components/payment-plan/dictionary.ts": "59a4612ec6de8ff849e43710c35e480bf4bed980f8731abac9c159293d76682f",
       "src/registry/bases/base/blocks/payment-plan/components/payment-plan/index.ts": "980d2e91bef320eab1b5cca2ce3013de49fb472199efbb726da06d56bda476b7",
-      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/use-keep-focus.ts": "5edca17ffc358f9f0319f64272aad3013a42797aec2547b9d151291b525ecb6c"
+      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54"
     },
-    "updatedAt": "2026-12-30T20:03:00.840Z"
+    "updatedAt": "2026-12-30T20:06:55.010Z"
   },
   "phone-input": {
     "version": "1.0.0",
@@ -2062,17 +2065,18 @@
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
   "task-list": {
-    "version": "1.0.1",
-    "hash": "6098fd58893fd195d24b0bc1d40c8f48184b24ce0e800caa0e9827799fce6abe",
+    "version": "1.0.2",
+    "hash": "b12ec5d37d48ba0275f4f69fd3d31671a7bbe38eaaac98b2325c319a1748048f",
     "files": {
       "src/registry/bases/base/blocks/task-list/components/task-list/task-list.tsx": "3df3537b99fd828ef25a1f44c93f21f275815eac2179c95cf2896734931d0549",
-      "src/registry/bases/base/blocks/task-list/components/task-list/task-sheet.tsx": "ec9c5a264c52ee965f1341e3a3ae41fbf13ca65d40d3d05558e4b789194d1661",
+      "src/registry/bases/base/blocks/task-list/components/task-list/task-sheet.tsx": "03c529a264638209eb4c46afb5554cb1ec0aa1b20e4c7ec2796758157226bce2",
       "src/registry/bases/base/blocks/task-list/components/task-list/use-tasks.ts": "67b86a48c0c1c2982b54ea81707e501ccf95332d3c179806d1c662817d501b80",
       "src/registry/bases/base/blocks/task-list/components/task-list/tasks.ts": "302704472e785e52d870f16c7bac6ac2b4e958bcab91ef1c023dc560ca8d62c8",
       "src/registry/bases/base/blocks/task-list/components/task-list/dictionary.ts": "02c769996960437b86cead6a3f8d8c0f792ed9c49affb976418b0bd50b0ba6cb",
-      "src/registry/bases/base/blocks/task-list/components/task-list/index.ts": "ccf37c372a304889f65bf2da3a214c87d6daa5391aef91c4a6cd2b37706a284c"
+      "src/registry/bases/base/blocks/task-list/components/task-list/index.ts": "ccf37c372a304889f65bf2da3a214c87d6daa5391aef91c4a6cd2b37706a284c",
+      "src/registry/bases/base/blocks/task-list/components/task-list/use-keep-focus.ts": "5b9f99da32dcbaceaf8657b54c5d4924f6707a3f0fcd206ef21c2e83f7e72d54"
     },
-    "updatedAt": "2026-12-30T20:03:00.840Z"
+    "updatedAt": "2026-12-30T20:06:55.010Z"
   },
   "team-01": {
     "version": "1.0.0",

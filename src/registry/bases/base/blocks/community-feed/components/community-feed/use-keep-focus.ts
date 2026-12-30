@@ -16,8 +16,9 @@ export function useKeepFocus(busy: boolean, fallback?: React.RefObject<HTMLEleme
     const from = held.current
     held.current = null
     if (!(from instanceof HTMLElement) || from === document.body) return
-    // Somebody has already moved on.
-    if (document.activeElement !== document.body) return
+    // A dialog takes the lost focus itself; anywhere else, somebody has moved on.
+    const now = document.activeElement
+    if (now && now !== document.body && (now === from || !now.contains(from))) return
     const target = from.isConnected && !from.matches(":disabled") ? from : fallback?.current
     target?.focus({ preventScroll: true })
   }, [busy, fallback])

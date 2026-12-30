@@ -3667,6 +3667,11 @@ export const blocks: Registry["items"] = [
         type: "registry:component",
         target: "components/event-calendar/index.ts",
       },
+      {
+        path: "blocks/event-calendar/components/event-calendar/use-keep-focus.ts",
+        type: "registry:hook",
+        target: "components/event-calendar/use-keep-focus.ts",
+      },
     ],
     categories: ["dashboard"],
     meta: {
@@ -4171,6 +4176,11 @@ export const blocks: Registry["items"] = [
         type: "registry:component",
         target: "components/invoice-editor/index.ts",
       },
+      {
+        path: "blocks/invoice-editor/components/invoice-editor/use-keep-focus.ts",
+        type: "registry:hook",
+        target: "components/invoice-editor/use-keep-focus.ts",
+      },
     ],
     categories: ["dashboard"],
     meta: {
@@ -4222,6 +4232,11 @@ export const blocks: Registry["items"] = [
         type: "registry:component",
         target: "components/expense-tracker/index.ts",
       },
+      {
+        path: "blocks/expense-tracker/components/expense-tracker/use-keep-focus.ts",
+        type: "registry:hook",
+        target: "components/expense-tracker/use-keep-focus.ts",
+      },
     ],
     categories: ["dashboard"],
     meta: {
@@ -4267,6 +4282,11 @@ export const blocks: Registry["items"] = [
         path: "blocks/task-list/components/task-list/index.ts",
         type: "registry:component",
         target: "components/task-list/index.ts",
+      },
+      {
+        path: "blocks/task-list/components/task-list/use-keep-focus.ts",
+        type: "registry:hook",
+        target: "components/task-list/use-keep-focus.ts",
       },
     ],
     categories: ["dashboard"],

@@ -19,6 +19,7 @@ import {
   type ExpenseCategory,
   type Receipt,
 } from "./expense"
+import { useKeepFocus } from "./use-keep-focus"
 
 export type ExpenseRequest = Omit<Expense, "id"> & {
   /** Left out for a new expense. */
@@ -59,6 +60,7 @@ export function ExpenseDialog({ expense, gone, date: firstDate, categories, plac
   const [failure, setFailure] = React.useState("")
   const [uploading, setUploading] = React.useState("")
   const [busy, setBusy] = React.useState(false)
+  useKeepFocus(busy)
   const running = React.useRef(false)
   const upload = React.useRef(0)
   const attempt = React.useRef<{ print: string; key: string } | null>(null)
