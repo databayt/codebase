@@ -1,0 +1,132 @@
+---
+title: Inventory
+description: Stock in several places, with recorded changes, a count mode and a scan field.
+---
+
+<ComponentPreview name="inventory-demo" />
+
+## About
+
+One block for keeping count of many items.
+
+- A list with search, a place filter and a filter for low or empty items.
+- Quantities are whole thousandths with a unit of your choice: 1500 is 1.5.
+- Five kinds of change: received, used, wasted, moved between places, counted.
+- A count mode that goes through the listed items one at a time, made for a
+  phone. Each count is compared with the amount the count started from. If that
+  amount changes meanwhile, both numbers are shown and saving waits until the
+  person says they counted after the change.
+- A history for each item, with who and when.
+- A scan field for barcode readers that type like a keyboard.
+
+The block never works out the new amount. It sends the change and shows what
+your server answers.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/inventory
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input
+```
+
+<Step>Copy the block source.</Step>
+
+Copy the files of `components/inventory` into your project.
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Inventory } from "@/components/inventory"
+
+export function Stock({ items, places }) {
+  return (
+    <Inventory
+      items={items}
+      places={places}
+      record={record}
+      loadHistory={loadHistory}
+      timeZone="Africa/Cairo"
+    />
+  )
+}
+```
+
+`record` returns `{ ok: true, item: { levels, version } }` or
+`{ ok: false, error?, item? }`. A throw counts as a failure, and what was typed
+is kept. `loadHistory` returns `{ ok: true, entries }`.
+
+### Versions
+
+Each item has a `version` that your server raises on every change. The block
+shows whichever is newer, your `items` or the last answer. A late refresh with
+an old version does not undo a newer answer.
+
+### What the server must do
+
+- Check that the person may change this item in this place.
+- Work out the new amounts yourself, in one transaction with the history row.
+- Store `idempotencyKey` in a unique column. A repeat must answer as the first
+  call did. Do not store the key for a change you refused.
+- For a count, compare `startedFrom` with the current amount. If they differ,
+  refuse and send `item` with the current amounts.
+- Decide whether an amount may go below zero, and check reasons and lengths.
+
+## API Reference
+
+### Inventory
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `items` | `StockItem[]` | - | Items with their amounts by place |
+| `places` | `StockPlace[]` | - | `{ id, name }` |
+| `record` | `(change) => Promise<RecordResult>` | - | Records one change |
+| `loadHistory` | `(itemId) => Promise<HistoryResult>` | - | History, newest first |
+| `timeZone` | `string` | - | Zone for history times |
+| `lang` | `"en" \| "ar"` | route `[lang]` | Language and direction |
+| `strings` | `Partial<InventoryStrings>` | - | Text overrides |
+| `className` | `string` | - | Extra classes |
+
+### StockItem
+
+`{ id, name, unit, lowAt, version, levels, codes? }`. `levels` maps a place id
+to an amount in thousandths. `lowAt` is compared with all places together. With
+a place chosen, "out" is about that place.
+
+## Limits
+
+- No adding or editing of items or places, no purchases, prices, suppliers or
+  reports.
+- A barcode reader types where the cursor is. A code of six characters or more
+  that lands in an empty amount field opens its item instead of being saved. A
+  shorter one, or one typed after other digits, cannot be told from an amount.
+- A count covers one place. Leaving the page ends it; saved items stay saved.
+- The scan field needs a reader that sends Enter after the code. There is no
+  camera scanning. A reader set to another keyboard layout can send wrong
+  characters.
+- The list shows every item, without pages.

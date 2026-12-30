@@ -6734,6 +6734,187 @@ export const Index: Record<string, Record<string, any>> = {
         "mobile": "component",
         "iframeHeight": "720px"
       }
+    },
+    "shop": {
+      "name": "shop",
+      "title": "Shop",
+      "description": "A shop front for physical goods: product grid, variants with stock, a cart that survives reloads, and a checkout with safe retries.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/shop/components/shop/shop.tsx",
+          "type": "registry:component",
+          "target": "components/shop/shop.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/shop/components/shop/product-view.tsx",
+          "type": "registry:component",
+          "target": "components/shop/product-view.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/shop/components/shop/checkout.tsx",
+          "type": "registry:component",
+          "target": "components/shop/checkout.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/shop/components/shop/parts.tsx",
+          "type": "registry:component",
+          "target": "components/shop/parts.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/shop/components/shop/catalog.ts",
+          "type": "registry:component",
+          "target": "components/shop/catalog.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/shop/components/shop/money.ts",
+          "type": "registry:component",
+          "target": "components/shop/money.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/shop/components/shop/use-shop-cart.ts",
+          "type": "registry:component",
+          "target": "components/shop/use-shop-cart.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/shop/components/shop/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/shop/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/shop/components/shop/index.ts",
+          "type": "registry:component",
+          "target": "components/shop/index.ts"
+        }
+      ],
+      "categories": [
+        "ordering"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
+    },
+    "inventory": {
+      "name": "inventory",
+      "title": "Inventory",
+      "description": "Stock by place with recorded changes, a count mode that shows changes made meanwhile, history and a barcode scan field.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/inventory/components/inventory/inventory.tsx",
+          "type": "registry:component",
+          "target": "components/inventory/inventory.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/inventory/components/inventory/item-view.tsx",
+          "type": "registry:component",
+          "target": "components/inventory/item-view.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/inventory/components/inventory/count.tsx",
+          "type": "registry:component",
+          "target": "components/inventory/count.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/inventory/components/inventory/stock.ts",
+          "type": "registry:component",
+          "target": "components/inventory/stock.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/inventory/components/inventory/quantity.ts",
+          "type": "registry:component",
+          "target": "components/inventory/quantity.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/inventory/components/inventory/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/inventory/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/inventory/components/inventory/index.ts",
+          "type": "registry:component",
+          "target": "components/inventory/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "800px"
+      }
+    },
+    "payment-plan": {
+      "name": "payment-plan",
+      "title": "Payment Plan",
+      "description": "A total paid in instalments: schedule and statuses, payment recording, an editor whose parts add up, and a statement.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/payment-plan/components/payment-plan/payment-plan.tsx",
+          "type": "registry:component",
+          "target": "components/payment-plan/payment-plan.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/payment-plan/components/payment-plan/payment-form.tsx",
+          "type": "registry:component",
+          "target": "components/payment-plan/payment-form.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/payment-plan/components/payment-plan/plan-editor.tsx",
+          "type": "registry:component",
+          "target": "components/payment-plan/plan-editor.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/payment-plan/components/payment-plan/statement.tsx",
+          "type": "registry:component",
+          "target": "components/payment-plan/statement.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/payment-plan/components/payment-plan/plan.ts",
+          "type": "registry:component",
+          "target": "components/payment-plan/plan.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/payment-plan/components/payment-plan/money.ts",
+          "type": "registry:component",
+          "target": "components/payment-plan/money.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/payment-plan/components/payment-plan/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/payment-plan/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/payment-plan/components/payment-plan/index.ts",
+          "type": "registry:component",
+          "target": "components/payment-plan/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
     }
   }
 }

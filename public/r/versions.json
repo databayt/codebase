@@ -1044,6 +1044,20 @@
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
+  "inventory": {
+    "version": "1.0.1",
+    "hash": "bf2568531698730804f3ccc8b8ea4b896e2d1d1ad31b816405004f31670b55dd",
+    "files": {
+      "src/registry/bases/base/blocks/inventory/components/inventory/inventory.tsx": "82fcd9d8530cc45f6463ef2aab6eb6debe9771125848aacc1958f4129a75f264",
+      "src/registry/bases/base/blocks/inventory/components/inventory/item-view.tsx": "4e5e9dbf31eb5656d822cde39e942694505a05e91b8c8d2bc189dc787fe5dae3",
+      "src/registry/bases/base/blocks/inventory/components/inventory/count.tsx": "b2cb34724a14452e6195daca745138554a2568a369530ee13a5c7cb12d85aea4",
+      "src/registry/bases/base/blocks/inventory/components/inventory/stock.ts": "ee4d162b3d797cedf188d970ca88555e7446c6e1291b39ed0128ac0e7f27ceed",
+      "src/registry/bases/base/blocks/inventory/components/inventory/quantity.ts": "f484d80af32ff045919168c9f9c2890a6a4030e3f1b6f172421ceafc4cf44ea5",
+      "src/registry/bases/base/blocks/inventory/components/inventory/dictionary.ts": "0f41589c8a7be4d9bb74ab4f69d9728862b7d972ceae738e8a0c498627e56f41",
+      "src/registry/bases/base/blocks/inventory/components/inventory/index.ts": "3132bb280446c1180b0dc07b825dc504ec1999d41b4ec16bce9b984d23f6e389"
+    },
+    "updatedAt": "2026-12-30T19:43:57.174Z"
+  },
   "invoice-editor": {
     "version": "1.0.1",
     "hash": "186d71c12557ae053afba432f07552c9f13f34d2111425bae1ef971dc0851653",
@@ -1376,6 +1390,21 @@
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
+  "payment-plan": {
+    "version": "1.0.1",
+    "hash": "474f2ff00029f08dab9ea13d647188dc169cfcfebca5e2660323b2c7e5f676d9",
+    "files": {
+      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/payment-plan.tsx": "b1a2b9af9fe6948adf0cb9f6d512c4024c585e316d0e9da60066606514ad8ab2",
+      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/payment-form.tsx": "732d964edbe28c6ae94e8c9828f792e17d318db1aae2d585cf5ea84c6cf701aa",
+      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/plan-editor.tsx": "f5086a65ff5fdb78002f12280fb5c72d04f8d9bc111234d5cde91bee66e61fb2",
+      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/statement.tsx": "8906d599b9a90344bd08d3eec3de4486c5b8cc249cd18915299969c7b2c50c87",
+      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/plan.ts": "014b712c41ed7d952bc7365e79bc7ae3b9dc0a747765ba598a805b1bbaaf83ff",
+      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/money.ts": "0f269c5550ea0047be0119fd946551302b4803f8b7168718a60e91e55527f7ac",
+      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/dictionary.ts": "59a4612ec6de8ff849e43710c35e480bf4bed980f8731abac9c159293d76682f",
+      "src/registry/bases/base/blocks/payment-plan/components/payment-plan/index.ts": "980d2e91bef320eab1b5cca2ce3013de49fb472199efbb726da06d56bda476b7"
+    },
+    "updatedAt": "2026-12-30T19:43:57.174Z"
+  },
   "phone-input": {
     "version": "1.0.0",
     "hash": "7211b7041e532e983d0a030e6b3c7c4ae67cdf1eee75a2ed45a23cd2c66c6e32",
@@ -1624,6 +1653,22 @@
       "src/components/atom/share.tsx": "a131d6722b037e905516df48de790de93c0503d91e6aa5c57c3f74a3703f327b"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "shop": {
+    "version": "1.0.1",
+    "hash": "8bb366f34136d0a277abc5f482b2e4756c8495ebe16a5bb5c4e355f5aa9cd0fd",
+    "files": {
+      "src/registry/bases/base/blocks/shop/components/shop/shop.tsx": "723393ebe25f97c2d4813c39bc5f20c8745c5203ad7366a034a3f854e1b1269a",
+      "src/registry/bases/base/blocks/shop/components/shop/product-view.tsx": "78cf6ee7c404555ed697d14aa9a72652b715a6da38ec85fb5a7b81a628bf9f8c",
+      "src/registry/bases/base/blocks/shop/components/shop/checkout.tsx": "5340159cb2758c7b3163f8e09c9154afa3dd9096364e651afcd91afc037cd114",
+      "src/registry/bases/base/blocks/shop/components/shop/parts.tsx": "5ad945db59062dd3f6067394212421b17a160aa2f6cde6b5bdfba313ba3fc36e",
+      "src/registry/bases/base/blocks/shop/components/shop/catalog.ts": "acf92aff598134f4b9855f54d0e2b9959a9cf3bc5c614e4601aa55ba8f767265",
+      "src/registry/bases/base/blocks/shop/components/shop/money.ts": "b91ea44ede1968128b34a1efc03c971a9ac77d755b025d61fdd0527c3a5ec73b",
+      "src/registry/bases/base/blocks/shop/components/shop/use-shop-cart.ts": "88470380377cd0f091b39b116a69b21afdee4392d94279edfd3fe1a2ae59fde6",
+      "src/registry/bases/base/blocks/shop/components/shop/dictionary.ts": "b4d1b1c2490a8ae3d3f15b06984131ad9303e93fa2a01e48c25f833c9c2e717e",
+      "src/registry/bases/base/blocks/shop/components/shop/index.ts": "19575d293df6b3407ecd3aebe22664ce97b146d279c30c8e9494b0eedd14b24a"
+    },
+    "updatedAt": "2026-12-30T19:43:57.174Z"
   },
   "sidebar-01": {
     "version": "1.0.0",

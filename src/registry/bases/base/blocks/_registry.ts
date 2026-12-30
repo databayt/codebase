@@ -4607,4 +4607,172 @@ export const blocks: Registry["items"] = [
       iframeHeight: "720px",
     },
   },
+  {
+    name: "shop",
+    title: "Shop",
+    description: "A shop front for physical goods: product grid, variants with stock, a cart that survives reloads, and a checkout with safe retries.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/shop/components/shop/shop.tsx",
+        type: "registry:component",
+        target: "components/shop/shop.tsx",
+      },
+      {
+        path: "blocks/shop/components/shop/product-view.tsx",
+        type: "registry:component",
+        target: "components/shop/product-view.tsx",
+      },
+      {
+        path: "blocks/shop/components/shop/checkout.tsx",
+        type: "registry:component",
+        target: "components/shop/checkout.tsx",
+      },
+      {
+        path: "blocks/shop/components/shop/parts.tsx",
+        type: "registry:component",
+        target: "components/shop/parts.tsx",
+      },
+      {
+        path: "blocks/shop/components/shop/catalog.ts",
+        type: "registry:component",
+        target: "components/shop/catalog.ts",
+      },
+      {
+        path: "blocks/shop/components/shop/money.ts",
+        type: "registry:component",
+        target: "components/shop/money.ts",
+      },
+      {
+        path: "blocks/shop/components/shop/use-shop-cart.ts",
+        type: "registry:component",
+        target: "components/shop/use-shop-cart.ts",
+      },
+      {
+        path: "blocks/shop/components/shop/dictionary.ts",
+        type: "registry:component",
+        target: "components/shop/dictionary.ts",
+      },
+      {
+        path: "blocks/shop/components/shop/index.ts",
+        type: "registry:component",
+        target: "components/shop/index.ts",
+      },
+    ],
+    categories: ["ordering"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "900px",
+    },
+  },
+  {
+    name: "inventory",
+    title: "Inventory",
+    description: "Stock by place with recorded changes, a count mode that shows changes made meanwhile, history and a barcode scan field.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input"],
+    files: [
+      {
+        path: "blocks/inventory/components/inventory/inventory.tsx",
+        type: "registry:component",
+        target: "components/inventory/inventory.tsx",
+      },
+      {
+        path: "blocks/inventory/components/inventory/item-view.tsx",
+        type: "registry:component",
+        target: "components/inventory/item-view.tsx",
+      },
+      {
+        path: "blocks/inventory/components/inventory/count.tsx",
+        type: "registry:component",
+        target: "components/inventory/count.tsx",
+      },
+      {
+        path: "blocks/inventory/components/inventory/stock.ts",
+        type: "registry:component",
+        target: "components/inventory/stock.ts",
+      },
+      {
+        path: "blocks/inventory/components/inventory/quantity.ts",
+        type: "registry:component",
+        target: "components/inventory/quantity.ts",
+      },
+      {
+        path: "blocks/inventory/components/inventory/dictionary.ts",
+        type: "registry:component",
+        target: "components/inventory/dictionary.ts",
+      },
+      {
+        path: "blocks/inventory/components/inventory/index.ts",
+        type: "registry:component",
+        target: "components/inventory/index.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "800px",
+    },
+  },
+  {
+    name: "payment-plan",
+    title: "Payment Plan",
+    description: "A total paid in instalments: schedule and statuses, payment recording, an editor whose parts add up, and a statement.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input"],
+    files: [
+      {
+        path: "blocks/payment-plan/components/payment-plan/payment-plan.tsx",
+        type: "registry:component",
+        target: "components/payment-plan/payment-plan.tsx",
+      },
+      {
+        path: "blocks/payment-plan/components/payment-plan/payment-form.tsx",
+        type: "registry:component",
+        target: "components/payment-plan/payment-form.tsx",
+      },
+      {
+        path: "blocks/payment-plan/components/payment-plan/plan-editor.tsx",
+        type: "registry:component",
+        target: "components/payment-plan/plan-editor.tsx",
+      },
+      {
+        path: "blocks/payment-plan/components/payment-plan/statement.tsx",
+        type: "registry:component",
+        target: "components/payment-plan/statement.tsx",
+      },
+      {
+        path: "blocks/payment-plan/components/payment-plan/plan.ts",
+        type: "registry:component",
+        target: "components/payment-plan/plan.ts",
+      },
+      {
+        path: "blocks/payment-plan/components/payment-plan/money.ts",
+        type: "registry:component",
+        target: "components/payment-plan/money.ts",
+      },
+      {
+        path: "blocks/payment-plan/components/payment-plan/dictionary.ts",
+        type: "registry:component",
+        target: "components/payment-plan/dictionary.ts",
+      },
+      {
+        path: "blocks/payment-plan/components/payment-plan/index.ts",
+        type: "registry:component",
+        target: "components/payment-plan/index.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "900px",
+    },
+  },
 ]

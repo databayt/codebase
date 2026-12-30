@@ -1692,4 +1692,28 @@ export const Components: Record<string, any> = {
       ) || "settings-page"
     return { default: mod.default || mod[exportName] }
   }),
+  "shop": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/shop/components/shop/shop")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "shop"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "inventory": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/inventory/components/inventory/inventory")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "inventory"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "payment-plan": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/payment-plan/components/payment-plan/payment-plan")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "payment-plan"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

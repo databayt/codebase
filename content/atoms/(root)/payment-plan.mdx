@@ -1,0 +1,136 @@
+---
+title: Payment Plan
+description: A total paid in instalments, with a schedule, payment recording, an editor and a statement.
+---
+
+<ComponentPreview name="payment-plan-demo" />
+
+## About
+
+One block for a fee or a price that is paid in parts.
+
+- A schedule with due days, each marked paid, partly paid, due today, overdue or
+  upcoming, and a summary: total, paid, left and next due.
+- Record a payment. It goes to the oldest instalment first, or to one you choose.
+  The split is shown before it is confirmed. A payment larger than what is left
+  is refused.
+- An editor that splits a total into equal parts whose sum is exact. Each month
+  is counted from the first due day: 31 January, 28 February, 31 March.
+- Instalments with money paid are not split again. Fully paid ones cannot be
+  edited. A schedule saves only when its amounts add up to the total.
+- A reminder button on overdue instalments, if you pass `sendReminder`.
+- A printable statement.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/payment-plan
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input
+```
+
+<Step>Copy the block source.</Step>
+
+Copy the files of `components/payment-plan` into your project.
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+Amounts are whole numbers in the currency's minor units. Days are plain days,
+`YYYY-MM-DD`. `timeZone` decides which day is today.
+
+```tsx
+import { PaymentPlan } from "@/components/payment-plan"
+
+export function Fees({ plan }) {
+  return (
+    <PaymentPlan
+      plan={plan}
+      currency="USD"
+      timeZone="Africa/Cairo"
+      recordPayment={recordPayment}
+      saveSchedule={saveSchedule}
+      sendReminder={sendReminder}
+    />
+  )
+}
+```
+
+`recordPayment` and `saveSchedule` return `{ ok: true, plan }` or
+`{ ok: false, error?, plan? }`. `sendReminder` returns `{ ok: true }` or
+`{ ok: false, error? }`. Leave a function out to hide its button.
+
+Raise `plan.version` on every change. The block shows whichever is newer, your
+`plan` or the last answer.
+
+### What the server must do
+
+- Check that the person may see and change this plan.
+- Work out the allocation again and refuse if it differs from `shownAllocation`
+  or if the amount is more than what is left.
+- Keep paid amounts yourself. A schedule request carries dates and amounts only.
+- For a schedule, check `version`, that the amounts add up to the total, that no
+  amount is below what is paid and that fully paid instalments are unchanged.
+- Store `idempotencyKey` in a unique column for payments, schedules and
+  reminders. Do not store it for a request you refused.
+- Limit how often a reminder can be sent.
+
+## API Reference
+
+### PaymentPlan
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `plan` | `Plan` | - | `{ id, version, total, instalments, payments? }` |
+| `currency` | `string` | - | ISO 4217 code |
+| `timeZone` | `string` | - | Decides which day is today |
+| `recordPayment` | `(payment) => Promise<PlanResult>` | - | Records a payment |
+| `saveSchedule` | `(schedule) => Promise<PlanResult>` | - | Saves the schedule |
+| `sendReminder` | `(reminder) => Promise<ReminderResult>` | - | Sends a reminder |
+| `payer` | `string` | - | Who pays |
+| `issuer` | `string` | - | Who is paid, on the statement |
+| `lang` | `"en" \| "ar"` | route `[lang]` | Language and direction |
+| `strings` | `Partial<PaymentPlanStrings>` | - | Text overrides |
+| `className` | `string` | - | Extra classes |
+
+An instalment is `{ id, due, amount, paid }`. A payment on the statement is
+`{ id, date, amount, method?, reference? }`.
+
+### Helpers
+
+`splitAmount(total, parts)`, `addMonths(day, months)`,
+`buildSchedule(total, parts, firstDay)`, `allocate(instalments, amount, id?)`,
+`statusOf(instalment, today)` and `summarize(plan)` are exported.
+
+## Limits
+
+- No online payment, refunds, reversals, discounts, late fees or interest.
+- One plan at a time. The total cannot be changed here.
+- Monthly steps only. For other steps, edit the dates by hand.
+- Today is read when the page draws. A page left open overnight updates on its
+  next change.
+- A reminder can be sent once per instalment while the page is open.

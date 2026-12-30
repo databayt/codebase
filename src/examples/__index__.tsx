@@ -244,6 +244,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "infinite-slider-demo",
       "filePath": "src/examples/base/infinite-slider-demo.tsx"
     },
+    "inventory-demo": {
+      "name": "inventory-demo",
+      "filePath": "src/examples/base/inventory-demo.tsx"
+    },
     "invoice-editor-demo": {
       "name": "invoice-editor-demo",
       "filePath": "src/examples/base/invoice-editor-demo.tsx"
@@ -340,6 +344,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "payment-method-selector-demo",
       "filePath": "src/examples/base/payment-method-selector-demo.tsx"
     },
+    "payment-plan-demo": {
+      "name": "payment-plan-demo",
+      "filePath": "src/examples/base/payment-plan-demo.tsx"
+    },
     "phone-input-demo": {
       "name": "phone-input-demo",
       "filePath": "src/examples/base/phone-input-demo.tsx"
@@ -407,6 +415,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "share-demo": {
       "name": "share-demo",
       "filePath": "src/examples/base/share-demo.tsx"
+    },
+    "shop-demo": {
+      "name": "shop-demo",
+      "filePath": "src/examples/base/shop-demo.tsx"
     },
     "simple-marquee-demo": {
       "name": "simple-marquee-demo",

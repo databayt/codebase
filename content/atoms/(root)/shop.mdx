@@ -1,0 +1,148 @@
+---
+title: Shop
+description: A shop front for physical goods with variants, stock, a cart and a checkout.
+---
+
+<ComponentPreview name="shop-demo" />
+
+## About
+
+One block for selling things that are kept in stock. It has a product grid with
+search, category and sort, a product page with pictures and variants, a cart, a
+checkout and a result page with the order number.
+
+- Variants are real combinations. A combination that is not made has a dashed
+  border; one that is sold out is struck through.
+- Quantity stops at the stock you pass in.
+- The cart is kept in `localStorage`, with a version number. It stores ids,
+  quantities and the price the shopper saw when adding. That price is only used
+  to say that a price changed. Totals, orders and stock checks read your
+  `products` on every render.
+- A line whose product is gone, sold out or short of stock is marked and blocks
+  checkout until the shopper fixes it.
+- Each order carries an idempotency key, so a retry cannot create a second one.
+
+## Shop or Order Menu
+
+- Use **Shop** for physical goods you stock: variants such as size and colour,
+  a stock count, a delivery address, and a delivery and payment choice.
+- Use [Order Menu](/atoms/order-menu) for meals and drinks made to order: option
+  groups such as extras, item notes, and pickup or delivery from a single menu.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/shop
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input textarea
+```
+
+<Step>Copy the block source.</Step>
+
+Copy the files of `components/shop` into your project.
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+Pass the products in the reader's language. Prices are whole numbers in the
+currency's minor units: 1400 is 14.00 in USD.
+
+```tsx
+import { Shop } from "@/components/shop"
+
+export function Store({ products }) {
+  return (
+    <Shop
+      products={products}
+      currency="USD"
+      deliveries={[{ id: "standard", name: "Standard", fee: 400 }]}
+      payments={[{ id: "cod", name: "Pay on delivery" }]}
+      placeOrder={placeOrder}
+    />
+  )
+}
+```
+
+`placeOrder` returns `{ ok: true, number }` or `{ ok: false, error? }`. A throw
+counts as a failure. The cart and the typed details are kept, and `error` is
+shown as it is, so send it in the reader's language.
+
+The block takes no payment itself. It sends the chosen `paymentId`; your app
+decides what happens next.
+
+### What the server must do
+
+- Price every line from your own records. Never charge `shownPrice` or
+  `shownTotal`; only compare them, and refuse when they differ.
+- Check that each variant exists and reduce stock in the same transaction as the
+  order, so two buyers cannot take the last piece.
+- Check the delivery and payment ids, the fee, the contact fields and the
+  address again, and limit how often one person can order.
+- Store `idempotencyKey` with the order in a unique column. A repeat must return
+  the first order. Do not store the key for a request you refused.
+
+### When the key changes
+
+The same key is sent again until the items, quantities, delivery, payment or
+address change. It also changes after an hour.
+
+### After a refused order
+
+The block does not fetch. Pass a new `products` with current prices and stock,
+and the cart shows what changed.
+
+## API Reference
+
+### Shop
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `products` | `ShopProduct[]` | - | Products and their variants |
+| `currency` | `string` | - | ISO 4217 code |
+| `deliveries` | `DeliveryOption[]` | - | `{ id, name, fee, detail?, needsAddress? }` |
+| `payments` | `PaymentOption[]` | - | `{ id, name, detail? }` |
+| `placeOrder` | `(order) => Promise<ShopOrderResult>` | - | Creates the order |
+| `storageKey` | `string` | `"shop-cart"` | Where the cart is kept |
+| `lang` | `"en" \| "ar"` | route `[lang]` | Language and direction |
+| `strings` | `Partial<ShopStrings>` | - | Text overrides |
+| `className` | `string` | - | Extra classes |
+
+### ShopProduct
+
+`{ id, name, category, variants, description?, images?, axes? }`. An axis is
+`{ id, name, values }`. A variant is `{ id, price, stock, values? }`, where
+`values` maps each axis id to a value id. A product without axes has one variant.
+
+## Limits
+
+- No online payment, accounts, coupons, taxes, reviews, favourites or order
+  history.
+- One view at a time inside the block: it does not change the address bar.
+- A cart holds 50 different lines, 999 of each.
+- Typed details are not saved between visits.
+- If the browser blocks storage, the cart works until the page is closed.
+- Two tabs that change the cart in the same instant can lose one change.
