@@ -114,6 +114,8 @@ Other secrets: `JUDGE_KEY_HASH` (sha256 hex of the judge key), `UPLOAD_TICKET_SE
 The key of a browser-only app is visible in its bundle: for those the Origin check + Turnstile + rate limit are the guard; apps with a server (hogwarts server action,
 the mobile API route) should call from the server and keep the key secret.
 
+**Issue queue** (`src/issues.ts`, databayt/kun#630): the webhook also puts an issue a teammate opens by hand on a list, and a free machine takes the next one (`/v1/issues`, behind the judge key). It is off until `POST /v1/issues/config {on, repos, delay, lead}`.
+
 D1 (`migrations/`, apply with `npx wrangler d1 migrations apply databayt-report --remote` before a deploy that needs one): `reports`, `rejects`, `rate`, `corroborations`. Rate limits (fixed window in D1, no Durable Object): 5 per reporter / 10 min, 30 per app+tenant / hour.
 Triage is rules only (`src/triage.ts`); `Triager` in `src/types.ts` is the typed hook for an AI later (subscription-only rule: nothing calls a paid API).
 

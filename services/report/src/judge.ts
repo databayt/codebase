@@ -9,6 +9,7 @@
  */
 import { z } from "zod";
 import * as db from "./db";
+import { handleIssues } from "./issues";
 import { handleLoop } from "./loop";
 import { sha256Hex, timingSafeEqual } from "./security";
 import { scrubText } from "./text";
@@ -53,14 +54,14 @@ async function one(env: Env, ref: string) {
 
 /** null = not a judge route, so the caller goes on. */
 export async function handleJudge(req: Request, env: Env, url: URL, path: string): Promise<Response | null> {
-  const loop = /^\/v1\/(?:loop|claims)(?:\/|$)/.test(path);
+  const loop = /^\/v1\/(?:loop|claims|issues)(?:\/|$)/.test(path);
   const m = path.match(/^\/v1\/(?:(queue)|reports\/(rp[0-9a-z]{10})(?:\/(decision)|\/evidence\/(\d))?)$/);
   if (!m && !loop) return null;
   const given = req.headers.get("authorization")?.match(/^Bearer (\S+)$/)?.[1] ?? "";
   const ok = timingSafeEqual(await sha256Hex(given), (env.JUDGE_KEY_HASH ?? "").toLowerCase());
   if (!env.JUDGE_KEY_HASH || !given || !ok) return json({ error: "invalid judge credentials" }, 401);
 
-  if (!m) return (await handleLoop(req, env, path)) ?? json({ error: "not found" }, 404);
+  if (!m) return (await handleLoop(req, env, path)) ?? (await handleIssues(req, env, path)) ?? json({ error: "not found" }, 404);
 
   const [, queue, ref, decision, nth] = m;
   if (queue && req.method === "GET") {

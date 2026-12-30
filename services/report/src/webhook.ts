@@ -1,5 +1,6 @@
 /** POST /v1/github/webhook — keeps stored status in step with the issue. */
 import * as db from "./db";
+import { onIssueEvent, type IssuePayload } from "./issues";
 import { nextStatus, type IssueEvent } from "./status";
 import { verifyGithubSignature } from "./security";
 import type { Env, Status } from "./types";
@@ -40,13 +41,15 @@ export async function handleWebhook(req: Request, env: Env): Promise<Response> {
 
   let p: GhPayload;
   try { p = JSON.parse(raw) as GhPayload; } catch { return json({ error: "bad json" }, 400); }
+  // The issue queue is a second reader of the same event. Its trouble never costs a reporter a status.
+  const queued = await onIssueEvent(env, event, p as IssuePayload).catch((e) => (console.error("[issues]", e), null));
   const repo = p.repository?.full_name;
   const number = p.issue?.number;
   const ev = eventFrom(event, p);
-  if (!repo || !number || !ev) return json({ ok: true, ignored: true });
+  if (!repo || !number || !ev) return json({ ok: true, ignored: !queued, ...(queued ? { queued } : {}) });
 
   const rows = await db.reportsByIssue(env.DB, repo, number);
-  if (rows.length === 0) return json({ ok: true, ignored: true });
+  if (rows.length === 0) return json({ ok: true, ignored: !queued, ...(queued ? { queued } : {}) });
 
   // all rows on one issue (original + corroborators) share its status
   const current = (rows.find((r) => r.dedup_of == null) ?? rows[0]!).status as Status;
