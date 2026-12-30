@@ -5705,4 +5705,167 @@ export const blocks: Registry["items"] = [
       iframeHeight: "900px",
     },
   },
+  {
+    name: "document-checklist",
+    title: "Document Checklist",
+    description: "Required documents with status, expiry, upload and replace, a reviewer mode and progress in words. Arabic and English.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/document-checklist/components/document-checklist/dictionary.ts",
+        type: "registry:component",
+        target: "components/document-checklist/dictionary.ts",
+      },
+      {
+        path: "blocks/document-checklist/components/document-checklist/document-checklist.tsx",
+        type: "registry:component",
+        target: "components/document-checklist/document-checklist.tsx",
+      },
+      {
+        path: "blocks/document-checklist/components/document-checklist/index.ts",
+        type: "registry:component",
+        target: "components/document-checklist/index.ts",
+      },
+      {
+        path: "blocks/document-checklist/components/document-checklist/logic.ts",
+        type: "registry:component",
+        target: "components/document-checklist/logic.ts",
+      },
+      {
+        path: "blocks/document-checklist/components/document-checklist/row.tsx",
+        type: "registry:component",
+        target: "components/document-checklist/row.tsx",
+      },
+      {
+        path: "blocks/document-checklist/components/document-checklist/types.ts",
+        type: "registry:component",
+        target: "components/document-checklist/types.ts",
+      },
+      {
+        path: "blocks/document-checklist/components/document-checklist/use-checklist.ts",
+        type: "registry:hook",
+        target: "components/document-checklist/use-checklist.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "820px",
+    },
+  },
+  {
+    name: "job-board",
+    title: "Job Board",
+    description: "Openings with search, filters, saving, an application form with a CV file and the applications sent. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/job-board/components/job-board/apply-form.tsx",
+        type: "registry:component",
+        target: "components/job-board/apply-form.tsx",
+      },
+      {
+        path: "blocks/job-board/components/job-board/dictionary.ts",
+        type: "registry:component",
+        target: "components/job-board/dictionary.ts",
+      },
+      {
+        path: "blocks/job-board/components/job-board/index.ts",
+        type: "registry:component",
+        target: "components/job-board/index.ts",
+      },
+      {
+        path: "blocks/job-board/components/job-board/job-board.tsx",
+        type: "registry:component",
+        target: "components/job-board/job-board.tsx",
+      },
+      {
+        path: "blocks/job-board/components/job-board/logic.ts",
+        type: "registry:component",
+        target: "components/job-board/logic.ts",
+      },
+      {
+        path: "blocks/job-board/components/job-board/types.ts",
+        type: "registry:component",
+        target: "components/job-board/types.ts",
+      },
+      {
+        path: "blocks/job-board/components/job-board/use-apply.ts",
+        type: "registry:hook",
+        target: "components/job-board/use-apply.ts",
+      },
+      {
+        path: "blocks/job-board/components/job-board/use-search.ts",
+        type: "registry:hook",
+        target: "components/job-board/use-search.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "820px",
+    },
+  },
+  {
+    name: "profile-page",
+    title: "Profile Page",
+    description: "A profile with a header, app-defined sections, edit by section and visibility per section. Arabic and English.",
+    type: "registry:block",
+    dependencies: [],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/profile-page/components/profile-page/dictionary.ts",
+        type: "registry:component",
+        target: "components/profile-page/dictionary.ts",
+      },
+      {
+        path: "blocks/profile-page/components/profile-page/index.ts",
+        type: "registry:component",
+        target: "components/profile-page/index.ts",
+      },
+      {
+        path: "blocks/profile-page/components/profile-page/logic.ts",
+        type: "registry:component",
+        target: "components/profile-page/logic.ts",
+      },
+      {
+        path: "blocks/profile-page/components/profile-page/part-editor.tsx",
+        type: "registry:component",
+        target: "components/profile-page/part-editor.tsx",
+      },
+      {
+        path: "blocks/profile-page/components/profile-page/part-view.tsx",
+        type: "registry:component",
+        target: "components/profile-page/part-view.tsx",
+      },
+      {
+        path: "blocks/profile-page/components/profile-page/profile-page.tsx",
+        type: "registry:component",
+        target: "components/profile-page/profile-page.tsx",
+      },
+      {
+        path: "blocks/profile-page/components/profile-page/types.ts",
+        type: "registry:component",
+        target: "components/profile-page/types.ts",
+      },
+      {
+        path: "blocks/profile-page/components/profile-page/use-profile.ts",
+        type: "registry:hook",
+        target: "components/profile-page/use-profile.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "820px",
+    },
+  },
 ]

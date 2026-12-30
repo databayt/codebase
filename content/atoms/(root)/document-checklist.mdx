@@ -1,0 +1,134 @@
+---
+title: Document Checklist
+description: Required documents with their status, upload and replace with expiry dates, a reviewer mode, and overall progress in words.
+component: true
+---
+
+<ComponentPreview name="document-checklist-demo" />
+
+The preview fakes the server with short delays.
+
+## About
+
+The `mode` prop picks the side.
+
+The owner sees what is missing, waiting, accepted, refused with its reason, expiring
+soon or expired. They pick a file, give the expiry date where one is needed, and send
+it. Sending can be stopped or tried again, and the picked file is kept when it fails.
+Where you allow it, they can say a document does not apply, with a reason.
+
+A reviewer accepts a file or refuses it with a reason. If the file changes while they
+are deciding, they are told to look again first.
+
+"Today" comes from your `now` and `timeZone`. A document is valid through its expiry
+date, and counts as expiring soon within `soonDays` of it.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/document-checklist
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input textarea
+```
+
+<Step>Copy the seven files of `components/document-checklist` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { DocumentChecklist } from "@/components/document-checklist"
+
+export function Documents({ subject, requirements, records, now }) {
+  return (
+    <DocumentChecklist
+      subjectId={subject.id}
+      requirements={requirements}
+      records={records}
+      now={now}
+      timeZone={subject.timeZone}
+      onUpload={uploadDocument}
+      onSkip={skipDocument}
+    />
+  )
+}
+```
+
+For a reviewer pass `mode="reviewer"` and `onReview`.
+
+Each call gets `{ subjectId, requirementId, version, idempotencyKey }`. `version` is
+the one on screen, or `0` when nothing is recorded.
+
+- `onUpload` also gets `file`, `expiresOn`, `onProgress(0 to 1)` and `signal`.
+- `onSkip` also gets `reason`. `null` takes back "does not apply".
+- `onReview` also gets `verdict` and `reason`.
+
+Each returns `{ ok: true, record }`, or `{ ok: false, conflict: true, record }` when
+somebody else changed it, or `{ ok: false, error? }`.
+
+`record.version` must grow with every change. An older record from a late refresh is ignored.
+
+## What the server must do
+
+- Check who is calling, and that they may see or change this subject's documents.
+- Only a reviewer may accept or refuse. Decide whether a person may review their own file.
+- Check file type and size from the bytes. The browser check is only a help.
+- Check the expiry date and decide expiry by your own clock.
+- Require a reason for a refusal and for "does not apply", and only allow the latter where you meant it.
+- Refuse a write whose `version` is not the latest, and answer with the current record.
+- Store `idempotencyKey` with what was recorded. A repeat returns that answer. Do not store a refusal.
+- Serve files from your own storage, to allowed people only.
+
+## API Reference
+
+### `<DocumentChecklist />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `subjectId` | `string` | | changing it starts afresh |
+| `requirements` | `Requirement[]` | | what is asked for |
+| `records` | `DocumentRecord[]` | | what is recorded |
+| `mode` | `"owner" \| "reviewer"` | `"owner"` | |
+| `now` | `string` | | instant from your server |
+| `timeZone` | `string` | | decides which day it is |
+| `soonDays` | `number` | `30` | |
+| `onUpload`, `onSkip` | functions | | owner |
+| `onReview` | function | | reviewer |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<ChecklistStrings>` | | per-key overrides |
+| `className` | `string` | | |
+
+A requirement takes `id`, `name`, `hint`, `required` (true), `needsExpiry`, `canSkip`,
+`fileTypes` and `maxBytes` (10,000,000).
+
+## Limits
+
+- One file per document. Earlier files and past decisions are not listed.
+- A reviewer cannot reopen a decision, or accept or refuse "does not apply".
+- Nothing is kept on the device: a picked file or typed reason is lost on reload.
+- No drag and drop, chunked upload or preview.
+- Leaving the screen for another subject stops uploads.
+- Pass the call that belongs to the mode. Without it, a press reports that no answer arrived.

@@ -1,0 +1,123 @@
+---
+title: Profile Page
+description: A person's page with a header, app-defined sections, editing by section with versioned saves, visibility per section and a view of what others see.
+component: true
+---
+
+<ComponentPreview name="profile-page-demo" />
+
+The preview fakes the server with short delays.
+
+## About
+
+The header holds a photo, name, headline and contact links. Below it are your
+sections: text, entries such as experience or education, a list such as skills,
+or files.
+
+The owner edits one part at a time, chooses who sees each section and the contact
+links, can see the page as members or everyone see it, and gets a hint about what
+is still empty. Others never get editing controls or the hint.
+
+The name, headline and photo are always public.
+
+## Privacy
+
+**Your server must not send what the viewer may not see.** This component leaves
+hidden sections and contact links out of the page, but anything in its props is
+already in the browser. For `viewer="member"` or `"public"`, filter on the server.
+`visibleTo(visibility, viewer)` is the same rule the component uses.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/profile-page
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input textarea
+```
+
+<Step>Copy the eight files of `components/profile-page` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ProfilePage } from "@/components/profile-page"
+
+export function Person({ profile, viewer }) {
+  return (
+    <ProfilePage
+      profile={profile}
+      viewer={viewer}
+      onSave={viewer === "owner" ? saveProfilePart : undefined}
+      onUpload={viewer === "owner" ? uploadProfileFile : undefined}
+    />
+  )
+}
+```
+
+`onSave` gets `{ profileId, part }`. `part` is the header or one section, and
+`part.version` is the version that was edited. Return `{ ok: true, part }` with a
+higher version, `{ ok: false, conflict: true, part }` with the current one, or
+`{ ok: false, error? }`.
+
+`onUpload` gets `{ profileId, purpose, file, idempotencyKey, onProgress, signal }`
+and returns `{ ok: true, id, url }`. The photo or file joins the page only when
+the part is saved.
+
+## What the server must do
+
+- Decide `viewer` yourself, and send only what that viewer may see.
+- Protect file and photo addresses too. Hiding a link does not hide the file.
+- Allow only the owner to save or upload.
+- Refuse a save whose `version` is not the latest, and answer with the current part.
+- Check lengths, counts, visibility values and link schemes again.
+- Check uploads from their bytes, and that a saved address is one you issued.
+- Delete uploads that were never saved, and files that were removed.
+
+## API Reference
+
+### `<ProfilePage />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `profile` | `{ id, header, sections }` | | |
+| `viewer` | `"owner" \| "member" \| "public"` | | decided by your server |
+| `onSave` | function | none | without it the page is read only |
+| `onUpload` | function | none | without it there are no upload buttons |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<ProfileStrings>` | | per-key overrides |
+| `className` | `string` | | |
+
+A section has `id`, `version`, `title`, `visibility` (`public`, `members` or
+`private`) and a `kind`: `text`, `entries`, `tags` or `files`.
+
+## Limits
+
+- Sections cannot be added, removed or reordered by the person.
+- Periods are free text. Nothing is sorted by date.
+- No photo cropping and no drag and drop.
+- Unsaved typing is lost on reload.
+- An empty section is shown to the owner only.

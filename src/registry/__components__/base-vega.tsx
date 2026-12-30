@@ -1828,4 +1828,12 @@ export const Components: Record<string, any> = {
       ) || "article-editor"
     return { default: mod.default || mod[exportName] }
   }),
+  "job-board": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/job-board/components/job-board/apply-form")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "job-board"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

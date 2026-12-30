@@ -1,0 +1,132 @@
+---
+title: Job Board
+description: A list of openings with search, filters and show more, a detail view, saving, an application form with a CV file and extra questions, and the applications already sent.
+component: true
+---
+
+<ComponentPreview name="job-board-demo" />
+
+The preview fakes the server with short delays.
+
+## About
+
+People search, filter by place, type and remote work, open an opening and save it.
+The application form asks for name, email, an optional phone and note, a CV file,
+your own questions and consent. An opening that is closed or already applied for
+says so. A second tab lists the applications with the status you give.
+
+Descriptions are plain text. An opening with `applyUrl` shows a link instead of the
+form, and only `http` and `https` addresses or paths on your site are linked.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/job-board
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input textarea
+```
+
+<Step>Copy the eight files of `components/job-board` into your project and install `lucide-react`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { JobBoard } from "@/components/job-board"
+
+export function Openings({ firstPage, places, types, applications, user }) {
+  return (
+    <JobBoard
+      initial={firstPage}
+      places={places}
+      types={types}
+      applications={applications}
+      applicant={{ name: user.name, email: user.email }}
+      timeZone={user.timeZone}
+      onSearch={searchOpenings}
+      onSave={saveOpening}
+      onUpload={uploadCv}
+      onApply={sendApplication}
+    />
+  )
+}
+```
+
+`initial` is `{ openings, next? }` with no filters applied. `next` is your cursor for
+the following page.
+
+- `onSearch` gets `{ search, place, type, remote, cursor? }` and returns `{ ok: true, openings, next? }`.
+- `onSave` gets `{ openingId, saved }` and returns `{ ok: true, saved }`.
+- `onUpload` gets `{ openingId, file, onProgress, signal }` and returns `{ ok: true, fileId }`.
+- `onApply` gets `{ openingId, name, email, phone, note, fileId, answers, consent, idempotencyKey }`
+  and returns `{ ok: true, application }`, `{ ok: false, reason: "closed" }`,
+  `{ ok: false, reason: "already", application }` or `{ ok: false, error? }`.
+
+Every failure may carry an `error` to show. The same words sent again after a lost
+answer carry the same `idempotencyKey`. Changed words carry a new one.
+
+## What the server must do
+
+- Allow one application per person per opening, and answer `already` for a second.
+- Check again that the opening is open, when the application arrives.
+- Store `idempotencyKey` with what was recorded. A repeat returns that answer. Do not store a refusal.
+- Check the CV's type and size from its bytes, and that `fileId` belongs to the sender.
+- Check required answers, choices and lengths. The browser checks are only a help.
+- Delete files that were uploaded and never sent.
+- Never send a person another person's applications.
+
+## API Reference
+
+### `<JobBoard />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `initial` | `{ openings, next? }` | | the first page |
+| `places`, `types` | `{ id, name }[]` | `[]` | filter choices |
+| `applications` | `Application[]` | `[]` | `{ id, openingId, title, status, sentAt }` |
+| `applicant` | `{ name?, email?, phone? }` | | prefills the form |
+| `timeZone` | `string` | | for dates |
+| `onSearch`, `onSave`, `onUpload`, `onApply` | functions | | see Usage |
+| `maxBytes` | `number` | `5000000` | CV size |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<BoardStrings>` | | per-key overrides |
+| `className` | `string` | | |
+
+An opening takes `id`, `title`, `organisation`, `place`, `type`, `remote`, `summary`,
+`description`, `facts`, `applyUrl`, `closed`, `saved`, `cvRequired` and `questions`
+(`text`, `long`, `yesno` or `choice` with `options`).
+
+## Limits
+
+- No saved-only view, sorting, salary filter or alerts.
+- Applications cannot be edited or withdrawn.
+- People must be signed in as far as your calls require. There is no guest flow.
+- What is typed is lost on reload.
+- The list and the chosen opening are not kept in the address bar.
+- CV files are PDF or Word only.
+- Give the component a `key` per signed-in person, so typed text never passes to the next one.
+- `saved` and `closed` have no version, so a late, older copy of your data can show an old value. Refresh `initial` after a save.
+- `applyUrl` is a web address or a path. An e-mail address belongs in the description.

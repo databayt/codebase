@@ -164,7 +164,7 @@ export function Student({ lang, t, ...props }: WorkOptions & Shared) {
                 {upload.failed ? (
                   <span role="alert" className="text-destructive">{upload.error ?? t.uploadFailed}</span>
                 ) : (
-                  <progress aria-label={t.uploading.replace("{name}", upload.file.name)} value={upload.progress} max={1} className="h-2 w-28 accent-primary" />
+                  <progress aria-label={t.uploading.replace("{name}", upload.file.name)} value={upload.progress} max={1} className="h-2 w-28 appearance-none overflow-hidden rounded-full border-0 bg-muted [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:bg-primary" />
                 )}
                 <span className="ms-auto flex gap-1">
                   {upload.failed && (

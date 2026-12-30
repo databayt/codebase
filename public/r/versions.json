@@ -117,8 +117,8 @@
     "updatedAt": "2026-12-29T06:40:13.035Z"
   },
   "assignments": {
-    "version": "1.0.0",
-    "hash": "25b91d3a34c5e866dd2895087e0366fdba07492ed3d08f6282eb7f598edad037",
+    "version": "1.0.1",
+    "hash": "bfa28e5aff8f6b5f9a436d5a02af08492f72366556c9ead8bc59d244a56a91f6",
     "files": {
       "src/registry/bases/base/blocks/assignments/components/assignments/assignments.tsx": "879092d940296f46926c4e34f52627d002bd5849408c5afad3eff32b31bdd7fc",
       "src/registry/bases/base/blocks/assignments/components/assignments/dictionary.ts": "213ddee7bc8b55f74c9ed5c563d45059a1023fa09543e92dd87e764762a7570b",
@@ -126,11 +126,11 @@
       "src/registry/bases/base/blocks/assignments/components/assignments/logic.ts": "1889f9cc8fd576df19090dc2914f8e1ad560e8eb23e7410c6ada2a6572383cd9",
       "src/registry/bases/base/blocks/assignments/components/assignments/marking.ts": "258bb18287cb538c69425f26d3db150751c722258f88519329dfc2a78f088396",
       "src/registry/bases/base/blocks/assignments/components/assignments/parts.tsx": "8b7190dc2405bc73934cd90e7d7488d31d617bc973fd33e09bdaa371aa1c2b21",
-      "src/registry/bases/base/blocks/assignments/components/assignments/student.tsx": "c9e744e53688bae209102fc0bcce0ff1165be1a8e1244375d60f0480d74cd9a6",
+      "src/registry/bases/base/blocks/assignments/components/assignments/student.tsx": "566e13aff07cdb5d7a03099643ae9582e1da961c8dec24ec02c336b3fe21c1a0",
       "src/registry/bases/base/blocks/assignments/components/assignments/teacher.tsx": "1c4225f795e8aa5fa9132164f5297069598d765d062c7ef561bee576e01a1d55",
       "src/registry/bases/base/blocks/assignments/components/assignments/work.ts": "de2b8ecb6534c132d7d164f67bf077dba922ba8c42aead24db3e55f4807b9f05"
     },
-    "updatedAt": "2026-12-30T22:02:28.819Z"
+    "updatedAt": "2026-12-30T22:44:13.023Z"
   },
   "attendance": {
     "version": "1.0.0",
@@ -596,6 +596,20 @@
       "src/components/atom/divider-with-text.tsx": "1ca52eb8730bdf81bfdc33c19ec6b927bb2d96daa1d95fc45ce338265381a409"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "document-checklist": {
+    "version": "1.0.1",
+    "hash": "bd30889a8157c8dd698a2ba7215d70a560f22be5ef8b91eb4cea6f631bb2be54",
+    "files": {
+      "src/registry/bases/base/blocks/document-checklist/components/document-checklist/dictionary.ts": "0d6a4bc96fb0e04689f7058cb61713bd2c6ff14de5908515303abfd030adaa4b",
+      "src/registry/bases/base/blocks/document-checklist/components/document-checklist/document-checklist.tsx": "c297ff0ec13c4b2d2b310945b9b918bcf5f163b6fa0f80396de651e96b35c7e1",
+      "src/registry/bases/base/blocks/document-checklist/components/document-checklist/index.ts": "c926f0b75a65743b7ea493a274f6fd1abdf0f067d90502167a787b42c2385f94",
+      "src/registry/bases/base/blocks/document-checklist/components/document-checklist/logic.ts": "d4669f94aa571b7bd927a9e9381c416e3cfb808ff7e7061b58aaeb9047ccb469",
+      "src/registry/bases/base/blocks/document-checklist/components/document-checklist/row.tsx": "dabfd0bb1a3ad194c23732e933b22aa3910ce7d26e323c1244a13410e3947c70",
+      "src/registry/bases/base/blocks/document-checklist/components/document-checklist/types.ts": "6c5ed1186f70f22b8b28824c0811bc60adfddf2751a2a5a7c09387bfd4e8c587",
+      "src/registry/bases/base/blocks/document-checklist/components/document-checklist/use-checklist.ts": "78da87caebe80e0abaf7016655cda29b4af171db3aedc6e53de2b24372580e57"
+    },
+    "updatedAt": "2026-12-30T22:42:51.814Z"
   },
   "empty-state": {
     "version": "1.0.0",
@@ -1235,6 +1249,21 @@
     },
     "updatedAt": "2026-12-30T20:06:55.010Z"
   },
+  "job-board": {
+    "version": "1.0.1",
+    "hash": "9b60307a7b664b5655fa88a2e05953f396683d89d7fa8e8924e532e7af12e831",
+    "files": {
+      "src/registry/bases/base/blocks/job-board/components/job-board/apply-form.tsx": "a17b9198f1a3bd14c1a5b779a68a675c1028607a48a24ceaa6e4e75dfd448557",
+      "src/registry/bases/base/blocks/job-board/components/job-board/dictionary.ts": "404208c80f459f2003af76d250170e12b2bde773f91b1743c4eb9192874da9ec",
+      "src/registry/bases/base/blocks/job-board/components/job-board/index.ts": "c19bb60e2495b0bc3ec7f4d3e411879a59545858a1234c6e249ccb78f5ac654c",
+      "src/registry/bases/base/blocks/job-board/components/job-board/job-board.tsx": "40c078742002662f78122381c5a6369f13bf02cb3d31bd4170b8db7840c739aa",
+      "src/registry/bases/base/blocks/job-board/components/job-board/logic.ts": "4c97d99283f5224ab92d8cba844905db7e25ddce8a51b60537af502d7294bb15",
+      "src/registry/bases/base/blocks/job-board/components/job-board/types.ts": "1d1a98e2401e64d7cf78d5e7169e71bc0e6d28034237528707a14dde406500fe",
+      "src/registry/bases/base/blocks/job-board/components/job-board/use-apply.ts": "b53fbfbfc4445abe3423ccaabf34ba78a85c933e93cbc88fbf591d5d07c03a81",
+      "src/registry/bases/base/blocks/job-board/components/job-board/use-search.ts": "540a61210246cd0d64b5b68bdda58cf7b4e0a26cbed5d3107b4c96e45a852ade"
+    },
+    "updatedAt": "2026-12-30T22:42:51.814Z"
+  },
   "kpi-card": {
     "version": "1.0.0",
     "hash": "959421e1c66033320369153bce8b303ab0b6067dad86c901fe1110c71399cd69",
@@ -1690,6 +1719,21 @@
       "src/registry/bases/base/blocks/product-02/product-02-dictionary.ts": "52320f43d44f7255537577ea380ac2b5dda0b007138e699001448fa745f3fb5e"
     },
     "updatedAt": "2026-12-29T06:40:13.035Z"
+  },
+  "profile-page": {
+    "version": "1.0.1",
+    "hash": "79d3b96a959681ac2d4c804b9b63033deb712dd71457f45d6db9a02f84dfbb59",
+    "files": {
+      "src/registry/bases/base/blocks/profile-page/components/profile-page/dictionary.ts": "3d69aa0286e31f48779beca0067468cce7b919817898065d0ef4d37bcede0ae6",
+      "src/registry/bases/base/blocks/profile-page/components/profile-page/index.ts": "fcd8462500fc09b66498c56ef4b3ea706d85b46e4d03e2fe2f3165b2b15a0ec6",
+      "src/registry/bases/base/blocks/profile-page/components/profile-page/logic.ts": "8ce03a659c12ea3a3ddc1765fe83aaf719e533e22f9fbc473155782f32b54d31",
+      "src/registry/bases/base/blocks/profile-page/components/profile-page/part-editor.tsx": "4258bee0c2e1f48eee7c19b8ca25fdc826eafbc4f6446550faf828bbb2feaeac",
+      "src/registry/bases/base/blocks/profile-page/components/profile-page/part-view.tsx": "4c39329ddae7824c33508e5e60d0002a70c0f991e725cc4455a8d898b17da2db",
+      "src/registry/bases/base/blocks/profile-page/components/profile-page/profile-page.tsx": "265cb1d46a1b177d4d65f3c9817dad2db7666d169e43c6e6ace9040ec662e6a4",
+      "src/registry/bases/base/blocks/profile-page/components/profile-page/types.ts": "068ad1904061ad32b1af91f8ef62e2634bb73de9b95431719d42db9d4f70bfd0",
+      "src/registry/bases/base/blocks/profile-page/components/profile-page/use-profile.ts": "2a62ea2e04844057db81d780b63174c11773901dd331377c5a8059edfce8b463"
+    },
+    "updatedAt": "2026-12-30T22:42:51.814Z"
   },
   "progressive-blur": {
     "version": "1.0.0",
