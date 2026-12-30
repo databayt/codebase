@@ -4424,4 +4424,187 @@ export const blocks: Registry["items"] = [
       iframeHeight: "700px",
     },
   },
+  {
+    name: "resource-table",
+    title: "Resource table",
+    description: "Server-driven list page: search, filters, sort, paging, selection, bulk and row actions, cards on phones. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "native-select"],
+    files: [
+      {
+        path: "blocks/resource-table/components/resource-table/dictionary.ts",
+        type: "registry:component",
+        target: "components/resource-table/dictionary.ts",
+      },
+      {
+        path: "blocks/resource-table/components/resource-table/index.ts",
+        type: "registry:component",
+        target: "components/resource-table/index.ts",
+      },
+      {
+        path: "blocks/resource-table/components/resource-table/query.ts",
+        type: "registry:component",
+        target: "components/resource-table/query.ts",
+      },
+      {
+        path: "blocks/resource-table/components/resource-table/resource-rows.tsx",
+        type: "registry:component",
+        target: "components/resource-table/resource-rows.tsx",
+      },
+      {
+        path: "blocks/resource-table/components/resource-table/resource-table.tsx",
+        type: "registry:component",
+        target: "components/resource-table/resource-table.tsx",
+      },
+      {
+        path: "blocks/resource-table/components/resource-table/resource-toolbar.tsx",
+        type: "registry:component",
+        target: "components/resource-table/resource-toolbar.tsx",
+      },
+      {
+        path: "blocks/resource-table/components/resource-table/types.ts",
+        type: "registry:component",
+        target: "components/resource-table/types.ts",
+      },
+      {
+        path: "blocks/resource-table/components/resource-table/use-actions.ts",
+        type: "registry:component",
+        target: "components/resource-table/use-actions.ts",
+      },
+      {
+        path: "blocks/resource-table/components/resource-table/use-resource.ts",
+        type: "registry:component",
+        target: "components/resource-table/use-resource.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "760px",
+    },
+  },
+  {
+    name: "directory",
+    title: "Directory",
+    description: "People and companies by letter, with search, detail pane, form, duplicate warning and confirmed delete. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "native-select", "textarea"],
+    files: [
+      {
+        path: "blocks/directory/components/directory/dictionary.ts",
+        type: "registry:component",
+        target: "components/directory/dictionary.ts",
+      },
+      {
+        path: "blocks/directory/components/directory/directory.tsx",
+        type: "registry:component",
+        target: "components/directory/directory.tsx",
+      },
+      {
+        path: "blocks/directory/components/directory/entry-detail.tsx",
+        type: "registry:component",
+        target: "components/directory/entry-detail.tsx",
+      },
+      {
+        path: "blocks/directory/components/directory/entry-form.tsx",
+        type: "registry:component",
+        target: "components/directory/entry-form.tsx",
+      },
+      {
+        path: "blocks/directory/components/directory/entry-list.tsx",
+        type: "registry:component",
+        target: "components/directory/entry-list.tsx",
+      },
+      {
+        path: "blocks/directory/components/directory/index.ts",
+        type: "registry:component",
+        target: "components/directory/index.ts",
+      },
+      {
+        path: "blocks/directory/components/directory/logic.ts",
+        type: "registry:component",
+        target: "components/directory/logic.ts",
+      },
+      {
+        path: "blocks/directory/components/directory/types.ts",
+        type: "registry:component",
+        target: "components/directory/types.ts",
+      },
+      {
+        path: "blocks/directory/components/directory/use-editor.ts",
+        type: "registry:component",
+        target: "components/directory/use-editor.ts",
+      },
+      {
+        path: "blocks/directory/components/directory/use-entries.ts",
+        type: "registry:component",
+        target: "components/directory/use-entries.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "720px",
+    },
+  },
+  {
+    name: "settings-page",
+    title: "Settings page",
+    description: "Data-described settings with sections, unsaved bar, field errors, conflicts, image upload and a danger zone. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "native-select", "switch", "textarea"],
+    files: [
+      {
+        path: "blocks/settings-page/components/settings-page/danger-zone.tsx",
+        type: "registry:component",
+        target: "components/settings-page/danger-zone.tsx",
+      },
+      {
+        path: "blocks/settings-page/components/settings-page/dictionary.ts",
+        type: "registry:component",
+        target: "components/settings-page/dictionary.ts",
+      },
+      {
+        path: "blocks/settings-page/components/settings-page/index.ts",
+        type: "registry:component",
+        target: "components/settings-page/index.ts",
+      },
+      {
+        path: "blocks/settings-page/components/settings-page/settings-field.tsx",
+        type: "registry:component",
+        target: "components/settings-page/settings-field.tsx",
+      },
+      {
+        path: "blocks/settings-page/components/settings-page/settings-page.tsx",
+        type: "registry:component",
+        target: "components/settings-page/settings-page.tsx",
+      },
+      {
+        path: "blocks/settings-page/components/settings-page/types.ts",
+        type: "registry:component",
+        target: "components/settings-page/types.ts",
+      },
+      {
+        path: "blocks/settings-page/components/settings-page/use-settings.ts",
+        type: "registry:component",
+        target: "components/settings-page/use-settings.ts",
+      },
+      {
+        path: "blocks/settings-page/components/settings-page/values.ts",
+        type: "registry:component",
+        target: "components/settings-page/values.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "720px",
+    },
+  },
 ]

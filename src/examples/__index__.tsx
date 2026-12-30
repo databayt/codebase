@@ -152,6 +152,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "direction-demo",
       "filePath": "src/examples/base/direction-demo.tsx"
     },
+    "directory-demo": {
+      "name": "directory-demo",
+      "filePath": "src/examples/base/directory-demo.tsx"
+    },
     "divider-with-text-demo": {
       "name": "divider-with-text-demo",
       "filePath": "src/examples/base/divider-with-text-demo.tsx"
@@ -372,6 +376,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "report-issue-demo",
       "filePath": "src/examples/base/report-issue-demo.tsx"
     },
+    "resource-table-demo": {
+      "name": "resource-table-demo",
+      "filePath": "src/examples/base/resource-table-demo.tsx"
+    },
     "response-demo": {
       "name": "response-demo",
       "filePath": "src/examples/base/response-demo.tsx"
@@ -387,6 +395,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "search-input-demo": {
       "name": "search-input-demo",
       "filePath": "src/examples/base/search-input-demo.tsx"
+    },
+    "settings-page-demo": {
+      "name": "settings-page-demo",
+      "filePath": "src/examples/base/settings-page-demo.tsx"
     },
     "settings-toggle-row-demo": {
       "name": "settings-toggle-row-demo",

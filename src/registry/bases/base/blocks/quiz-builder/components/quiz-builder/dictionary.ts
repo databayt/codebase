@@ -89,7 +89,7 @@ const ar: BuilderStrings = {
   accepted: "إجابة مقبولة {n}",
   addAccepted: "أضف صيغة أخرى",
   removeAccepted: "احذف الإجابة المقبولة {n}",
-  number: "العدد الصحيح",
+  number: "الإجابة بالأرقام",
   explanation: "الشرح، ويظهر بعد الإرسال",
   up: "حرّك السؤال {n} لأعلى",
   down: "حرّك السؤال {n} لأسفل",
@@ -138,7 +138,7 @@ export const ISSUES: Record<BuilderLang, Record<IssueCode, string>> = {
     noCorrect: "No right choice is marked.",
     noTruth: "Say whether it is true or false.",
     noAccepted: "Write at least one accepted answer.",
-    badNumber: "Write the right number in digits.",
+    badNumber: "Write the right number in digits, such as 1250 or 2.5.",
   },
   ar: {
     title: "اكتب عنوانًا للاختبار.",
@@ -152,7 +152,7 @@ export const ISSUES: Record<BuilderLang, Record<IssueCode, string>> = {
     noCorrect: "لم تحدّد الخيار الصحيح.",
     noTruth: "حدّد هل العبارة صواب أم خطأ.",
     noAccepted: "اكتب إجابة مقبولة واحدة على الأقل.",
-    badNumber: "اكتب العدد الصحيح بالأرقام.",
+    badNumber: "اكتب الإجابة بالأرقام، مثل 1250 أو 2.5.",
   },
 }
 

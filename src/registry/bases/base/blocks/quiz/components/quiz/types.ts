@@ -57,6 +57,8 @@ export type QuizSubmitResult = { ok: true; result: QuizResult } | { ok: false; e
  * is not one.
  */
 export function numberText(raw: string) {
+  // "1,250" is 1250 to some and 1.25 to others: ask again, do not guess.
+  if (/^[-−]?(?![0٠۰]*,)\p{Nd}+,\p{Nd}{3}$/u.test(raw.trim().slice(0, 30))) return ""
   let out = ""
   let digits = 0
   let dot = false

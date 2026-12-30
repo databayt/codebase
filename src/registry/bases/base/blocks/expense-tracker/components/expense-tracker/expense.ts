@@ -25,6 +25,8 @@ export const MAX_FILE_BYTES = 10 * 1024 * 1024
 export function parseAmount(raw: string, places: number) {
   const text = raw.trim()
   if (!text || text.length > 24) return null
+  // "1,250" is 1250 to some and 1.25 to others: ask again, do not guess.
+  if (/^(?![0٠۰]*,)\p{Nd}+,\p{Nd}{3}$/u.test(text)) return null
   let whole = ""
   let fraction: string | null = null
   for (const char of text) {

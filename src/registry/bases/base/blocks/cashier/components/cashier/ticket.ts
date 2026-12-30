@@ -165,6 +165,8 @@ const latin = (raw: string) =>
  * the digits, never on a floating point number.
  */
 export function parseAmount(raw: string, digits: number) {
+  // "1,250" is 1250 to some and 1.25 to others: ask again, do not guess.
+  if (raw.length > 24 || /^(?![0٠۰]*,)\p{Nd}+,\p{Nd}{3}$/u.test(raw.trim())) return null
   const text = latin(raw).trim()
   const match = /^(\d{0,9})(?:\.(\d*))?$/.exec(text)
   if (!match || (match[2] !== undefined && (digits === 0 || match[2].length > digits))) return null

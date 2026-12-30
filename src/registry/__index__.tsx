@@ -6533,6 +6533,207 @@ export const Index: Record<string, Record<string, any>> = {
         "mobile": "component",
         "iframeHeight": "700px"
       }
+    },
+    "resource-table": {
+      "name": "resource-table",
+      "title": "Resource table",
+      "description": "Server-driven list page: search, filters, sort, paging, selection, bulk and row actions, cards on phones. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "native-select"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/resource-table/components/resource-table/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/resource-table/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/resource-table/components/resource-table/index.ts",
+          "type": "registry:component",
+          "target": "components/resource-table/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/resource-table/components/resource-table/query.ts",
+          "type": "registry:component",
+          "target": "components/resource-table/query.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/resource-table/components/resource-table/resource-rows.tsx",
+          "type": "registry:component",
+          "target": "components/resource-table/resource-rows.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/resource-table/components/resource-table/resource-table.tsx",
+          "type": "registry:component",
+          "target": "components/resource-table/resource-table.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/resource-table/components/resource-table/resource-toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/resource-table/resource-toolbar.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/resource-table/components/resource-table/types.ts",
+          "type": "registry:component",
+          "target": "components/resource-table/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/resource-table/components/resource-table/use-actions.ts",
+          "type": "registry:component",
+          "target": "components/resource-table/use-actions.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/resource-table/components/resource-table/use-resource.ts",
+          "type": "registry:component",
+          "target": "components/resource-table/use-resource.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "760px"
+      }
+    },
+    "directory": {
+      "name": "directory",
+      "title": "Directory",
+      "description": "People and companies by letter, with search, detail pane, form, duplicate warning and confirmed delete. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "native-select",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/directory/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/directory.tsx",
+          "type": "registry:component",
+          "target": "components/directory/directory.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/entry-detail.tsx",
+          "type": "registry:component",
+          "target": "components/directory/entry-detail.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/entry-form.tsx",
+          "type": "registry:component",
+          "target": "components/directory/entry-form.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/entry-list.tsx",
+          "type": "registry:component",
+          "target": "components/directory/entry-list.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/index.ts",
+          "type": "registry:component",
+          "target": "components/directory/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/logic.ts",
+          "type": "registry:component",
+          "target": "components/directory/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/types.ts",
+          "type": "registry:component",
+          "target": "components/directory/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/use-editor.ts",
+          "type": "registry:component",
+          "target": "components/directory/use-editor.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/directory/components/directory/use-entries.ts",
+          "type": "registry:component",
+          "target": "components/directory/use-entries.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "720px"
+      }
+    },
+    "settings-page": {
+      "name": "settings-page",
+      "title": "Settings page",
+      "description": "Data-described settings with sections, unsaved bar, field errors, conflicts, image upload and a danger zone. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "native-select",
+        "switch",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/settings-page/components/settings-page/danger-zone.tsx",
+          "type": "registry:component",
+          "target": "components/settings-page/danger-zone.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/settings-page/components/settings-page/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/settings-page/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/settings-page/components/settings-page/index.ts",
+          "type": "registry:component",
+          "target": "components/settings-page/index.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/settings-page/components/settings-page/settings-field.tsx",
+          "type": "registry:component",
+          "target": "components/settings-page/settings-field.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/settings-page/components/settings-page/settings-page.tsx",
+          "type": "registry:component",
+          "target": "components/settings-page/settings-page.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/settings-page/components/settings-page/types.ts",
+          "type": "registry:component",
+          "target": "components/settings-page/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/settings-page/components/settings-page/use-settings.ts",
+          "type": "registry:component",
+          "target": "components/settings-page/use-settings.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/settings-page/components/settings-page/values.ts",
+          "type": "registry:component",
+          "target": "components/settings-page/values.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "720px"
+      }
     }
   }
 }

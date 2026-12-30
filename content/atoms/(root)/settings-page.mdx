@@ -1,0 +1,158 @@
+---
+title: Settings page
+description: A settings page described by data, with an unsaved changes bar, per-field errors and a guarded danger zone. Arabic and English.
+component: true
+---
+
+<ComponentPreview name="settings-page-demo" />
+
+The preview keeps its values in memory. In it, the studio name “Taken” is refused.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/settings-page
+pnpm codebase adopt settings-page --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update settings-page` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/settings-page/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/settings-page/components/settings-page/danger-zone.tsx" title="components/settings-page/danger-zone.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/settings-page/components/settings-page/dictionary.ts" title="components/settings-page/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/settings-page/components/settings-page/index.ts" title="components/settings-page/index.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/settings-page/components/settings-page/settings-field.tsx" title="components/settings-page/settings-field.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/settings-page/components/settings-page/settings-page.tsx" title="components/settings-page/settings-page.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/settings-page/components/settings-page/types.ts" title="components/settings-page/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/settings-page/components/settings-page/use-settings.ts" title="components/settings-page/use-settings.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/settings-page/components/settings-page/values.ts" title="components/settings-page/values.ts" />
+
+<Step>Install the shadcn `button`, `input`, `native-select`, `switch` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You describe the page; the block draws it and tracks what changed.
+
+```tsx
+"use client"
+
+import { SettingsPage } from "@/components/settings-page"
+import { deleteProject, saveSettings, uploadImage } from "./actions"
+
+export function Settings({ values, isOwner }) {
+  return (
+    <SettingsPage
+      values={values}
+      sections={[
+        {
+          id: "general",
+          title: "General",
+          fields: [
+            { id: "name", type: "text", label: "Name", required: true },
+            { id: "logo", type: "image", label: "Logo", upload: uploadImage },
+            {
+              id: "address",
+              type: "text",
+              label: "Public address",
+              readOnly: isOwner ? undefined : "Only the owner can change this.",
+            },
+          ],
+        },
+      ]}
+      save={saveSettings}
+      danger={[
+        {
+          id: "delete",
+          label: "Delete project",
+          description: "Everything in it is removed.",
+          phrase: "delete",
+          run: deleteProject,
+        },
+      ]}
+    />
+  )
+}
+```
+
+Field types are `text`, `textarea`, `number`, `switch`, `choice`, `color` and `image`. A
+`choice` and a `color` take `options`; a colour option's `value` is any CSS colour.
+
+| Call | Gets | Answers |
+| --- | --- | --- |
+| `save` | `{ changes, previous }` | `{ ok: true }` or `{ ok: false, error?, errors? }` |
+| `upload` | the `File` | `{ ok: true, url }` or `{ ok: false, error? }` |
+| a danger `run` | nothing | `{ ok: true }` or `{ ok: false, error? }` |
+
+A thrown error counts as a failure. `errors` is keyed by field id; the block opens the first
+field at fault and shows each message under its field.
+
+## Your data
+
+Pass the saved `values` and send new ones after a change. Only changed values are sent, and
+read-only ones never. What is typed during a save stays unsaved.
+
+A field the user has not touched follows your values. If a touched field also changes on your
+side, saving waits until the user keeps theirs or takes yours. To refuse a write that is
+stale on the server, compare `previous` with what you hold.
+
+## Leaving the page
+
+While something is unsaved the browser warns before a reload or a close. It cannot see your
+router: use `onDirtyChange` to guard in-app navigation. Unsaved changes are lost if the block
+is removed from the page.
+
+## Your server must
+
+- Check on every call that the signed-in person may change each key. Refuse unknown keys.
+- Validate every value again, including limits and allowed choices.
+- Check the type and size of uploads, store them yourself, and answer with your own address.
+  An upload that is then discarded stays in your storage until you clean it up.
+- For a danger action, check the permission again. The typed phrase is only a guard against
+  a slip.
+
+## Limits
+
+No nested groups, lists of rows, dates, multiple choice or per-section saving. Fields do not
+depend on each other. No cropping or upload progress.
+
+## API Reference
+
+### `<SettingsPage />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `sections` | `{ id, title, description?, fields }[]` | | |
+| `values` | `Record<string, string \| number \| boolean \| null>` | | |
+| `save` | `function` | | |
+| `danger` | `{ id, label, description, phrase, run, disabled? }[]` | `[]` | |
+| `section` | `string \| null` | | controls the open section; the danger zone is `"danger"` |
+| `onSectionChange` | `(id) => void` | | |
+| `onDirtyChange` | `(dirty) => void` | | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<SettingsStrings>` | | |
+| `className` | `string` | | |
+
+Every field takes `id`, `label`, `description?` and `readOnly?` (the reason). `text` and
+`textarea` take `required?` and `maxLength?`; `number` takes `required?`, `min?` and `max?`.

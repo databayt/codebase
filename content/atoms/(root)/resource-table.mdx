@@ -1,0 +1,165 @@
+---
+title: Resource table
+description: A list page over records that stay on your server: search, filters, sort, paging and bulk actions. Arabic and English.
+component: true
+---
+
+<ComponentPreview name="resource-table-demo" />
+
+The preview keeps its records in memory. In it, bulk actions fail on every seventh tool.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/resource-table
+pnpm codebase adopt resource-table --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update resource-table` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/resource-table/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/resource-table/components/resource-table/dictionary.ts" title="components/resource-table/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/resource-table/components/resource-table/index.ts" title="components/resource-table/index.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/resource-table/components/resource-table/query.ts" title="components/resource-table/query.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/resource-table/components/resource-table/resource-rows.tsx" title="components/resource-table/resource-rows.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/resource-table/components/resource-table/resource-table.tsx" title="components/resource-table/resource-table.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/resource-table/components/resource-table/resource-toolbar.tsx" title="components/resource-table/resource-toolbar.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/resource-table/components/resource-table/types.ts" title="components/resource-table/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/resource-table/components/resource-table/use-actions.ts" title="components/resource-table/use-actions.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/resource-table/components/resource-table/use-resource.ts" title="components/resource-table/use-resource.ts" />
+
+<Step>Install the shadcn `button`, `input` and `native-select`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Which table to use
+
+Use `resource-table` when the records stay on your server: it sends the search, filters,
+sort and page to your `load` and shows the one page you answer with.
+
+Use the `data-table` atom when you already hold every row in the browser. It sorts,
+filters and pages them there with TanStack Table. This block does not use TanStack.
+
+## Usage
+
+```tsx
+"use client"
+
+import { ResourceTable } from "@/components/resource-table"
+import { archiveItems, listItems } from "./actions"
+
+export function Items() {
+  return (
+    <ResourceTable
+      label="Items"
+      columns={[
+        { id: "name", header: "Name", cell: (item) => item.name, sortable: true, fixed: true, phone: true },
+        {
+          id: "state",
+          header: "State",
+          cell: (item) => item.state,
+          filter: [{ value: "open", label: "Open" }],
+        },
+      ]}
+      load={listItems}
+      getRowId={(item) => item.id}
+      getRowLabel={(item) => item.name}
+      bulkActions={[{ id: "archive", label: "Archive", run: archiveItems }]}
+    />
+  )
+}
+```
+
+A call answers `{ ok: true }` or `{ ok: false, error }`. A thrown error counts as a failure.
+The `error` is shown to the user, so send a sentence, not a code.
+
+| Call | Gets | Answers |
+| --- | --- | --- |
+| `load` | the query, and `{ signal }` | `{ ok: true, rows, total }` or `{ ok: true, rows, nextCursor }` |
+| bulk `run` | the target, and `{ idempotencyKey }` | `{ ok: true, failed?: [{ id, error }] }` |
+| row `run` | the row, and `{ idempotencyKey }` | a result to reload the page, or nothing |
+
+The query is `{ search, filters, sort, page, pageSize, cursor }`. An answer to an older query
+is dropped, even if your `load` ignores the signal.
+
+A bulk target is `{ type: "ids", ids }`, or, after "select all",
+`{ type: "all", search, filters, except, shown }`. `shown` is the count the user agreed to.
+
+## Paging
+
+`paging="page"` (the default) wants a `total`. Without one, "Next" shows while a page is
+full, and "select all" is not offered. `paging="cursor"` passes back your `nextCursor`. It
+remembers the cursors it has seen; "Previous" from a page opened by address goes to the start.
+
+## The address bar
+
+Pass `query` and `onQueryChange` to keep the state outside. `query` wins when it changes to
+something the block did not ask for. A late echo of an earlier change is ignored, so typing
+is never undone. `toQuery()` turns unsafe input, such as URL values, into a whole query.
+
+## Your data
+
+Change `refreshKey` to load again after a change made elsewhere. Actions run here reload the
+page themselves. A page that has become empty steps back.
+
+## Your server must
+
+- Check who may list, and who may act on each id, on every call. Never trust `ids`.
+- For a `type: "all"` target, run the same filtered query inside the caller's own records,
+  and decide what to do if the count is no longer `shown`.
+- Allow only known sort and filter ids, and cap `pageSize` and the search length.
+- Apply `idempotencyKey`, so a retry does not act twice.
+
+## Limits
+
+One choice per filter and one sort at a time. No range or date filters, column resizing,
+reordering, pinning, export or virtual rows. Hidden columns are not saved; keep them with
+`onHiddenChange` and `defaultHidden`. Rows ticked one by one stay ticked even if they are
+later removed elsewhere; your server should report them in `failed`. Changing the search or
+a filter clears the selection.
+
+## API Reference
+
+### `<ResourceTable />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` | `string` | | names the table |
+| `columns` | `{ id, header, cell, sortable?, filter?, phone?, fixed? }[]` | | |
+| `load` | `function` | | |
+| `getRowId`, `getRowLabel` | `(row) => string` | | |
+| `rowActions` | `{ id, label, run, confirm?, destructive?, hidden? }[]` | `[]` | |
+| `bulkActions` | `{ id, label, run, destructive? }[]` | `[]` | adds checkboxes; always confirmed |
+| `selectAll` | `boolean` | `false` | |
+| `paging` | `"page" \| "cursor"` | `"page"` | |
+| `query`, `defaultQuery` | `Partial<ResourceQuery>` | | |
+| `onQueryChange` | `(query) => void` | | |
+| `pageSize` | `number` | `10` | |
+| `pageSizes` | `number[]` | | shows a size choice |
+| `searchDelay` | `number` | `300` | milliseconds |
+| `refreshKey` | `string \| number` | | |
+| `defaultHidden`, `onHiddenChange` | `string[]` | `[]` | column ids |
+| `empty` | `ReactNode` | | when there are no records |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<ResourceTableStrings>` | | |
+| `className` | `string` | | |

@@ -300,6 +300,14 @@ export const Components: Record<string, any> = {
       ) || "direction-demo"
     return { default: mod.default || mod[exportName] }
   }),
+  "directory-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/directory-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "directory-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
   "divider-with-text-demo": React.lazy(async () => {
     const mod = await import("@/examples/base/divider-with-text-demo")
     const exportName =
@@ -740,6 +748,14 @@ export const Components: Record<string, any> = {
       ) || "report-issue-demo"
     return { default: mod.default || mod[exportName] }
   }),
+  "resource-table-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/resource-table-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "resource-table-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
   "response-demo": React.lazy(async () => {
     const mod = await import("@/examples/base/response-demo")
     const exportName =
@@ -770,6 +786,14 @@ export const Components: Record<string, any> = {
       Object.keys(mod).find(
         (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
       ) || "search-input-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "settings-page-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/settings-page-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "settings-page-demo"
     return { default: mod.default || mod[exportName] }
   }),
   "settings-toggle-row-demo": React.lazy(async () => {

@@ -48,7 +48,7 @@ const en = {
   saveFailed: "It was not saved. Try again.",
   gone: "This expense was removed elsewhere.",
   cancel: "Cancel",
-  badAmount: "Enter an amount above zero.",
+  badAmount: "Enter an amount above zero, such as 1250 or 2.5.",
   badCategory: "Choose a category.",
   badDate: "Choose a date.",
 }
@@ -103,7 +103,7 @@ const ar: ExpenseStrings = {
   saveFailed: "لم يتم الحفظ. حاول مرة أخرى.",
   gone: "حُذف هذا المصروف من مكان آخر.",
   cancel: "إلغاء",
-  badAmount: "أدخل مبلغًا أكبر من صفر.",
+  badAmount: "أدخل مبلغًا أكبر من صفر، مثل 1250 أو 2.5.",
   badCategory: "اختر فئة.",
   badDate: "اختر التاريخ.",
 }

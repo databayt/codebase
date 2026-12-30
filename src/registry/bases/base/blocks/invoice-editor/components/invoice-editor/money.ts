@@ -111,6 +111,8 @@ export function computeTotals(
 export function parseDecimal(raw: string, places: number, wholeDigits = 9) {
   const text = raw.trim()
   if (!text || text.length > 24) return null
+  // "1,250" is 1250 to some and 1.25 to others: ask again, do not guess.
+  if (/^(?![0٠۰]*,)\p{Nd}+,\p{Nd}{3}$/u.test(text)) return null
   let whole = ""
   let fraction: string | null = null
   for (const char of text) {

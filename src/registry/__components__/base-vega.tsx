@@ -1684,4 +1684,12 @@ export const Components: Record<string, any> = {
       ) || "gradebook"
     return { default: mod.default || mod[exportName] }
   }),
+  "settings-page": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/settings-page/components/settings-page/danger-zone")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "settings-page"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

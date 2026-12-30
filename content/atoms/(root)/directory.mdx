@@ -1,0 +1,142 @@
+---
+title: Directory
+description: People and companies in a searchable list by letter, with a detail pane, a form and duplicate warnings. Arabic and English.
+component: true
+---
+
+<ComponentPreview name="directory-demo" />
+
+The preview keeps its records in memory. In it, a name starting with “no” is refused.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/directory
+pnpm codebase adopt directory --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update directory` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/directory/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/dictionary.ts" title="components/directory/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/directory.tsx" title="components/directory/directory.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/entry-detail.tsx" title="components/directory/entry-detail.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/entry-form.tsx" title="components/directory/entry-form.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/entry-list.tsx" title="components/directory/entry-list.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/index.ts" title="components/directory/index.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/logic.ts" title="components/directory/logic.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/types.ts" title="components/directory/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/use-editor.ts" title="components/directory/use-editor.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/directory/components/directory/use-entries.ts" title="components/directory/use-entries.ts" />
+
+<Step>Install the shadcn `button`, `input`, `native-select` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { Directory } from "@/components/directory"
+import { removeRecord, saveRecord } from "./actions"
+
+export function Contacts({ records }) {
+  return (
+    <Directory
+      entries={records}
+      kinds={[
+        { id: "person", label: "Person" },
+        { id: "company", label: "Company" },
+      ]}
+      save={saveRecord}
+      remove={removeRecord}
+    />
+  )
+}
+```
+
+A call answers `{ ok: true }` or `{ ok: false, error }`. A thrown error counts as a failure.
+The `error` is shown to the user, so send a sentence, not a code. Leave out `save` or
+`remove` to take that action away.
+
+| Call | Gets | Answers |
+| --- | --- | --- |
+| `save` | `{ id?, fields, idempotencyKey }` | `{ ok: true, id }` |
+| `remove` | `id` | `{ ok: true }` |
+
+No `id` means a new record.
+
+## Your data
+
+Send new `entries` after a change. Until you do, the block shows the accepted change. As soon
+as your record differs from what it was, your value wins.
+
+If a record changes while someone is editing it, untouched fields take the new value. Fields
+they also changed keep their typing and are named, with a button to take yours instead. If
+the record disappears, their typing stays and can be saved as a new record.
+
+## Selection
+
+Pass `selectedId` and `onSelectedIdChange` to keep the open record in your address bar. If
+you change `selectedId` while something is typed, the block asks before it moves, so your
+value and the screen can differ until the user answers.
+
+Warning about unsaved typing covers moves inside the block. Guarding your own navigation and
+page reloads is up to your app.
+
+## Duplicates
+
+While typing, a record holding the same phone or email is named. It does not block saving.
+Numbers are compared by their digits, with `00` read as `+`. A local number and its
+international form are not matched.
+
+## Your server must
+
+- Check on every call that the signed-in person may read, change or remove this record.
+- Send `entries` the person is allowed to see, and nothing more.
+- Validate every field and its length. The block's limits only shape the screen.
+- Apply `idempotencyKey` to new records, so a retry does not create two.
+- Escape these values wherever you write them: HTML, CSV cells that begin with `=`, `+`, `-`
+  or `@`, and message headers.
+
+## Limits
+
+The whole list is in the browser: there is no paging or server-side search. No avatars,
+import or export, merging of duplicates, bulk actions or custom fields. An Arabic name is
+filed under its first letter, the article included. Ten phones and ten emails per record.
+
+## API Reference
+
+### `<Directory />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `entries` | `{ id, name, kind, phones, emails, organisation, address, tags, note }[]` | | `phones` and `emails` are `{ label, value }[]` |
+| `kinds` | `{ id, label }[]` | | the first is the default |
+| `save`, `remove` | `function` | | |
+| `selectedId` | `string \| null` | | |
+| `onSelectedIdChange` | `(id) => void` | | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<DirectoryStrings>` | | |
+| `className` | `string` | | |
