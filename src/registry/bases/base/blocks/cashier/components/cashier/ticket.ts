@@ -142,8 +142,17 @@ const formatter = (currency: string, lang: string) =>
 export const currencyDigits = (currency: string) =>
   formatter(currency, "en").resolvedOptions().maximumFractionDigits ?? 2
 
+/**
+ * Arabic formatting puts invisible marks around a Latin symbol, which show as
+ * "$US 20.00". Without them, and isolated, it reads "20.00 US$" anywhere.
+ */
+const inOrder = (text: string, lang: string) =>
+  lang !== "ar" || /\p{Script=Arabic}/u.test(text)
+    ? text
+    : `\u2066${text.replace(/[\u200e\u200f\u061c]/g, "")}\u2069`
+
 export const formatMoney = (minor: number, currency: string, lang: string) =>
-  formatter(currency, lang).format(minor / 10 ** currencyDigits(currency))
+  inOrder(formatter(currency, lang).format(minor / 10 ** currencyDigits(currency)), lang)
 
 /** Latin digits and a dot, from whatever keyboard typed it. */
 const latin = (raw: string) =>

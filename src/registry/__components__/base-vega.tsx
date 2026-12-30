@@ -1612,4 +1612,52 @@ export const Components: Record<string, any> = {
       ) || "chatbot"
     return { default: mod.default || mod[exportName] }
   }),
+  "auth-flow": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/auth-flow/components/auth-flow/auth-flow")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "auth-flow"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "notification-center": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/notification-center/components/notification-center/notification-center")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "notification-center"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "team-members": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/team-members/components/team-members/team-members")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "team-members"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "invoice-editor": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "invoice-editor"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "expense-tracker": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/expense-tracker/components/expense-tracker/expense-tracker")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "expense-tracker"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "task-list": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/task-list/components/task-list/task-list")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "task-list"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

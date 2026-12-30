@@ -44,6 +44,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "announcement-demo",
       "filePath": "src/examples/base/announcement-demo.tsx"
     },
+    "auth-flow-demo": {
+      "name": "auth-flow-demo",
+      "filePath": "src/examples/base/auth-flow-demo.tsx"
+    },
     "auto-complete-demo": {
       "name": "auto-complete-demo",
       "filePath": "src/examples/base/auto-complete-demo.tsx"
@@ -172,6 +176,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "expand-card-demo",
       "filePath": "src/examples/base/expand-card-demo.tsx"
     },
+    "expense-tracker-demo": {
+      "name": "expense-tracker-demo",
+      "filePath": "src/examples/base/expense-tracker-demo.tsx"
+    },
     "faceted-demo": {
       "name": "faceted-demo",
       "filePath": "src/examples/base/faceted-demo.tsx"
@@ -227,6 +235,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "infinite-slider-demo": {
       "name": "infinite-slider-demo",
       "filePath": "src/examples/base/infinite-slider-demo.tsx"
+    },
+    "invoice-editor-demo": {
+      "name": "invoice-editor-demo",
+      "filePath": "src/examples/base/invoice-editor-demo.tsx"
     },
     "kpi-card-demo": {
       "name": "kpi-card-demo",
@@ -287,6 +299,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "notes-demo": {
       "name": "notes-demo",
       "filePath": "src/examples/base/notes-demo.tsx"
+    },
+    "notification-center-demo": {
+      "name": "notification-center-demo",
+      "filePath": "src/examples/base/notification-center-demo.tsx"
     },
     "number-stepper-demo": {
       "name": "number-stepper-demo",
@@ -395,6 +411,14 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "tabs-demo": {
       "name": "tabs-demo",
       "filePath": "src/examples/base/tabs-demo.tsx"
+    },
+    "task-list-demo": {
+      "name": "task-list-demo",
+      "filePath": "src/examples/base/task-list-demo.tsx"
+    },
+    "team-members-demo": {
+      "name": "team-members-demo",
+      "filePath": "src/examples/base/team-members-demo.tsx"
     },
     "theme-provider-demo": {
       "name": "theme-provider-demo",

@@ -1,0 +1,150 @@
+---
+title: Team members
+description: A member list with search, role changes, confirmed removal, email invitations and pending ones, over your own calls. Arabic and English.
+component: true
+---
+
+<ComponentPreview name="team-members-demo" />
+
+The preview keeps its team in memory and sends no mail. It shows the view of a manager.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/team-members
+pnpm codebase adopt team-members --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update team-members` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/team-members/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/team-members/components/team-members/team-members.tsx" title="components/team-members/team-members.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/team-members/components/team-members/member-list.tsx" title="components/team-members/member-list.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/team-members/components/team-members/invite-form.tsx" title="components/team-members/invite-form.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/team-members/components/team-members/invitation-list.tsx" title="components/team-members/invitation-list.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/team-members/components/team-members/use-team.ts" title="components/team-members/use-team.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/team-members/components/team-members/logic.ts" title="components/team-members/logic.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/team-members/components/team-members/types.ts" title="components/team-members/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/team-members/components/team-members/dictionary.ts" title="components/team-members/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/team-members/components/team-members/index.ts" title="components/team-members/index.ts" />
+
+<Step>Install the shadcn `button`, `input`, `native-select` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You pass the lists and write the calls.
+
+```tsx
+"use client"
+
+import { TeamMembers } from "@/components/team-members"
+import { cancel, changeRole, invite, remove, resend } from "./actions"
+
+export function Team({ members, invitations, me }) {
+  return (
+    <TeamMembers
+      members={members}
+      invitations={invitations}
+      currentUserId={me.id}
+      roles={[
+        { id: "owner", label: "Owner" },
+        { id: "editor", label: "Editor" },
+      ]}
+      grantable={me.role === "owner" ? ["owner", "editor"] : ["editor"]}
+      changeRole={changeRole}
+      removeMember={remove}
+      invite={invite}
+      resendInvite={resend}
+      cancelInvite={cancel}
+    />
+  )
+}
+```
+
+A call answers `{ ok: true }` or `{ ok: false, error }`. A thrown error counts as a failure.
+The `error` is shown to the user, so send a sentence, not a code. A call you leave out
+removes its action.
+
+| Call | Gets |
+| --- | --- |
+| `changeRole` | `memberId`, `role` |
+| `removeMember` | `memberId` |
+| `invite` | `{ emails, role, idempotencyKey }` |
+| `resendInvite`, `cancelInvite` | `invitationId` |
+
+`invite` answers `{ ok: true, results: [{ email, ok, error? }] }`, one per address. The
+addresses that failed stay in the box with their reason. An address missing from `results`
+counts as not sent.
+
+## Your data
+
+The lists are yours. Send new `members` and `invitations` after a change, for example by
+revalidating the page. Until you do, the block shows the accepted change. When a member's
+role in your props moves, your value wins. A removed member stays hidden until your list
+drops them.
+
+## Guard rails
+
+- You cannot remove yourself or change your own role.
+- The last holder of `ownerRole` cannot be removed or demoted. A new owner counts only once
+  the server has accepted the change.
+- Only `grantable` roles are offered. A member with a role outside that list cannot be
+  changed or removed.
+- Removal asks first, and the safe answer has the focus.
+
+These only shape the screen. **They are not security.**
+
+## Your server must
+
+- Check on every call that the signed-in person may do it, to this member, with this role,
+  in this team.
+- Refuse to remove or demote the caller and the last owner. Check the count and write in one
+  transaction, or two people can remove each other.
+- Apply `idempotencyKey`, so a retry does not mail twice.
+- Validate and rate limit invitations. Make each link single-use, with an expiry.
+- End or update the sessions of a person whose role changed or who was removed.
+
+## Not included
+
+Paging and server-side search, bulk actions, leaving a team, transferring ownership, avatars,
+invite links and CSV import. The whole list is drawn, so very large teams need paging.
+
+## API Reference
+
+### `<TeamMembers />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `members` | `{ id, name, email, role }[]` | | |
+| `invitations` | `{ id, email, role, invitedAt? }[]` | `[]` | |
+| `currentUserId` | `string` | | |
+| `roles` | `{ id, label }[]` | | most powerful first |
+| `grantable` | `string[]` | all | |
+| `ownerRole` | `string` | `"owner"` | |
+| `defaultInviteRole` | `string` | last grantable | |
+| `timeZone` | `string` | `"UTC"` | for invitation dates |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<TeamMembersStrings>` | | per-key overrides |
+| `className` | `string` | | on the outer box |

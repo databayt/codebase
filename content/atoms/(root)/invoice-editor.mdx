@@ -1,0 +1,139 @@
+---
+title: Invoice Editor
+description: An editor and a printable view for one invoice or quote, with taxes, a discount and payments.
+component: true
+---
+
+<ComponentPreview name="invoice-editor-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+One block for one document. A draft can be edited and saved. An issued document
+is read-only.
+
+- Lines take a quantity with up to three decimals and a unit price.
+- One discount amount for the whole document.
+- Up to five tax rates, added to the prices or already inside them.
+- Arabic digits work in every number field.
+- Print gives only the document, black on white, with the table header on each page.
+- An issued invoice can record payments and shows what is left.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/invoice-editor
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button dialog input textarea
+```
+
+<Step>Copy the eight files of `components/invoice-editor` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+Money is whole minor units: 8500 is 85.00 in USD. Quantities are whole
+thousandths: 1500 is 1.5. Tax rates are basis points: 1500 is 15%.
+
+```tsx
+import { Invoice } from "@/components/invoice-editor"
+
+export function InvoicePage({ invoice, payments }) {
+  return (
+    <Invoice
+      invoice={invoice}
+      payments={payments}
+      currency="USD"
+      timeZone="Africa/Cairo"
+      onSave={saveInvoice}
+      onRecordPayment={recordPayment}
+    />
+  )
+}
+```
+
+`onSave` gets `{ invoice, intent, idempotencyKey, shownTotal }` and returns
+`{ ok: true, id, number? }` or `{ ok: false, error? }`. `onRecordPayment` gets
+`{ invoiceId, amount, date, method, idempotencyKey }` and returns
+`{ ok: true, id }` or `{ ok: false, error? }`. A throw counts as a failure.
+`error` is shown as it is.
+
+When the `invoice` you pass changes, it replaces what is on screen, unsaved
+typing included. Keep line and tax ids stable between renders.
+
+## Rounding
+
+Every division rounds half up to a whole minor unit. It happens once per line
+and once per tax. All other figures are sums or differences of those.
+
+- Added tax: each rate applies to the subtotal less the discount.
+- Included tax: the tax inside the total is rounded once, then split between
+  the rates. The part before tax is the total less that tax.
+
+`computeTotals` is exported. Use it on your server so both sides agree.
+
+## What the server must do
+
+- Check that the caller may save, issue or record a payment for this invoice.
+- Compute every total again. Never store `shownTotal`; compare it.
+- Check lengths, ranges and dates. The browser checks can be skipped.
+- Give the number yourself and keep it unique.
+- Refuse any change to an issued invoice.
+- Refuse a payment above the balance. Check it in the same transaction as the insert.
+- Store `idempotencyKey` in a unique column. A repeat must return the first record.
+
+The same content sends the same key. Edited content sends a new one. So if a
+first save gets no answer and the user then edits, check for a saved draft
+before you create another.
+
+## API Reference
+
+### `<Invoice />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `invoice` | `InvoiceData` | | the document |
+| `kind` | `"invoice" \| "quote"` | `"invoice"` | |
+| `currency` | `string` | | ISO 4217 code |
+| `timeZone` | `string` | | dates a new payment |
+| `onSave` | `(request) => Promise<SaveResult>` | | draft and issue |
+| `payments` | `Payment[]` | | already recorded |
+| `onRecordPayment` | `(request) => Promise<PaymentResult>` | | leave out to hide the button |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<InvoiceStrings>` | | per-key overrides |
+| `className` | `string` | | extra classes |
+
+## Limits
+
+- No list of invoices, customer picker, product picker, email or PDF file.
+- One currency. No discount or tax rate per line, and no percent discount.
+- Taxes are not charged on each other.
+- No credit notes, voiding, refunds or turning a quote into an invoice.
+- A comma is read as the decimal mark. Thousands separators are not accepted.
+- "Print" uses the browser's dialog. While the block is on the page, printing
+  the page prints only this document.
+- It is not certified as a tax invoice in any country.

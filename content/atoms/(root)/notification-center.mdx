@@ -1,0 +1,156 @@
+---
+title: Notification center
+description: A bell with an unread count, a panel grouped by day, mark as read and preference switches, over your own calls. Arabic and English.
+component: true
+---
+
+<ComponentPreview name="notification-center-demo" />
+
+The preview keeps its notifications in memory. The button below the bar stands in for your
+live channel.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/notification-center
+pnpm codebase adopt notification-center --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update notification-center` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/notification-center/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/notification-center/components/notification-center/notification-center.tsx" title="components/notification-center/notification-center.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/notification-center/components/notification-center/panel.tsx" title="components/notification-center/panel.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/notification-center/components/notification-center/preferences.tsx" title="components/notification-center/preferences.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/notification-center/components/notification-center/use-notifications.ts" title="components/notification-center/use-notifications.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/notification-center/components/notification-center/use-preferences.ts" title="components/notification-center/use-preferences.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/notification-center/components/notification-center/logic.ts" title="components/notification-center/logic.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/notification-center/components/notification-center/types.ts" title="components/notification-center/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/notification-center/components/notification-center/dictionary.ts" title="components/notification-center/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/notification-center/components/notification-center/index.ts" title="components/notification-center/index.ts" />
+
+<Step>Install the shadcn `button`, `popover` and `switch`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { NotificationCenter } from "@/components/notification-center"
+import { list, read, readAll } from "./actions"
+
+export function HeaderBell() {
+  return (
+    <NotificationCenter
+      loadNotifications={list}
+      markRead={read}
+      markAllRead={readAll}
+      timeZone="Europe/London"
+    />
+  )
+}
+```
+
+A call answers `{ ok: true, ... }` or `{ ok: false, error }`. A thrown error counts as a
+failure. The `error` is shown to the user, so send a sentence, not a code.
+
+| Call | Gets | Answers |
+| --- | --- | --- |
+| `loadNotifications` | `{ filter, cursor? }` | `{ items, cursor?, unread }` |
+| `markRead` | the `id` | nothing else |
+| `markAllRead` | `{ upTo }`, an ISO instant | nothing else |
+| `loadPreferences` | | `{ preferences: { kinds, channels, values, fixed? } }` |
+| `savePreference` | `{ kind, channel, enabled }` | nothing else |
+| `subscribe` | `onChange` | a function that stops it |
+
+An item is `{ id, title, body?, createdAt, read, href?, actionLabel? }`. Send items newest
+first. `unread` counts all unread items, not only those in the page. `unread` as a filter
+asks for unread items only.
+
+The preference view appears when both preference calls are there.
+
+## Refresh
+
+`subscribe` only says that something changed. The block then loads the newest page again. It
+also does so each time the panel opens.
+
+```tsx
+<NotificationCenter
+  loadNotifications={list}
+  subscribe={(onChange) => {
+    const timer = setInterval(onChange, 60_000)
+    return () => clearInterval(timer)
+  }}
+/>
+```
+
+It subscribes once. To switch to another account, give the component a new `key`.
+
+## Marking as read
+
+The mark shows at once and goes back if the call fails. "Mark all as read" sends `upTo`, the
+time of the newest item on screen. Mark what is at or before it, so later arrivals stay
+unread.
+
+## Links
+
+`href` is linked only when it is a path starting with one `/`, or a full http or https
+address. The link is a plain anchor. To route inside your app, use `onAction`:
+
+```tsx
+onAction={(item, event) => {
+  event.preventDefault()
+  router.push(item.href!)
+}}
+```
+
+A plain link leaves the page, which can cut off the mark-as-read call. Routing it yourself
+avoids that.
+
+## Your server must
+
+- Return and change only the signed-in person's notifications and settings.
+- Keep `fixed` settings fixed. The switch is only disabled on screen.
+- Limit page size, and decide which links a notification may carry.
+
+## Not included
+
+Delete and archive, mark as unread, pop-up toasts, browser push, sounds, and a full-page
+view. An item deleted elsewhere can stay in an older page until the filter changes.
+
+## API Reference
+
+### `<NotificationCenter />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| the calls above | | | leave out to remove the action |
+| `onAction` | `(item, event) => void` | | an action link was followed |
+| `timeZone` | `string` | device zone | for days and times |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<NotificationCenterStrings>` | | per-key overrides |
+| `className` | `string` | | on the outer box |
+
+`useNotifications(calls)` is the list and its read marks without the markup.

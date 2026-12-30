@@ -1,0 +1,119 @@
+---
+title: Expense Tracker
+description: Expenses by month with categories, budgets, receipts, search and safe saving.
+component: true
+---
+
+<ComponentPreview name="expense-tracker-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+- Add, edit and delete an expense: amount, category, date, note and a receipt file.
+- Step through months. Each month shows its total and one bar per category.
+- A category can have a monthly budget. Going over it is written out and striped.
+- Search notes and category names, or pick one category.
+- Amounts take Arabic digits and the currency's own number of decimals.
+- A date is a plain day. No time zone can move it to another day.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/expense-tracker
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button dialog input textarea
+```
+
+<Step>Copy the seven files of `components/expense-tracker` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+Money is whole minor units: 1250 is 12.50 in USD and 1250 in JPY.
+
+```tsx
+import { ExpenseTracker } from "@/components/expense-tracker"
+
+export function Spending({ expenses, categories }) {
+  return (
+    <ExpenseTracker
+      expenses={expenses}
+      categories={categories}
+      currency="USD"
+      timeZone="Asia/Amman"
+      onSave={saveExpense}
+      onDelete={deleteExpense}
+      onUpload={uploadReceipt}
+    />
+  )
+}
+```
+
+- `onSave` gets `{ id?, amount, categoryId, date, note, receipt, idempotencyKey }`
+  and returns `{ ok: true, id }` or `{ ok: false, error? }`.
+- `onDelete(id)` returns `{ ok: true }` or `{ ok: false, error? }`.
+- `onUpload(file)` returns `{ ok: true, url }` or `{ ok: false, error? }`.
+
+A throw counts as a failure. `error` is shown as it is. When the `expenses` you
+pass change, they replace what the block remembered.
+
+## What the server must do
+
+- Check who is calling and that the expense is theirs to change.
+- Check the amount, the category, the date and the length of the note again.
+- Check the file yourself: size, real type by its content, and who may read it.
+- Accept only receipt addresses your own upload returned.
+- Store `idempotencyKey` in a unique column. A repeat must return the first expense.
+
+The same content sends the same key. Edited content sends a new one. So if a save
+gets no answer and the user then edits, a second expense can be created.
+
+## API Reference
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `expenses` | `Expense[]` | | all the months you want shown |
+| `categories` | `ExpenseCategory[]` | | with an optional `budget` |
+| `currency` | `string` | | ISO 4217 code |
+| `timeZone` | `string` | | decides the current month |
+| `onSave` | `(request) => Promise<SaveResult>` | | add and edit |
+| `onDelete` | `(id) => Promise<DeleteResult>` | | |
+| `onUpload` | `(file) => Promise<UploadResult>` | | leave out to hide files |
+| `onMonthChange` | `(month) => void` | | to load another month |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<ExpenseStrings>` | | per-key overrides |
+| `className` | `string` | | extra classes |
+
+## Limits
+
+- One currency. No income, repeating expenses, approval or export.
+- Categories and budgets are read only here.
+- No reading of amounts from a receipt picture.
+- A file uploaded and then not saved stays on your storage. Clean it up there.
+- A comma is read as the decimal mark. Thousands separators are not accepted.
+- Every expense you pass is kept in memory. Load one month at a time if you have many.
+- Nothing is drawn on the server, because only the browser knows the current month.

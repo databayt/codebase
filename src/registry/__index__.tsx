@@ -5999,6 +5999,380 @@ export const Index: Record<string, Record<string, any>> = {
         "mobile": "component",
         "iframeHeight": "700px"
       }
+    },
+    "auth-flow": {
+      "name": "auth-flow",
+      "title": "Auth flow",
+      "description": "Sign in, sign up, forgotten and new password, and a one-time code step. Your server calls, no auth library. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/auth-flow.tsx",
+          "type": "registry:component",
+          "target": "components/auth-flow/auth-flow.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/forms.tsx",
+          "type": "registry:component",
+          "target": "components/auth-flow/forms.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/recovery.tsx",
+          "type": "registry:component",
+          "target": "components/auth-flow/recovery.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/code-step.tsx",
+          "type": "registry:component",
+          "target": "components/auth-flow/code-step.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/fields.tsx",
+          "type": "registry:component",
+          "target": "components/auth-flow/fields.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/use-attempt.ts",
+          "type": "registry:component",
+          "target": "components/auth-flow/use-attempt.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/checks.ts",
+          "type": "registry:component",
+          "target": "components/auth-flow/checks.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/types.ts",
+          "type": "registry:component",
+          "target": "components/auth-flow/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/auth-flow/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/auth-flow/components/auth-flow/index.ts",
+          "type": "registry:component",
+          "target": "components/auth-flow/index.ts"
+        }
+      ],
+      "categories": [
+        "authentication"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "720px"
+      }
+    },
+    "notification-center": {
+      "name": "notification-center",
+      "title": "Notification center",
+      "description": "A bell with an unread count, a day-grouped panel, mark as read, paging and preference switches over your own calls. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "popover",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/notification-center/components/notification-center/notification-center.tsx",
+          "type": "registry:component",
+          "target": "components/notification-center/notification-center.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notification-center/components/notification-center/panel.tsx",
+          "type": "registry:component",
+          "target": "components/notification-center/panel.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notification-center/components/notification-center/preferences.tsx",
+          "type": "registry:component",
+          "target": "components/notification-center/preferences.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notification-center/components/notification-center/use-notifications.ts",
+          "type": "registry:component",
+          "target": "components/notification-center/use-notifications.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notification-center/components/notification-center/use-preferences.ts",
+          "type": "registry:component",
+          "target": "components/notification-center/use-preferences.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notification-center/components/notification-center/logic.ts",
+          "type": "registry:component",
+          "target": "components/notification-center/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notification-center/components/notification-center/types.ts",
+          "type": "registry:component",
+          "target": "components/notification-center/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notification-center/components/notification-center/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/notification-center/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notification-center/components/notification-center/index.ts",
+          "type": "registry:component",
+          "target": "components/notification-center/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "640px"
+      }
+    },
+    "team-members": {
+      "name": "team-members",
+      "title": "Team members",
+      "description": "Member list with search, role changes, confirmed removal, email invitations and pending ones, over your own calls. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "native-select",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/team-members/components/team-members/team-members.tsx",
+          "type": "registry:component",
+          "target": "components/team-members/team-members.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/team-members/components/team-members/member-list.tsx",
+          "type": "registry:component",
+          "target": "components/team-members/member-list.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/team-members/components/team-members/invite-form.tsx",
+          "type": "registry:component",
+          "target": "components/team-members/invite-form.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/team-members/components/team-members/invitation-list.tsx",
+          "type": "registry:component",
+          "target": "components/team-members/invitation-list.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/team-members/components/team-members/use-team.ts",
+          "type": "registry:component",
+          "target": "components/team-members/use-team.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/team-members/components/team-members/logic.ts",
+          "type": "registry:component",
+          "target": "components/team-members/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/team-members/components/team-members/types.ts",
+          "type": "registry:component",
+          "target": "components/team-members/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/team-members/components/team-members/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/team-members/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/team-members/components/team-members/index.ts",
+          "type": "registry:component",
+          "target": "components/team-members/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "820px"
+      }
+    },
+    "invoice-editor": {
+      "name": "invoice-editor",
+      "title": "Invoice Editor",
+      "description": "Editor and printable view of one invoice or quote: exact totals, several taxes, discount, safe save and issue, payments. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice.tsx",
+          "type": "registry:component",
+          "target": "components/invoice-editor/invoice.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice-editor.tsx",
+          "type": "registry:component",
+          "target": "components/invoice-editor/invoice-editor.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice-document.tsx",
+          "type": "registry:component",
+          "target": "components/invoice-editor/invoice-document.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/invoice-payments.tsx",
+          "type": "registry:component",
+          "target": "components/invoice-editor/invoice-payments.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/form.ts",
+          "type": "registry:component",
+          "target": "components/invoice-editor/form.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/money.ts",
+          "type": "registry:component",
+          "target": "components/invoice-editor/money.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/invoice-editor/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/invoice-editor/components/invoice-editor/index.ts",
+          "type": "registry:component",
+          "target": "components/invoice-editor/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
+    },
+    "expense-tracker": {
+      "name": "expense-tracker",
+      "title": "Expense Tracker",
+      "description": "Monthly expenses with categories, budgets, receipt upload, search and safe retries. Exact amounts, plain dates. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/expense-tracker.tsx",
+          "type": "registry:component",
+          "target": "components/expense-tracker/expense-tracker.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/expense-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/expense-tracker/expense-dialog.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/category-totals.tsx",
+          "type": "registry:component",
+          "target": "components/expense-tracker/category-totals.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/use-expenses.ts",
+          "type": "registry:component",
+          "target": "components/expense-tracker/use-expenses.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/expense.ts",
+          "type": "registry:component",
+          "target": "components/expense-tracker/expense.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/expense-tracker/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/expense-tracker/components/expense-tracker/index.ts",
+          "type": "registry:component",
+          "target": "components/expense-tracker/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "800px"
+      }
+    },
+    "task-list": {
+      "name": "task-list",
+      "title": "Task List",
+      "description": "Keyboard-friendly tasks: quick add, inline status, filters, grouping, detail sheet with conflict choice, safe retries. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "sheet",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/task-list/components/task-list/task-list.tsx",
+          "type": "registry:component",
+          "target": "components/task-list/task-list.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/task-list/components/task-list/task-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/task-list/task-sheet.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/task-list/components/task-list/use-tasks.ts",
+          "type": "registry:component",
+          "target": "components/task-list/use-tasks.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/task-list/components/task-list/tasks.ts",
+          "type": "registry:component",
+          "target": "components/task-list/tasks.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/task-list/components/task-list/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/task-list/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/task-list/components/task-list/index.ts",
+          "type": "registry:component",
+          "target": "components/task-list/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "700px"
+      }
     }
   }
 }

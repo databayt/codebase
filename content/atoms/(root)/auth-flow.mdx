@@ -1,0 +1,168 @@
+---
+title: Auth flow
+description: Sign in, sign up, forgotten password, new password and a one-time code step, as one component over your own server calls. Arabic and English.
+component: true
+---
+
+<ComponentPreview name="auth-flow-demo" />
+
+The preview fakes every call. It signs nobody in.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/auth-flow
+pnpm codebase adopt auth-flow --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update auth-flow` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/auth-flow/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/auth-flow.tsx" title="components/auth-flow/auth-flow.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/forms.tsx" title="components/auth-flow/forms.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/recovery.tsx" title="components/auth-flow/recovery.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/code-step.tsx" title="components/auth-flow/code-step.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/fields.tsx" title="components/auth-flow/fields.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/use-attempt.ts" title="components/auth-flow/use-attempt.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/checks.ts" title="components/auth-flow/checks.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/types.ts" title="components/auth-flow/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/dictionary.ts" title="components/auth-flow/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/auth-flow/components/auth-flow/index.ts" title="components/auth-flow/index.ts" />
+
+<Step>Install the shadcn `button` and `input`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You write the server calls. The block holds no session and does not redirect.
+
+```tsx
+"use client"
+
+import { useRouter } from "next/navigation"
+import { AuthFlow } from "@/components/auth-flow"
+import { register, signIn, verifyCode } from "./actions"
+
+export function SignIn() {
+  const router = useRouter()
+  return (
+    <AuthFlow
+      signIn={signIn}
+      signUp={register}
+      verifyCode={verifyCode}
+      onSuccess={() => router.push("/account")}
+    />
+  )
+}
+```
+
+Every call answers `{ ok: true }` or `{ ok: false, error? }`. A thrown error counts as a
+failure.
+
+| Call | Gets | View it adds |
+| --- | --- | --- |
+| `signIn` | `{ email, password }` | `sign-in` |
+| `signUp` | `{ name, email, password, idempotencyKey }` | `sign-up` |
+| `requestReset` | `{ email }` | `forgot-password` |
+| `resetPassword` | `{ password }` | `reset-password` |
+| `verifyCode` | `{ email, code }` | `code` |
+| `resendCode` | `{ email }` | resend button on `code` |
+| `onProvider` | the provider `id` | provider buttons |
+
+A call you leave out removes its view and every link to it.
+
+`signIn` and `signUp` may answer `{ ok: false, code: true }`. The block then shows the code
+step. It does not keep the password, so your server must remember the pending sign-in.
+
+## One route per view
+
+```tsx
+<AuthFlow view="forgot-password" onViewChange={(view) => router.push(`/auth/${view}`)} />
+```
+
+If the route change remounts the block, the typed email is gone and `verifyCode` gets an
+empty `email`. Read the pending sign-in from your own cookie, not from that value.
+
+For `reset-password`, close over the token from the link:
+`resetPassword={({ password }) => setPassword(token, password)}`.
+
+## What the block does
+
+- One call at a time. A double click sends once. An answer for a view you have left is dropped.
+- A failed call keeps what was typed. A success clears the password before `onSuccess` runs.
+- The password is read from the form when you submit. It is never kept in React state,
+  storage or the address.
+- A refused sign-in shows one general sentence. Your `error` replaces it.
+- The forgotten-password screen never shows your `error`, and confirms in the same words for
+  every address.
+- The code is one input with `autocomplete="one-time-code"`. Pasting works, and Arabic and
+  Persian digits become 0 to 9.
+
+## Your server must
+
+The block is only the screen. The security is yours.
+
+- **Create one account per sign up.** `idempotencyKey` stays the same for the same name
+  and email until it succeeds. A repeated sign up for an unfinished account should send the
+  code again, not answer "already in use".
+- **Tie each code to its own sign up attempt**, password included. After a lost answer the
+  repeat may carry a different password, and someone else may sign up with the same address.
+  Only the password sent with the attempt that is confirmed may count.
+- **Rate limit** sign in, sign up, reset requests, code checks and code resends, by account
+  and by address. The countdown on screen stops nobody.
+- **Hash passwords** with a slow, salted algorithm such as Argon2id, scrypt or bcrypt. Check
+  length and known leaked passwords on the server too.
+- **Own the session.** Set it in an `HttpOnly`, `Secure`, `SameSite` cookie, issue a new one
+  at sign in, and end other sessions after a password change.
+- **Protect against CSRF** on every call that changes something.
+- **Check callback addresses.** If you send people back to a `next` or `callbackUrl`, accept
+  only your own paths or a fixed list of hosts.
+- **Keep tokens and codes short-lived and single-use**, store them hashed, and limit guesses.
+- **Do not reveal who has an account.** Give the same answer, in about the same time, for a
+  known and an unknown address. Keep your `error` sentences general. Sign up can leak this
+  too: prefer an email to the address over "already in use".
+
+## Not included
+
+Social provider setup, passkeys, magic links, remember me, a password strength meter,
+CAPTCHA, terms checkboxes and extra sign-up fields.
+
+## API Reference
+
+### `<AuthFlow />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| the calls above | | | |
+| `view`, `onViewChange` | `AuthView` | kept inside | controlled view |
+| `defaultView` | `AuthView` | `"sign-in"` | |
+| `onSuccess` | `(view) => void` | | the view that finished |
+| `providers` | `{ id, label, icon? }[]` | | shown on sign in and sign up |
+| `defaultEmail` | `string` | | |
+| `codeLength` | `number` | `6` | |
+| `resendAfter` | `number` | `60` | seconds |
+| `minPassword` | `number` | `8` | for new passwords only |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<AuthFlowStrings>` | | per-key overrides |
+| `className` | `string` | | on the outer box |

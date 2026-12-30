@@ -1,0 +1,122 @@
+---
+title: Task List
+description: A dense list of tasks with quick add, inline status, filters, grouping and a detail sheet.
+component: true
+---
+
+<ComponentPreview name="task-list-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+A list for working through tasks with the keyboard. It has no columns and no
+dragging. For that, use the pipeline board.
+
+- Type a title and press Enter. Keep typing while it saves.
+- Change a status on the row. It moves at once and goes back if refused.
+- Open a task to edit title, description, status, priority, assignee and due day.
+- Filter by status, assignee and overdue. Group by status or due day. Sort.
+
+| Key | On a task title |
+| --- | --- |
+| Up, Down, Home, End | move between tasks |
+| Enter | open the task |
+| 1, 2, 3 | to do, doing, done |
+| N | new task |
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/task-list
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input sheet textarea
+```
+
+<Step>Copy the six files of `components/task-list` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TaskList } from "@/components/task-list"
+
+export function Tasks({ tasks, people }) {
+  return (
+    <TaskList
+      tasks={tasks}
+      people={people}
+      timeZone="Asia/Riyadh"
+      onCreate={createTask}
+      onUpdate={updateTask}
+    />
+  )
+}
+```
+
+`onCreate` gets the task fields and an `idempotencyKey`, and returns
+`{ ok: true, id }` or `{ ok: false, error? }`. `onUpdate` gets `{ id, changes }`
+and returns `{ ok: true }` or `{ ok: false, error? }`. A throw counts as a
+failure. `error` is shown as it is.
+
+## Behaviour
+
+- **Changes of one task are sent one at a time**, in order.
+- **A refused change goes back** and says why. A refused sheet keeps your typing.
+- **A new task that fails** stays on screen with Retry and Discard. Retry sends
+  the same key.
+- **Your data wins.** When you pass new `tasks`, they replace what the block remembered.
+- **Edited elsewhere.** If a field you are editing changes, you choose yours or
+  theirs. Fields you did not touch just update.
+
+## What the server must do
+
+- Check that the caller may see and change each task.
+- Check the title, the lengths, the status, the priority, the person and the date.
+- Store `idempotencyKey` in a unique column. A repeat must return the first task.
+- To catch two people saving at once, keep a version and refuse an old one. The
+  block only sees changes that reach its `tasks` prop.
+
+## API Reference
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `tasks` | `Task[]` | | |
+| `people` | `{ id, name }[]` | | who can be assigned |
+| `timeZone` | `string` | | decides which day is today |
+| `onCreate` | `(request) => Promise<CreateResult>` | | |
+| `onUpdate` | `(request) => Promise<UpdateResult>` | | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<TaskStrings>` | | per-key overrides |
+| `className` | `string` | | extra classes |
+
+## Limits
+
+- No delete, subtasks, comments, attachments, tags or bulk actions.
+- The three statuses and three priorities are fixed.
+- One assignee per task.
+- Every task you pass is drawn. There is no paging.
+- A new task you have not retried is lost if the page is closed.
