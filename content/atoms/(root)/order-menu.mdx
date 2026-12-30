@@ -1,0 +1,127 @@
+---
+title: Order Menu
+description: A customer ordering flow with a menu, item options, a cart and a checkout.
+---
+
+<ComponentPreview name="order-menu-demo" />
+
+## About
+
+One block for ordering from a menu. It has a category bar that stays on top, an
+item sheet with option groups, a cart, and a checkout for pickup or delivery.
+
+- The cart stores ids only. Names and prices come from the menu you pass in.
+- A line whose item or option is gone or sold out is marked and blocks checkout
+  until the customer removes it.
+- Identical lines are merged.
+- The cart survives a reload. Two open tabs share it.
+- Each order carries an idempotency key, so a retry cannot create a second one.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/order-menu
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input sheet textarea
+```
+
+<Step>Copy the block source.</Step>
+
+Copy the seven files of `components/order-menu` into your project.
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+Pass the menu in the reader's language. Prices are whole numbers in the
+currency's minor units: 750 is 7.50 in USD and 750 in JPY.
+
+```tsx
+import { OrderMenu } from "@/components/order-menu"
+
+export function Order({ menu }) {
+  return <OrderMenu menu={menu} currency="USD" deliveryFee={250} placeOrder={placeOrder} />
+}
+```
+
+`placeOrder` returns `{ ok: true, reference? }` or `{ ok: false, error? }`.
+A throw counts as a failure. The cart and the typed details are kept, and
+`error` is shown to the customer as it is, so send it in their language.
+
+### What the server must do
+
+- Price every line from your own menu. Never charge `shownTotal`; only compare it.
+- Check that each item and option exists, is available and fits the group's
+  minimum and maximum.
+- Check the name, phone, address and note again, and limit how often one person
+  can order.
+- Store `idempotencyKey` with the order, in a unique column. A repeat must return
+  the first order. Do not store the key for a request you refused.
+
+### When the key changes
+
+The same key is sent again until the items, quantities, options, item notes,
+pickup or delivery, or delivery address change. It also changes after an hour.
+A change of name, phone or order note alone keeps the key.
+
+### Keeping the menu fresh
+
+The block does not fetch. When an item sells out, pass a new `menu` (for
+example after a refused order) and the cart updates.
+
+If your site has a fixed header, set the CSS variable `--order-menu-top` to its
+height so the category bar stops below it.
+
+## API Reference
+
+### OrderMenu
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `menu` | `MenuCategory[]` | - | Categories, items and option groups |
+| `currency` | `string` | - | ISO 4217 code |
+| `placeOrder` | `(order) => Promise<OrderResult>` | - | Creates the order |
+| `fulfillments` | `("pickup" \| "delivery")[]` | both | Ways to order |
+| `deliveryFee` | `number` | `0` | In minor units |
+| `storageKey` | `string` | `"order-menu"` | Where the cart is kept |
+| `lang` | `"en" \| "ar"` | route `[lang]` | Language and direction |
+| `strings` | `Partial<OrderMenuStrings>` | - | Text overrides |
+| `className` | `string` | - | Extra classes |
+
+### MenuItem
+
+`{ id, name, price, description?, image?, soldOut?, groups? }`. A group is
+`{ id, name, min, max, options }` and an option is `{ id, name, price, soldOut? }`.
+A group with `min: 1, max: 1` shows radio buttons with the first choice picked.
+
+## Limits
+
+- No online payment, map, table codes, messaging or order history.
+- One delivery fee. No zones, taxes, discounts or tips.
+- A cart holds 30 different lines, 99 of each.
+- Names and details are not saved between visits.
+- If the browser blocks storage, the cart works until the page is closed.
+- Two tabs that change the cart in the same instant can lose one change.

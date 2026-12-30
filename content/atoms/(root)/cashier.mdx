@@ -1,0 +1,114 @@
+---
+title: Cashier
+description: A point-of-sale screen with a menu grid, a ticket, cash change and a receipt.
+---
+
+<ComponentPreview name="cashier-demo" />
+
+## About
+
+One block for ringing up sales at a counter. It is laid out for a tablet, with
+the ticket beside the menu. On a phone the ticket opens from a bar at the bottom.
+
+- Tap an item to add it. An item with a required choice asks for it first.
+- Search ignores case and accents. Enter adds the item when one is left.
+- Each ticket line can be edited: options, note and quantity.
+- Type the cash received to see the change. Left empty, it means the exact amount.
+- The ticket survives a reload. Each tab keeps its own.
+- After a sale, the receipt can be printed.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/cashier
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button dialog input sheet
+```
+
+<Step>Copy the block source.</Step>
+
+Copy the eight files of `components/cashier` into your project.
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+Prices are whole numbers in the currency's minor units: 750 is 7.50 in USD and
+750 in JPY.
+
+```tsx
+import { Cashier } from "@/components/cashier"
+
+export function Till({ menu }) {
+  return <Cashier menu={menu} currency="USD" receiptTitle="Front counter" submit={submit} />
+}
+```
+
+`submit` returns `{ ok: true, reference?, total? }` or `{ ok: false, error? }`.
+A throw counts as a failure. The ticket is kept, and `error` is shown as it is.
+
+### What the server must do
+
+- Check that the caller is signed in and allowed to take money.
+- Price every line from your own menu. Never charge the `total` sent; compare it.
+  If yours differs, refuse the sale, or return `total` and the screen shows yours.
+- Check that each item and option exists, is available and fits the group's
+  minimum and maximum. Check that `tendered` covers your total.
+- Store `idempotencyKey` with the sale, in a unique column. A repeat must return
+  the first sale. Do not store the key for a request you refused.
+
+### When the key changes
+
+The same key is sent again until the ticket changes: lines, service, name or
+note. The cash received does not change it. Clearing the ticket starts a new
+sale. So after a charge with no answer, charge the same ticket again. If it is
+edited or cleared first, check the sales before charging.
+
+## API Reference
+
+### Cashier
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `menu` | `MenuCategory[]` | - | Categories, items and option groups |
+| `currency` | `string` | - | ISO 4217 code |
+| `submit` | `(sale) => Promise<SaleResult>` | - | Records the sale |
+| `receiptTitle` | `string` | "Receipt" | Top line of the receipt |
+| `storageKey` | `string` | `"cashier"` | Where the ticket is kept |
+| `lang` | `"en" \| "ar"` | route `[lang]` | Language and direction |
+| `strings` | `Partial<CashierStrings>` | - | Text overrides |
+| `className` | `string` | - | Extra classes |
+
+## Limits
+
+- Cash only. No cards, payment providers or split payment.
+- One ticket at a time. No held tickets, discounts, taxes or tips.
+- No delivery, shifts, order inbox or accounts.
+- The receipt is shown once, after the sale. There is no reprint later.
+- The receipt is built from what was on screen, plus your `total` if you send it.
+  It is not a tax invoice.
+- Printing uses the browser's print dialog. Test it on your own printer.
+- While this receipt is on screen, printing the page prints only the receipt.

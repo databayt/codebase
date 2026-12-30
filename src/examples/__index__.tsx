@@ -96,6 +96,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "cards-metric-demo",
       "filePath": "src/examples/base/cards-metric-demo.tsx"
     },
+    "cashier-demo": {
+      "name": "cashier-demo",
+      "filePath": "src/examples/base/cashier-demo.tsx"
+    },
     "chat-primitives-demo": {
       "name": "chat-primitives-demo",
       "filePath": "src/examples/base/chat-primitives-demo.tsx"
@@ -119,6 +123,14 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "country-dropdown-demo": {
       "name": "country-dropdown-demo",
       "filePath": "src/examples/base/country-dropdown-demo.tsx"
+    },
+    "data-export-demo": {
+      "name": "data-export-demo",
+      "filePath": "src/examples/base/data-export-demo.tsx"
+    },
+    "data-import-demo": {
+      "name": "data-import-demo",
+      "filePath": "src/examples/base/data-import-demo.tsx"
     },
     "date-range-demo": {
       "name": "date-range-demo",
@@ -151,6 +163,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "faceted-demo": {
       "name": "faceted-demo",
       "filePath": "src/examples/base/faceted-demo.tsx"
+    },
+    "file-upload-demo": {
+      "name": "file-upload-demo",
+      "filePath": "src/examples/base/file-upload-demo.tsx"
     },
     "flip-card-demo": {
       "name": "flip-card-demo",
@@ -263,6 +279,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "oauth-button-group-demo": {
       "name": "oauth-button-group-demo",
       "filePath": "src/examples/base/oauth-button-group-demo.tsx"
+    },
+    "order-menu-demo": {
+      "name": "order-menu-demo",
+      "filePath": "src/examples/base/order-menu-demo.tsx"
     },
     "page-actions-demo": {
       "name": "page-actions-demo",

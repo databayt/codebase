@@ -1,0 +1,143 @@
+---
+title: File Upload
+description: A drop zone and file list with progress, cancel, retry and clear limits. Your app does the upload itself.
+component: true
+---
+
+<ComponentPreview name="file-upload-demo" />
+
+The preview fakes the upload with a timer.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/file-upload
+pnpm codebase adopt file-upload --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update file-upload` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/file-upload/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/file-upload/components/file-upload/file-upload.tsx" title="components/file-upload/file-upload.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/file-upload/components/file-upload/use-file-upload.ts" title="components/file-upload/use-file-upload.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/file-upload/components/file-upload/files.ts" title="components/file-upload/files.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/file-upload/components/file-upload/dictionary.ts" title="components/file-upload/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/file-upload/components/file-upload/index.ts" title="components/file-upload/index.ts" />
+
+<Step>Install the shadcn `button`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You write one `upload` function. It gets the file, an abort signal and a progress callback.
+
+```tsx
+"use client"
+
+import { FileUpload, type UploadFn } from "@/components/file-upload"
+
+const upload: UploadFn = (file, { signal, onProgress }) =>
+  new Promise((resolve) => {
+    const request = new XMLHttpRequest()
+    request.open("POST", "/api/files")
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress((event.loaded / event.total) * 100)
+    }
+    request.onload = () =>
+      resolve(
+        request.status < 300
+          ? { ok: true, id: JSON.parse(request.responseText).id }
+          : { ok: false }
+      )
+    request.onerror = () => resolve({ ok: false })
+    signal.addEventListener("abort", () => request.abort())
+    const body = new FormData()
+    body.set("file", file)
+    request.send(body)
+  })
+
+export function Attachments() {
+  return (
+    <FileUpload
+      upload={upload}
+      accept="image/*,.pdf"
+      maxSize={5 * 1024 * 1024}
+      maxFiles={5}
+      onChange={(files) => console.log(files.map((file) => file.id))}
+    />
+  )
+}
+```
+
+`upload` answers `{ ok: true, url?, id? }` or `{ ok: false, error? }`. The `error` is shown
+to the user, so send a sentence. A throw counts as a failure. `onProgress` takes 0 to 100.
+If you never call it, the bar stays empty until the file is done.
+
+## What the server must check
+
+The limits here only help the user. Anyone can skip them. On the server, check who may
+upload, the size, the count, and the real file type from its contents, not its name. Never
+serve an uploaded file as HTML.
+
+## Behaviour
+
+- **A small queue.** Two files upload at once. Change it with `concurrency`.
+- **Each rejected file says why**: type, size, empty, or too many.
+- **Some files arrive with no type**, such as `.heic` on some systems. `image/*` then rejects
+  them, so list the extension too: `image/*,.heic`.
+- **Cancel** aborts the signal. A late answer from that attempt is ignored.
+- **Retry** sends the same file again. **Remove** takes it off the list.
+- **`onChange`** gets the finished files, in list order, whenever that list changes.
+
+Cancel and remove only change this list. A file your server already stored stays there.
+
+## In a plain form
+
+Set `name` to add one hidden input per finished file, holding its `url` or `id`. Answer
+with one of them, or the value is empty. While files are uploading, sending the form is
+held back and a message says why. The hold works on a normal submit, not on a call to
+`form.submit()`. A form reset does not empty the list.
+
+## Limits
+
+No chunked or resumable uploads. Leaving the page loses the list.
+
+## API Reference
+
+### `<FileUpload />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `upload` | `UploadFn` | | required |
+| `accept` | `string` | any | same syntax as the input's `accept` |
+| `maxSize` | `number` | none | bytes per file |
+| `maxFiles` | `number` | none | `1` also turns off multi-select |
+| `concurrency` | `number` | `2` | uploads at once |
+| `onChange` | `(files: UploadedFile[]) => void` | | `{ file, url?, id? }` |
+| `name` | `string` | | hidden inputs for forms |
+| `disabled` | `boolean` | `false` | no new files |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<FileUploadStrings>` | | per-key overrides |
+
+`useFileUpload(options)` is the same logic without the markup.

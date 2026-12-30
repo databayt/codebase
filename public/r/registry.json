@@ -5587,6 +5587,288 @@
         "form"
       ],
       "type": "registry:block"
+    },
+    {
+      "name": "file-upload",
+      "title": "File Upload",
+      "description": "Drop zone and picker with per-file progress, cancel, retry, type, size and count limits, thumbnails and a small upload queue.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/file-upload/components/file-upload/file-upload.tsx",
+          "type": "registry:component",
+          "target": "components/file-upload/file-upload.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/file-upload/components/file-upload/use-file-upload.ts",
+          "type": "registry:component",
+          "target": "components/file-upload/use-file-upload.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/file-upload/components/file-upload/files.ts",
+          "type": "registry:component",
+          "target": "components/file-upload/files.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/file-upload/components/file-upload/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/file-upload/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/file-upload/components/file-upload/index.ts",
+          "type": "registry:component",
+          "target": "components/file-upload/index.ts"
+        }
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "640px"
+      },
+      "categories": [
+        "form"
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "data-import",
+      "title": "Data Import",
+      "description": "CSV import in steps: match columns, check each row, import in batches, continue after a failure without duplicates, download failed rows.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/data-import/components/data-import/data-import.tsx",
+          "type": "registry:component",
+          "target": "components/data-import/data-import.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-import/components/data-import/import-preview.tsx",
+          "type": "registry:component",
+          "target": "components/data-import/import-preview.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-import/components/data-import/use-data-import.ts",
+          "type": "registry:component",
+          "target": "components/data-import/use-data-import.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-import/components/data-import/csv.ts",
+          "type": "registry:component",
+          "target": "components/data-import/csv.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-import/components/data-import/mapping.ts",
+          "type": "registry:component",
+          "target": "components/data-import/mapping.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-import/components/data-import/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/data-import/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-import/components/data-import/index.ts",
+          "type": "registry:component",
+          "target": "components/data-import/index.ts"
+        }
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "720px"
+      },
+      "categories": [
+        "form"
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "data-export",
+      "title": "Data Export",
+      "description": "Menu button that exports rows as Excel-friendly CSV with a formula guard, or prints a paginated table with title, date and RTL.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/data-export/components/data-export/data-export.tsx",
+          "type": "registry:component",
+          "target": "components/data-export/data-export.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-export/components/data-export/table.ts",
+          "type": "registry:component",
+          "target": "components/data-export/table.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-export/components/data-export/csv.ts",
+          "type": "registry:component",
+          "target": "components/data-export/csv.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-export/components/data-export/print.ts",
+          "type": "registry:component",
+          "target": "components/data-export/print.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-export/components/data-export/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/data-export/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/data-export/components/data-export/index.ts",
+          "type": "registry:component",
+          "target": "components/data-export/index.ts"
+        }
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "360px"
+      },
+      "categories": [
+        "dashboard"
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "order-menu",
+      "title": "Order Menu",
+      "description": "A customer ordering flow: menu by category, item options, a cart that survives reloads, and a checkout with safe retries.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "sheet",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/order-menu/components/order-menu/order-menu.tsx",
+          "type": "registry:component",
+          "target": "components/order-menu/order-menu.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-menu/components/order-menu/item-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/order-menu/item-sheet.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-menu/components/order-menu/checkout.tsx",
+          "type": "registry:component",
+          "target": "components/order-menu/checkout.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-menu/components/order-menu/cart.ts",
+          "type": "registry:component",
+          "target": "components/order-menu/cart.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-menu/components/order-menu/use-order-cart.ts",
+          "type": "registry:component",
+          "target": "components/order-menu/use-order-cart.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-menu/components/order-menu/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/order-menu/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/order-menu/components/order-menu/index.ts",
+          "type": "registry:component",
+          "target": "components/order-menu/index.ts"
+        }
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      },
+      "categories": [
+        "ordering"
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "cashier",
+      "title": "Cashier",
+      "description": "A point-of-sale screen: searchable menu grid, ticket with options and notes, cash change, safe retries and a printable receipt.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/cashier/components/cashier/cashier.tsx",
+          "type": "registry:component",
+          "target": "components/cashier/cashier.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/cashier/components/cashier/ticket-panel.tsx",
+          "type": "registry:component",
+          "target": "components/cashier/ticket-panel.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/cashier/components/cashier/options-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/cashier/options-dialog.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/cashier/components/cashier/receipt.tsx",
+          "type": "registry:component",
+          "target": "components/cashier/receipt.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/cashier/components/cashier/ticket.ts",
+          "type": "registry:component",
+          "target": "components/cashier/ticket.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/cashier/components/cashier/use-ticket.ts",
+          "type": "registry:component",
+          "target": "components/cashier/use-ticket.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/cashier/components/cashier/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/cashier/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/cashier/components/cashier/index.ts",
+          "type": "registry:component",
+          "target": "components/cashier/index.ts"
+        }
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      },
+      "categories": [
+        "ordering"
+      ],
+      "type": "registry:block"
     }
   ]
 }

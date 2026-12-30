@@ -1,0 +1,145 @@
+---
+title: Data Import
+description: CSV import in steps. Choose or paste, match the columns, check every row, then import in batches that can be continued without sending rows twice.
+component: true
+---
+
+<ComponentPreview name="data-import-demo" />
+
+The preview fakes the server. Try pasting `name,email,seats` and a few rows.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/data-import
+pnpm codebase adopt data-import --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update data-import` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/data-import/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/data-import/components/data-import/data-import.tsx" title="components/data-import/data-import.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/data-import/components/data-import/import-preview.tsx" title="components/data-import/import-preview.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/data-import/components/data-import/use-data-import.ts" title="components/data-import/use-data-import.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/data-import/components/data-import/csv.ts" title="components/data-import/csv.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/data-import/components/data-import/mapping.ts" title="components/data-import/mapping.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/data-import/components/data-import/dictionary.ts" title="components/data-import/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/data-import/components/data-import/index.ts" title="components/data-import/index.ts" />
+
+<Step>Install the shadcn `button`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You describe the fields and write one server call.
+
+```tsx
+"use client"
+
+import { DataImport, type ImportField } from "@/components/data-import"
+import { importContacts } from "./actions"
+
+const fields: ImportField[] = [
+  { key: "name", label: "Name", aliases: ["Full name", "الاسم"], required: true },
+  {
+    key: "email",
+    label: "Email",
+    aliases: ["البريد الإلكتروني"],
+    validate: (value) => (value.includes("@") ? null : "Not an email address."),
+  },
+]
+
+export function ImportContacts() {
+  return <DataImport fields={fields} importRows={importContacts} batchSize={100} />
+}
+```
+
+`importRows` gets `{ rows, importId, batch }`. Each row is `{ row, values }`, where `row`
+is its row number in the file and `values` is keyed by your field keys. All values are
+strings.
+
+It answers `{ ok: true, failed?: [{ row, error }] }` or `{ ok: false, error? }`.
+
+- `ok: true` means the batch was handled. List the rows you refused in `failed`.
+- `ok: false` means **nothing** from this batch was saved. Save a batch in one transaction.
+
+## What the server must do
+
+The checks here run in the browser only. On the server, check who may import, the row
+limit and every value again.
+
+**Make a repeated batch harmless.** If the connection drops, the browser cannot know whether
+the batch was saved. Continue sends it again with the same `importId` and row numbers.
+Store `importId` with `row` under a unique constraint, or upsert on a natural key.
+
+## Behaviour
+
+- **Separator** is detected: comma, semicolon or tab. Cells copied from a spreadsheet can
+  be pasted.
+- **Columns are matched** on your key, label and aliases. Case, spacing, Arabic vowel marks
+  and the usual alef, ya and ta marbuta spellings are ignored.
+- **Encoding.** UTF-8 and UTF-16 are read. Other files are read as `windows-1256` in Arabic
+  and `windows-1252` otherwise. Set `encoding` to change it.
+- **Rows with errors are skipped**, never sent.
+- **Batches go one at a time.** Stop waits for the one in flight. Continue starts at the
+  first batch the server has not confirmed.
+- **Rows that did not get in** can be downloaded as CSV with a reason each. Cells that a
+  spreadsheet would run as a formula get a leading `'`, which this importer removes again.
+
+## Limits
+
+- **No Excel files.** `.xlsx` and `.xls` are refused. Save as CSV first.
+- Progress is lost if the page is closed or the component is removed. The browser warns
+  before closing during an import. Removing it stops after the batch in flight.
+- The file is read in the browser, so keep `maxRows` modest.
+- Duplicate rows inside a file are not detected. Do that on the server.
+
+## API Reference
+
+### `<DataImport />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `fields` | `ImportField[]` | | required |
+| `importRows` | `(batch) => Promise<ImportResult>` | | required |
+| `batchSize` | `number` | `100` | rows per call |
+| `maxRows` | `number` | `5000` | |
+| `maxBytes` | `number` | 5 MB | chosen files only |
+| `encoding` | `string` | by language | for non-Unicode files |
+| `onDone` | `({ imported, failed, skipped }) => void` | | when every row is sent |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<DataImportStrings>` | | per-key overrides |
+
+### `ImportField`
+
+| Field | Type | |
+| --- | --- | --- |
+| `key` | `string` | key in `values` |
+| `label` | `string` | shown, and matched against headers |
+| `aliases` | `string[]` | other header names |
+| `required` | `boolean` | needs a column and a value |
+| `validate` | `(value, values) => string \| null` | a message when wrong |
+
+`useDataImport(options)` is the same logic without the markup. `parseCsv` and `toCsv` are
+exported too.

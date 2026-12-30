@@ -188,6 +188,14 @@ export const Components: Record<string, any> = {
       ) || "cards-metric-demo"
     return { default: mod.default || mod[exportName] }
   }),
+  "cashier-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/cashier-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "cashier-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
   "chat-primitives-demo": React.lazy(async () => {
     const mod = await import("@/examples/base/chat-primitives-demo")
     const exportName =
@@ -234,6 +242,22 @@ export const Components: Record<string, any> = {
       Object.keys(mod).find(
         (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
       ) || "country-dropdown-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "data-export-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/data-export-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "data-export-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "data-import-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/data-import-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "data-import-demo"
     return { default: mod.default || mod[exportName] }
   }),
   "date-range-demo": React.lazy(async () => {
@@ -298,6 +322,14 @@ export const Components: Record<string, any> = {
       Object.keys(mod).find(
         (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
       ) || "faceted-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "file-upload-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/file-upload-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "file-upload-demo"
     return { default: mod.default || mod[exportName] }
   }),
   "flip-card-demo": React.lazy(async () => {
@@ -522,6 +554,14 @@ export const Components: Record<string, any> = {
       Object.keys(mod).find(
         (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
       ) || "oauth-button-group-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "order-menu-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/order-menu-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "order-menu-demo"
     return { default: mod.default || mod[exportName] }
   }),
   "page-actions-demo": React.lazy(async () => {

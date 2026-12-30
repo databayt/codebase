@@ -1524,4 +1524,44 @@ export const Components: Record<string, any> = {
       ) || "form-wizard"
     return { default: mod.default || mod[exportName] }
   }),
+  "file-upload": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/file-upload/components/file-upload/file-upload")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "file-upload"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "data-import": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/data-import/components/data-import/data-import")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "data-import"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "data-export": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/data-export/components/data-export/data-export")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "data-export"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "order-menu": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/order-menu/components/order-menu/order-menu")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "order-menu"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "cashier": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/cashier/components/cashier/cashier")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "cashier"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

@@ -1,0 +1,112 @@
+---
+title: Data Export
+description: A menu button that saves rows as a CSV file Excel can open, or prints them as a clean table. Arabic and right-to-left included.
+component: true
+---
+
+<ComponentPreview name="data-export-demo" />
+
+The preview fakes the loader with a short delay.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/data-export
+pnpm codebase adopt data-export --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update data-export` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/data-export/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/data-export/components/data-export/data-export.tsx" title="components/data-export/data-export.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/data-export/components/data-export/table.ts" title="components/data-export/table.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/data-export/components/data-export/csv.ts" title="components/data-export/csv.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/data-export/components/data-export/print.ts" title="components/data-export/print.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/data-export/components/data-export/dictionary.ts" title="components/data-export/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/data-export/components/data-export/index.ts" title="components/data-export/index.ts" />
+
+<Step>Install the shadcn `button` and `dropdown-menu`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+Pass the columns and either the rows or a function that loads them.
+
+```tsx
+"use client"
+
+import { DataExport, type ExportColumn } from "@/components/data-export"
+import { loadOrders, type Order } from "./actions"
+
+const columns: ExportColumn<Order>[] = [
+  { key: "item", header: "Item" },
+  { key: "total", header: "Total", value: (order) => order.price * order.quantity },
+]
+
+export function ExportOrders() {
+  return <DataExport columns={columns} rows={loadOrders} fileName="orders" title="Orders" />
+}
+```
+
+A loader answers `{ ok: true, rows }` or `{ ok: false, error }`. It runs each time the user
+picks an export. The `error` is shown to the user.
+
+## What the server must check
+
+The loader decides what leaves your system. On the server, check who is asking, which rows
+and columns they may see, and limit the size. Never send a field to the browser just because
+no column shows it.
+
+## Behaviour
+
+- **CSV** has a byte order mark, so Excel reads Arabic correctly, and every cell is quoted.
+- **Formulas are defused.** Text starting with `=`, `+`, `-`, `@`, a tab or a line break
+  gets a leading `'`. That includes phone numbers written with `+`. Number values stay as
+  they are.
+- **Dates** are written as `2026-01-05`, with the time when it is not midnight.
+- **Print** builds a table in a hidden frame from text nodes. The header row repeats on
+  each page.
+
+## Limits
+
+- No Excel (`.xlsx`) and no PDF file. To get a PDF, use the browser's "Save as PDF".
+- Page numbers and margins come from the browser's print settings.
+- Everything is built in the browser. For tens of thousands of rows, export on the server.
+
+## API Reference
+
+### `<DataExport />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `columns` | `ExportColumn[]` | | `{ key, header, value? }` |
+| `rows` | `T[]` or `LoadRows<T>` | | |
+| `fileName` | `string` | `export` | without `.csv` |
+| `title` | `string` | `fileName` | printed heading |
+| `delimiter` | `"," \| ";" \| "\t"` | `","` | some Excel locales expect `;` |
+| `disabled` | `boolean` | `false` | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<DataExportStrings>` | | per-key overrides |
+
+`toTable`, `toCsv`, `downloadCsv` and `printTable` are exported for your own buttons.
