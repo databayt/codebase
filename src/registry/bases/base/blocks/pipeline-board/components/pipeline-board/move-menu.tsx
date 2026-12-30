@@ -33,8 +33,9 @@ export function MoveMenu({ cardId, label, heading, targets, dir, onPick }: Props
       >
         <ArrowLeftRight className="size-4" aria-hidden />
       </DropdownMenuTrigger>
-      <DropdownMenuContent dir={dir} align="end" className="w-auto max-w-64 min-w-44">
-        <DropdownMenuGroup>
+      <DropdownMenuContent align="end" className="w-auto max-w-64 min-w-44">
+        {/* Here, not on the content: Radix menus take no `dir` there. */}
+        <DropdownMenuGroup dir={dir}>
           <DropdownMenuLabel>{heading}</DropdownMenuLabel>
           {targets.map((stage) => (
             <DropdownMenuItem key={stage.id} className="min-h-10" onClick={() => onPick(stage.id)}>

@@ -389,17 +389,17 @@
     "updatedAt": "2026-12-29T16:32:20.821Z"
   },
   "data-export": {
-    "version": "1.0.0",
-    "hash": "9f030887c9bf3fb139316a2b2493affcf57a87b3da1475132b2f10fd9e0cda40",
+    "version": "1.0.1",
+    "hash": "7a6f77651efa61032b7ddf528eaf53683075a9be17aa17a165ca349929d23529",
     "files": {
-      "src/registry/bases/base/blocks/data-export/components/data-export/data-export.tsx": "e183a95f7d64d4ba808ec78daabd249916579e23f93a92a2057aeceff1e73011",
+      "src/registry/bases/base/blocks/data-export/components/data-export/data-export.tsx": "6a247605013a329826c7cb73537284a531b3bab0a149dbb32a54d4fee672cf87",
       "src/registry/bases/base/blocks/data-export/components/data-export/table.ts": "afc4be45a4331046b23da11b7257440a59b5cb75c2d65bb85dd48cace7b8673b",
       "src/registry/bases/base/blocks/data-export/components/data-export/csv.ts": "f0e1ab67af13fbded3a0b79dfbbbfbfc73be39033bf4695740321a9c0b85d3ac",
       "src/registry/bases/base/blocks/data-export/components/data-export/print.ts": "3e75c28130c74a0600aaff01472860c29cd238fc6f5ae60e26867febba975123",
       "src/registry/bases/base/blocks/data-export/components/data-export/dictionary.ts": "51fb096bc527b3cdc1539e4065c5c37e34cdaeb68b6d1cf41c9ffffc11dbf291",
       "src/registry/bases/base/blocks/data-export/components/data-export/index.ts": "7db3d53209eb9c0053e6d422a44b6cd2408fdcc8918527d6bf17dea08fc6b91d"
     },
-    "updatedAt": "2026-12-30T14:53:39.240Z"
+    "updatedAt": "2026-12-30T17:42:12.358Z"
   },
   "data-import": {
     "version": "1.0.0",
@@ -1197,18 +1197,18 @@
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
   "notes": {
-    "version": "1.0.0",
-    "hash": "ed6f120acbf850731088a0e4356d822ae9a251a2270836aadc55341a872139d6",
+    "version": "1.0.1",
+    "hash": "aa770cc60a1d371947e2795b2d4b9ff179e06045de125aa6a90c37d442fb6f5f",
     "files": {
       "src/registry/bases/base/blocks/notes/components/notes/notes.tsx": "a2ee0faebfbf53ee300b1df1577ed9a045e68fc890fe820e046ccb14403fcacb",
       "src/registry/bases/base/blocks/notes/components/notes/use-notes.ts": "649f55abdf5eef3930a93bd8dd42a8de9ae564fc751545418177a6d453350f27",
       "src/registry/bases/base/blocks/notes/components/notes/saver.ts": "d8d55ab2771cc37c2bd5ae75e047dde14e52523fdf72614d956aa0857c960903",
       "src/registry/bases/base/blocks/notes/components/notes/note-list.tsx": "ab079da57a44e95e6de99803566edf5ff53d398c3cc67374d66793b9f2861dd9",
       "src/registry/bases/base/blocks/notes/components/notes/note-editor.tsx": "cc350c7b87d5a9c48b3eebff1a2f9dbb3ffd08f849fac2a0f47864b7cae8a782",
-      "src/registry/bases/base/blocks/notes/components/notes/dictionary.ts": "965648c4acb6019cb763424aa0c136c93e0dc4029f8795054160803a7d157588",
+      "src/registry/bases/base/blocks/notes/components/notes/dictionary.ts": "88a4d109a331f789938847eaaf44f50088880aafca987426227342dfeaa01abd",
       "src/registry/bases/base/blocks/notes/components/notes/index.ts": "d5402973370a3e919166fe05848822862d8c68898b93480a68942410bb8ec964"
     },
-    "updatedAt": "2026-12-30T15:35:35.708Z"
+    "updatedAt": "2026-12-30T17:42:12.358Z"
   },
   "number-stepper": {
     "version": "1.0.0",
@@ -1292,18 +1292,18 @@
     "updatedAt": "2026-12-29T06:09:50.374Z"
   },
   "pipeline-board": {
-    "version": "1.0.0",
-    "hash": "bcd8b8c64fd169cad162cc199a79a42a58b2748728134f1eac723a7bf482941b",
+    "version": "1.0.1",
+    "hash": "8f461f498565ea6978b756512a813c87ccb4886f0b0f4b5ff3fa23956709f768",
     "files": {
       "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/pipeline-board.tsx": "91671860ca7a5642ae5e0732ce87c525165fb4646d147275aa71e2a443d1ff91",
       "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/use-pipeline-moves.ts": "e18ba5fd24ac4a9847ac2260d68ffc24264d5539577dd3ba45047d70f085f620",
       "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/use-card-drag.ts": "c33f240e2fee3e7ef67d02d111b27d7b839de64becc74d703984e582cb865241",
-      "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/move-menu.tsx": "1cfeb6aa732b5a884fd020f9b7d76bf6ee238847fa1d5ea5f93e341b89cf0f38",
+      "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/move-menu.tsx": "cb40d2fd3efc992b50372cbcc8bd9362d764391b488ed87e44ab4aa3b1eb9aa7",
       "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/reason-dialog.tsx": "5f0f7b995064c5af53a7298d486469e43649d4a43779f3e031616b654048ebd8",
       "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/dictionary.ts": "cf0cbe14e6b1b6454dcece6e767204847e1de45cf35aafc5bc4cf097c9779222",
       "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/index.ts": "a271e00bddfe81932199d365289d9f4cb7072c3985ec3feaffb3991bba4ceab4"
     },
-    "updatedAt": "2026-12-30T17:38:42.614Z"
+    "updatedAt": "2026-12-30T17:42:12.358Z"
   },
   "price": {
     "version": "1.0.1",

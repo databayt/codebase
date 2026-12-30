@@ -130,15 +130,18 @@ export function DataExport<T>({
           )}
           {loading ? t.preparing : t.export}
         </DropdownMenuTrigger>
-        <DropdownMenuContent dir={dir} align="start" className="w-auto min-w-44">
-          <DropdownMenuItem disabled={loading} onClick={() => void run("csv")}>
-            <FileDown aria-hidden />
-            {t.csv}
-          </DropdownMenuItem>
-          <DropdownMenuItem disabled={loading} onClick={() => void run("print")}>
-            <Printer aria-hidden />
-            {t.print}
-          </DropdownMenuItem>
+        <DropdownMenuContent align="start" className="w-auto min-w-44">
+          {/* Here, not on the content: Radix menus take no `dir` there. */}
+          <div dir={dir}>
+            <DropdownMenuItem disabled={loading} onClick={() => void run("csv")}>
+              <FileDown aria-hidden />
+              {t.csv}
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled={loading} onClick={() => void run("print")}>
+              <Printer aria-hidden />
+              {t.print}
+            </DropdownMenuItem>
+          </div>
         </DropdownMenuContent>
       </DropdownMenu>
       <div role="status" className="text-xs text-muted-foreground empty:hidden">
