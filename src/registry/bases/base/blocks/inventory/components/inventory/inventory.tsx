@@ -26,6 +26,7 @@ import {
   type StockPlace,
   type StockState,
 } from "./stock"
+import { useKeepFocus } from "./use-keep-focus"
 
 export type InventoryProps = {
   items: StockItem[]
@@ -70,6 +71,7 @@ export function Inventory({ items: given, places, record, loadHistory, timeZone,
   const [code, setCode] = React.useState("")
   const [scanError, setScanError] = React.useState("")
   const sending = React.useRef(new Set<string>())
+  useKeepFocus(busy.length > 0)
   const attempts = React.useRef(new Map<string, { sig: string; key: string }>())
 
   const open = find(openId)

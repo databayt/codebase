@@ -224,6 +224,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "header-section-demo",
       "filePath": "src/examples/base/header-section-demo.tsx"
     },
+    "help-center-demo": {
+      "name": "help-center-demo",
+      "filePath": "src/examples/base/help-center-demo.tsx"
+    },
     "hierarchical-select-demo": {
       "name": "hierarchical-select-demo",
       "filePath": "src/examples/base/hierarchical-select-demo.tsx"
@@ -283,6 +287,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "media-frame-demo": {
       "name": "media-frame-demo",
       "filePath": "src/examples/base/media-frame-demo.tsx"
+    },
+    "messenger-demo": {
+      "name": "messenger-demo",
+      "filePath": "src/examples/base/messenger-demo.tsx"
     },
     "metric-demo": {
       "name": "metric-demo",

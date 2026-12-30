@@ -1,0 +1,143 @@
+---
+title: Messenger
+description: Conversations between people and groups. A sent message shows at once, never twice, and a failed one waits to be sent again.
+component: true
+---
+
+<ComponentPreview name="messenger-demo" />
+
+The preview fakes the server with a short delay.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/messenger
+pnpm codebase adopt messenger --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update messenger` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/messenger/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/messenger.tsx" title="components/messenger/messenger.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/conversation-list.tsx" title="components/messenger/conversation-list.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/thread.tsx" title="components/messenger/thread.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/composer.tsx" title="components/messenger/composer.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/use-messenger.ts" title="components/messenger/use-messenger.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/use-thread-scroll.ts" title="components/messenger/use-thread-scroll.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/logic.ts" title="components/messenger/logic.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/types.ts" title="components/messenger/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/dictionary.ts" title="components/messenger/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/messenger/components/messenger/index.ts" title="components/messenger/index.ts" />
+
+<Step>Install the shadcn `button`, `input`, `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Which block
+
+| You need | Use |
+| --- | --- |
+| People writing to people, one to one or in groups | `messenger` |
+| One person asking an assistant that answers | `chatbot` |
+| Email: folders, subjects, recipients | `mail-inbox` |
+
+## Usage
+
+The app owns the data. Pass the conversations and messages you hold, and write the calls.
+
+```tsx
+<Messenger
+  me={user.id}
+  conversations={conversations}
+  messages={messages}
+  timeZone="Africa/Cairo"
+  send={sendMessage}
+  remove={deleteMessage}
+  upload={uploadFile}
+  loadOlder={loadOlder}
+  markRead={markRead}
+/>
+```
+
+`send` receives `{ clientId, conversationId, text, replyTo?, attachments }` and answers
+`{ ok: true, message? }` or `{ ok: false, error? }`. An `error` is shown as written, so send
+a sentence. A call that throws counts as a failure.
+
+## Bringing new messages in
+
+The block opens no connection. Put new messages into the `messages` prop, however you get
+them.
+
+- **Polling.** Ask for what changed after the last message you hold, every few seconds, and
+  skip the request while `document.visibilityState` is `hidden`. Merge the answer by `id`.
+- **Socket.** Append each event to the same list, merging by `id`. After a reconnect, fetch
+  once from the last message you hold to fill the gap.
+
+**Store `clientId` with the message and send it back.** That is how the echo of a sent
+message replaces the pending one, whether it arrives before or after `send` answers. Without
+it, the block can only match on the `id` that `send` returned, and the message can show twice
+until that answer lands.
+
+## Behaviour
+
+- A retry keeps the same `clientId`. Store a message once per `clientId`.
+- Each conversation keeps its own draft, files and reply, until the component unmounts.
+- Older messages load near the top, or with the button. The view stays on the message you
+  were reading.
+- Scrolled up, new messages do not move the view. A button counts them and takes you down.
+- `markRead` is called only while the newest message from someone else is on screen and the
+  tab is visible. A failed call is tried again on the next look.
+- Enter sends, Shift+Enter breaks the line.
+- Text is plain text. Only `http` and `https` addresses become links. An attachment `url`
+  may also be a path on your own site, such as `/files/plan.pdf`.
+
+## The server must check
+
+That the sender belongs to the conversation, who may delete a message, the size and type of
+every upload, and that a `clientId` is stored once. Nothing here is a security boundary.
+
+## API Reference
+
+| Prop | Type | |
+| --- | --- | --- |
+| `me` | `string` | your user's `senderId` |
+| `conversations` | `Conversation[]` | `id`, `title`, `group`, `unread`, `preview`, `lastAt`, `hasOlder` |
+| `messages` | `Message[]` | any conversations mixed, oldest first |
+| `send` | `(message) => Promise<SendResult>` | |
+| `remove` | `(conversationId, messageId) => Promise<Result>` | leave out to hide delete |
+| `upload` | `(file, conversationId) => Promise<UploadResult>` | leave out to hide attach |
+| `loadOlder` | `(conversationId, beforeId) => Promise<Result>` | add to `messages`, then answer |
+| `markRead` | `(conversationId, messageId) => Promise<Result>` | you update `unread` |
+| `conversationId`, `onConversationChange` | | control the open conversation |
+| `defaultConversationId` | `string` | |
+| `timeZone` | `string` | IANA name, default `UTC` |
+| `lang`, `strings`, `className` | | |
+
+## Limits
+
+- No typing indicator, presence, reactions, editing, search inside a thread or starting a
+  new conversation.
+- Drafts and unsent messages live in memory. A reload loses them.
+- Attachments are listed by name, with no image preview or voice recording.
+- A file that uploaded and was then removed stays on your server. Clean it up there.
+- Every message passed in is rendered; there is no virtual list.

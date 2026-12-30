@@ -1,0 +1,127 @@
+---
+title: Community Feed
+description: Posts, comments, reactions and reports. A like shows at once and then settles on the server's count.
+component: true
+---
+
+<ComponentPreview name="community-feed-demo" />
+
+The preview fakes the server with a short delay.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/community-feed
+pnpm codebase adopt community-feed --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update community-feed` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/community-feed/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/community-feed.tsx" title="components/community-feed/community-feed.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/post-card.tsx" title="components/community-feed/post-card.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/comments.tsx" title="components/community-feed/comments.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/composer.tsx" title="components/community-feed/composer.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/parts.tsx" title="components/community-feed/parts.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/use-feed.ts" title="components/community-feed/use-feed.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/logic.ts" title="components/community-feed/logic.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/types.ts" title="components/community-feed/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/dictionary.ts" title="components/community-feed/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/community-feed/components/community-feed/index.ts" title="components/community-feed/index.ts" />
+
+<Step>Install the shadcn `button`, `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+The block asks for pages and holds them. You write the calls.
+
+```tsx
+<CommunityFeed
+  me={user.id}
+  topics={[{ id: "ask", label: "Questions" }]}
+  draftKey="post-draft"
+  timeZone="Africa/Cairo"
+  actions={{
+    load: loadPosts,
+    createPost,
+    editPost,
+    deletePost,
+    addComment,
+    editComment,
+    deleteComment,
+    react,
+    report,
+    moderate,
+    uploadImage,
+  }}
+/>
+```
+
+Only `load` is required. A missing call hides its control. Each call answers
+`{ ok: true, ... }` or `{ ok: false, error? }`, and a throw counts as a failure. An `error`
+is shown as written, so send a sentence.
+
+`load({ topicId?, cursor? })` answers `{ posts, nextCursor? }`. Order is yours; pinned posts
+are moved to the top of what has loaded, so return them in the first page.
+
+## Behaviour
+
+- **Likes** change at once. One call runs per post; clicks made meanwhile are sent after it,
+  and the count then takes your `reactions` number. A refusal puts the old state back.
+- **Creating** sends a `key`. A retry of the same content sends the same key, so create once
+  per key.
+- **A failed write** keeps the text where it was typed.
+- **Reporting** hides the item for this visit. Keep it hidden in `load` if it should stay so.
+- **Moderator controls** appear only on posts where you set `can.pin` or `can.remove`.
+- A new post shows at once when it matches the open topic.
+- Text is plain text. Only `http` and `https` addresses become links.
+
+## The server must check
+
+Every permission, including `can`: hiding a button protects nothing. Also the author of an
+edit or delete, the length of text, the type and size of every picture, that a picture url is
+one you issued, one reaction per person, and rate limits on posts and reports.
+
+## API Reference
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `me` | `string` | | your user's `authorId` |
+| `actions` | `FeedActions` | | the calls above |
+| `topics` | `{ id, label }[]` | `[]` | filter and composer choice |
+| `topicId`, `onTopicChange` | | | control the filter |
+| `draftKey` | `string` | | keeps the unsent post in `localStorage` |
+| `timeZone` | `string` | `UTC` | |
+| `lang`, `strings`, `className` | | | |
+
+## Limits
+
+- No live updates: the list changes on your own actions and on a reload.
+- `load` runs on the client after the page opens; there is no server-rendered first page.
+- Comments arrive with their post. There is no comment paging.
+- Editing changes text only, not pictures or topic.
+- Moderators cannot remove a single comment.
+- A saved draft holds the text, the topic and the key of its last try, not pictures, and anyone using the same browser
+  can read it.

@@ -1716,4 +1716,28 @@ export const Components: Record<string, any> = {
       ) || "payment-plan"
     return { default: mod.default || mod[exportName] }
   }),
+  "messenger": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/messenger/components/messenger/messenger")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "messenger"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "community-feed": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/community-feed/components/community-feed/community-feed")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "community-feed"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "help-center": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/help-center/components/help-center/help-center")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "help-center"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

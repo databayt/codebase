@@ -101,7 +101,7 @@ export function Gradebook({ people, assessments, marks, onSave, lang, strings, c
           setPaste({ plan, from: event.currentTarget })
         }}
         onKeyDown={(event) => {
-          if (event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+          if (event.nativeEvent.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey) return
           const input = event.currentTarget
           const typing = !!draft && !draft.problem
           let step: [number, number] | null = null

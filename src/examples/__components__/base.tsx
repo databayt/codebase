@@ -444,6 +444,14 @@ export const Components: Record<string, any> = {
       ) || "header-section-demo"
     return { default: mod.default || mod[exportName] }
   }),
+  "help-center-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/help-center-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "help-center-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
   "hierarchical-select-demo": React.lazy(async () => {
     const mod = await import("@/examples/base/hierarchical-select-demo")
     const exportName =
@@ -562,6 +570,14 @@ export const Components: Record<string, any> = {
       Object.keys(mod).find(
         (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
       ) || "media-frame-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "messenger-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/messenger-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "messenger-demo"
     return { default: mod.default || mod[exportName] }
   }),
   "metric-demo": React.lazy(async () => {

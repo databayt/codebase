@@ -163,7 +163,7 @@ export function TaskList({ tasks, people, timeZone, onCreate, onUpdate, lang, st
         onChange={(event) => setTitle(event.target.value)}
         onKeyDown={(event) => {
           // Enter also ends input-method composition; that one is not ours.
-          if (event.key !== "Enter" || event.repeat || event.nativeEvent.isComposing) return
+          if (event.key !== "Enter" || event.repeat || event.nativeEvent.isComposing || event.keyCode === 229) return
           event.preventDefault()
           void add()
         }}

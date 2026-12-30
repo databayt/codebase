@@ -13,6 +13,7 @@ import { PaymentForm, type PaymentInput } from "./payment-form"
 import { byDue, leftOf, statusOf, summarize, type Plan } from "./plan"
 import { PlanEditor, type ScheduleRow } from "./plan-editor"
 import { Statement } from "./statement"
+import { useKeepFocus } from "./use-keep-focus"
 
 /** Store `idempotencyKey` with the record: a repeat must answer as the first did. */
 type Keyed = { idempotencyKey: string; planId: string }
@@ -85,6 +86,7 @@ function PlanView({
   const [reminders, setReminders] = React.useState<Record<string, Reminder>>({})
   const sending = React.useRef(false)
   const reminding = React.useRef(new Set<string>())
+  useKeepFocus(busy || Object.values(reminders).some((reminder) => reminder.busy))
   const attempt = React.useRef<{ sig: string; key: string } | null>(null)
   const reminderKeys = React.useRef(new Map<string, string>())
 
@@ -134,7 +136,7 @@ function PlanView({
   }
 
   async function remind(instalmentId: string) {
-    if (!sendReminder || reminding.current.has(instalmentId)) return
+    if (!sendReminder || reminding.current.has(instalmentId) || reminders[instalmentId]?.sent) return
     reminding.current.add(instalmentId)
     const set = (state: Reminder) => setReminders((all) => ({ ...all, [instalmentId]: state }))
     set({ busy: true })
@@ -293,7 +295,7 @@ function PlanView({
                   </div>
                   {status === "overdue" && sendReminder && (
                     <div className="flex flex-wrap items-center gap-2">
-                      <Button type="button" variant="outline" className="h-11" disabled={reminder.busy || reminder.sent} onClick={() => remind(row.id)}>
+                      <Button type="button" variant="outline" className="h-11 aria-disabled:opacity-50" disabled={reminder.busy} aria-disabled={reminder.sent || undefined} onClick={() => remind(row.id)}>
                         <Bell aria-hidden />
                         {reminder.busy ? t.reminding : reminder.sent ? t.reminded : t.remind}
                       </Button>

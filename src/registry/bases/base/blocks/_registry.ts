@@ -4711,6 +4711,11 @@ export const blocks: Registry["items"] = [
         type: "registry:component",
         target: "components/inventory/index.ts",
       },
+      {
+        path: "blocks/inventory/components/inventory/use-keep-focus.ts",
+        type: "registry:hook",
+        target: "components/inventory/use-keep-focus.ts",
+      },
     ],
     categories: ["dashboard"],
     meta: {
@@ -4767,12 +4772,220 @@ export const blocks: Registry["items"] = [
         type: "registry:component",
         target: "components/payment-plan/index.ts",
       },
+      {
+        path: "blocks/payment-plan/components/payment-plan/use-keep-focus.ts",
+        type: "registry:hook",
+        target: "components/payment-plan/use-keep-focus.ts",
+      },
     ],
     categories: ["dashboard"],
     meta: {
       level: "block",
       mobile: "component",
       iframeHeight: "900px",
+    },
+  },
+  {
+    name: "messenger",
+    title: "Messenger",
+    description: "Person and group conversations: list, thread, replies, attachments, retry and read marks. Messages arrive through props. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/messenger/components/messenger/messenger.tsx",
+        type: "registry:component",
+        target: "components/messenger/messenger.tsx",
+      },
+      {
+        path: "blocks/messenger/components/messenger/conversation-list.tsx",
+        type: "registry:component",
+        target: "components/messenger/conversation-list.tsx",
+      },
+      {
+        path: "blocks/messenger/components/messenger/thread.tsx",
+        type: "registry:component",
+        target: "components/messenger/thread.tsx",
+      },
+      {
+        path: "blocks/messenger/components/messenger/composer.tsx",
+        type: "registry:component",
+        target: "components/messenger/composer.tsx",
+      },
+      {
+        path: "blocks/messenger/components/messenger/use-messenger.ts",
+        type: "registry:component",
+        target: "components/messenger/use-messenger.ts",
+      },
+      {
+        path: "blocks/messenger/components/messenger/use-thread-scroll.ts",
+        type: "registry:component",
+        target: "components/messenger/use-thread-scroll.ts",
+      },
+      {
+        path: "blocks/messenger/components/messenger/logic.ts",
+        type: "registry:component",
+        target: "components/messenger/logic.ts",
+      },
+      {
+        path: "blocks/messenger/components/messenger/types.ts",
+        type: "registry:component",
+        target: "components/messenger/types.ts",
+      },
+      {
+        path: "blocks/messenger/components/messenger/dictionary.ts",
+        type: "registry:component",
+        target: "components/messenger/dictionary.ts",
+      },
+      {
+        path: "blocks/messenger/components/messenger/index.ts",
+        type: "registry:component",
+        target: "components/messenger/index.ts",
+      },
+      {
+        path: "blocks/messenger/components/messenger/use-keep-focus.ts",
+        type: "registry:hook",
+        target: "components/messenger/use-keep-focus.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "700px",
+    },
+  },
+  {
+    name: "community-feed",
+    title: "Community Feed",
+    description: "Posts with pictures, comments one level deep, reactions, reports, pins, topics and paging. Moderator tools by permission. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "textarea"],
+    files: [
+      {
+        path: "blocks/community-feed/components/community-feed/community-feed.tsx",
+        type: "registry:component",
+        target: "components/community-feed/community-feed.tsx",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/post-card.tsx",
+        type: "registry:component",
+        target: "components/community-feed/post-card.tsx",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/comments.tsx",
+        type: "registry:component",
+        target: "components/community-feed/comments.tsx",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/composer.tsx",
+        type: "registry:component",
+        target: "components/community-feed/composer.tsx",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/parts.tsx",
+        type: "registry:component",
+        target: "components/community-feed/parts.tsx",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/use-feed.ts",
+        type: "registry:component",
+        target: "components/community-feed/use-feed.ts",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/logic.ts",
+        type: "registry:component",
+        target: "components/community-feed/logic.ts",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/types.ts",
+        type: "registry:component",
+        target: "components/community-feed/types.ts",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/dictionary.ts",
+        type: "registry:component",
+        target: "components/community-feed/dictionary.ts",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/index.ts",
+        type: "registry:component",
+        target: "components/community-feed/index.ts",
+      },
+      {
+        path: "blocks/community-feed/components/community-feed/use-keep-focus.ts",
+        type: "registry:hook",
+        target: "components/community-feed/use-keep-focus.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "800px",
+    },
+  },
+  {
+    name: "help-center",
+    title: "Help Center",
+    description: "Categories, search that folds Arabic spelling, articles with contents and feedback, and a contact form with suggestions. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/help-center/components/help-center/help-center.tsx",
+        type: "registry:component",
+        target: "components/help-center/help-center.tsx",
+      },
+      {
+        path: "blocks/help-center/components/help-center/article-view.tsx",
+        type: "registry:component",
+        target: "components/help-center/article-view.tsx",
+      },
+      {
+        path: "blocks/help-center/components/help-center/article-list.tsx",
+        type: "registry:component",
+        target: "components/help-center/article-list.tsx",
+      },
+      {
+        path: "blocks/help-center/components/help-center/contact-form.tsx",
+        type: "registry:component",
+        target: "components/help-center/contact-form.tsx",
+      },
+      {
+        path: "blocks/help-center/components/help-center/logic.ts",
+        type: "registry:component",
+        target: "components/help-center/logic.ts",
+      },
+      {
+        path: "blocks/help-center/components/help-center/types.ts",
+        type: "registry:component",
+        target: "components/help-center/types.ts",
+      },
+      {
+        path: "blocks/help-center/components/help-center/dictionary.ts",
+        type: "registry:component",
+        target: "components/help-center/dictionary.ts",
+      },
+      {
+        path: "blocks/help-center/components/help-center/index.ts",
+        type: "registry:component",
+        target: "components/help-center/index.ts",
+      },
+      {
+        path: "blocks/help-center/components/help-center/use-keep-focus.ts",
+        type: "registry:hook",
+        target: "components/help-center/use-keep-focus.ts",
+      },
+    ],
+    categories: ["marketing"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "720px",
     },
   },
 ]

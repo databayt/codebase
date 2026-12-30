@@ -1,0 +1,128 @@
+---
+title: Help Center
+description: Articles to browse and search, and a contact form that offers answers before anyone has to write.
+component: true
+---
+
+<ComponentPreview name="help-center-demo" />
+
+The preview fakes the server with a short delay.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/help-center
+pnpm codebase adopt help-center --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update help-center` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/help-center/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/help-center/components/help-center/help-center.tsx" title="components/help-center/help-center.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/help-center/components/help-center/article-view.tsx" title="components/help-center/article-view.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/help-center/components/help-center/article-list.tsx" title="components/help-center/article-list.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/help-center/components/help-center/contact-form.tsx" title="components/help-center/contact-form.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/help-center/components/help-center/logic.ts" title="components/help-center/logic.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/help-center/components/help-center/types.ts" title="components/help-center/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/help-center/components/help-center/dictionary.ts" title="components/help-center/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/help-center/components/help-center/index.ts" title="components/help-center/index.ts" />
+
+<Step>Install the shadcn `button`, `input`, `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+<HelpCenter
+  categories={categories}
+  articles={articles}
+  articleId={slug ?? null}
+  onArticleChange={(id) => router.push(id ? `/help/${id}` : "/help")}
+  topics={[{ id: "order", label: "An order" }]}
+  sendFeedback={saveFeedback}
+  sendContact={openTicket}
+/>
+```
+
+Both calls answer `{ ok: true }` or `{ ok: false, error? }`, and a throw counts as a failure.
+Leave a call out to hide the feedback question or the contact form.
+
+## Writing an article
+
+The body is a list of nodes. There is no HTML and no Markdown.
+
+```ts
+body: [
+  { type: "paragraph", text: "…" },
+  { type: "heading", text: "…" },
+  { type: "steps", items: ["…", "…"] },
+  { type: "list", items: ["…"] },
+  { type: "note", text: "…" },
+  { type: "image", src: "/help/screen.png", alt: "…", caption: "…" },
+  { type: "link", href: "/settings", label: "…" },
+]
+```
+
+Two or more headings make a contents list. A link may be `http`, `https`, `mailto` or a path
+on your site. Anything else is shown as plain text.
+
+## Search
+
+Search reads the title, the summary and the keywords, not the body. Every word must match
+somewhere; a title match ranks first. Arabic is folded: short vowels and the stretch mark are
+ignored, and hamza forms, final ya and ta marbuta match their plain letters. A leading
+«ال» is ignored in the query. `searchArticles` and `suggestArticles` are exported.
+
+## Behaviour
+
+- A "No" answer offers an optional reason before anything is sent.
+- The contact form keeps what was typed while the reader opens a suggested article.
+- A retry of the same message sends the same `key`. Create one ticket per key.
+- A controlled `articleId` that matches nothing shows a short notice.
+
+## The server must check
+
+The topic, the length of the message, the email address, one ticket per `key`, and rate
+limits on both calls. An anonymous contact form attracts spam.
+
+## API Reference
+
+| Prop | Type | |
+| --- | --- | --- |
+| `categories` | `Category[]` | `id`, `title`, `description?` |
+| `articles` | `Article[]` | |
+| `articleId`, `onArticleChange` | | control the open article |
+| `sendFeedback` | `({ articleId, helpful, reason? }) => Promise<Result>` | |
+| `sendContact` | `({ key, topic, message, email? }) => Promise<Result>` | |
+| `topics` | `{ id, label }[]` | needed by the contact form |
+| `lang`, `strings`, `className` | | |
+
+## Limits
+
+- All articles are passed in and searched in the browser. For many hundreds, search on your
+  server.
+- Only the article is controllable; the open category and the contact form are not.
+- With no `articleId` from the server, the first render is the home view.
+- No attachments, rich inline text, or reply thread for a message.
+- What was typed in the form is lost when the component unmounts.
