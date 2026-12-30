@@ -208,6 +208,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "github-button-demo",
       "filePath": "src/examples/base/github-button-demo.tsx"
     },
+    "gradebook-demo": {
+      "name": "gradebook-demo",
+      "filePath": "src/examples/base/gradebook-demo.tsx"
+    },
     "gradient-animation-demo": {
       "name": "gradient-animation-demo",
       "filePath": "src/examples/base/gradient-animation-demo.tsx"
@@ -351,6 +355,14 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "prompt-input-demo": {
       "name": "prompt-input-demo",
       "filePath": "src/examples/base/prompt-input-demo.tsx"
+    },
+    "quiz-builder-demo": {
+      "name": "quiz-builder-demo",
+      "filePath": "src/examples/base/quiz-builder-demo.tsx"
+    },
+    "quiz-demo": {
+      "name": "quiz-demo",
+      "filePath": "src/examples/base/quiz-demo.tsx"
     },
     "reasoning-demo": {
       "name": "reasoning-demo",

@@ -1,0 +1,142 @@
+---
+title: Quiz
+description: Taking a quiz, one question at a time or all on a page, with autosave, a server deadline and a result view.
+component: true
+---
+
+<ComponentPreview name="quiz-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+- Five kinds of question: one choice, several choices, true or false, short text and number.
+- A map of all questions shows which are answered and which are flagged.
+- Answers save by themselves. The page says whether they are saved.
+- An answer that could not be sent stays and is sent again.
+- Sending asks first and names the questions with no answer.
+- With a deadline, editing stops at the end, the answers are sent once, and a failure is retried.
+
+The questions have no field for a correct answer. Right, wrong and explanations
+arrive only in the answer to `onSubmit`.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/quiz
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input
+```
+
+<Step>Copy the seven files of `components/quiz` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Quiz } from "@/components/quiz"
+
+export function Attempt({ quiz, saved, endsAt, serverNow }) {
+  return (
+    <Quiz
+      quiz={quiz}
+      answers={saved}
+      endsAt={endsAt}
+      serverNow={serverNow}
+      onSave={saveAnswers}
+      onSubmit={submitAttempt}
+    />
+  )
+}
+```
+
+`onSave` gets `{ quizId, answers }` with only what changed. `null` means the
+answer was cleared. It returns `{ ok: true }` or `{ ok: false, error? }`.
+
+`onSubmit` gets `{ quizId, answers, idempotencyKey, reason }` with every answer.
+It returns `{ ok: true, result }` or `{ ok: false, error? }`. A throw counts as
+a failure. `reason` is `"manual"` or `"time"`.
+
+`result` is `{ score, maxScore, questions }`. Each entry of `questions` is
+`{ status, points?, explanation? }`, with `status` one of `right`, `wrong` or
+`waiting`.
+
+An answer is a choice id, a list of choice ids, `true` or `false`, or a string.
+A number arrives as plain digits with a dot, such as `"12.5"`.
+
+## The deadline
+
+Send two instants from the server: `endsAt`, and `serverNow`, its clock at the
+moment it answered. Only the gap between them is used, so a wrong clock on the
+device changes nothing, as long as it is not set again during the attempt. Never cache `serverNow`: an old one gives extra time.
+
+## What the server must do
+
+- Check that the caller may take this quiz, and take it now.
+- Never put correct answers or explanations in `quiz`.
+- Enforce the deadline itself, with a few seconds of grace for the network.
+- If the final send arrives late, mark what was saved before the deadline. Do
+  not throw the attempt away.
+- Check every answer: the question and choice ids, the types and the lengths.
+- Mark on the server. Store `idempotencyKey`; a repeat returns the first result.
+- Refuse saves and sends for an attempt that is already in.
+
+## API Reference
+
+### `<Quiz />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `quiz` | `QuizData` | | title, instructions, questions |
+| `answers` | `QuizAnswers` | none | saved earlier |
+| `endsAt` | `string \| null` | none | when the attempt closes |
+| `serverNow` | `string` | | needed with `endsAt` |
+| `result` | `QuizResult` | | shows an attempt that is already in |
+| `layout` | `"one" \| "all"` | `"one"` | |
+| `onSave` | `(request) => Promise<QuizSaveResult>` | | |
+| `onSubmit` | `(request) => Promise<QuizSubmitResult>` | | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<QuizStrings>` | | per-key overrides |
+| `className` | `string` | | extra classes |
+
+A new `quiz.id` starts a new attempt. Give two attempts at one quiz their own
+`key`. New `answers` from your app replace what is on screen, except answers not
+yet saved, and except values this block sent itself: those may come from an older save.
+
+## Limits
+
+- Answers not yet saved are held in memory only. Closing or reloading the page
+  loses them; the browser asks first.
+- If the device clock is moved forward during the attempt, the time ends early by as much.
+  The other clock a browser offers can stop while a device sleeps.
+- After a failed send the answers can still be edited. If that first send did arrive,
+  your server keeps the first answers.
+- Flags are not saved.
+- Time added after the end has passed needs a reload.
+- No images, formulas, shuffling, pause, essay or file answers.
+- No watching for tab changes or copying. A browser cannot stop either.
+- The result view shows the person's answer, not the right one. Put it in the
+  explanation if you want it shown.

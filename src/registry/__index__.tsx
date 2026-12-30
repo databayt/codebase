@@ -6373,6 +6373,166 @@ export const Index: Record<string, Record<string, any>> = {
         "mobile": "component",
         "iframeHeight": "700px"
       }
+    },
+    "quiz": {
+      "name": "quiz",
+      "title": "Quiz",
+      "description": "Take a quiz: five question kinds, question map and flags, autosave, a server deadline, safe retries and results. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/quiz/components/quiz/quiz.tsx",
+          "type": "registry:component",
+          "target": "components/quiz/quiz.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz/components/quiz/quiz-question.tsx",
+          "type": "registry:component",
+          "target": "components/quiz/quiz-question.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz/components/quiz/quiz-results.tsx",
+          "type": "registry:component",
+          "target": "components/quiz/quiz-results.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz/components/quiz/use-attempt.ts",
+          "type": "registry:component",
+          "target": "components/quiz/use-attempt.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz/components/quiz/types.ts",
+          "type": "registry:component",
+          "target": "components/quiz/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz/components/quiz/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/quiz/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz/components/quiz/index.ts",
+          "type": "registry:component",
+          "target": "components/quiz/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "760px"
+      }
+    },
+    "quiz-builder": {
+      "name": "quiz-builder",
+      "title": "Quiz Builder",
+      "description": "Write a quiz: five question kinds, reorder by keyboard, preview, draft and validated publish with safe retries. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/quiz-builder.tsx",
+          "type": "registry:component",
+          "target": "components/quiz-builder/quiz-builder.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/question-editor.tsx",
+          "type": "registry:component",
+          "target": "components/quiz-builder/question-editor.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/quiz-preview.tsx",
+          "type": "registry:component",
+          "target": "components/quiz-builder/quiz-preview.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/model.ts",
+          "type": "registry:component",
+          "target": "components/quiz-builder/model.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/quiz-builder/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/index.ts",
+          "type": "registry:component",
+          "target": "components/quiz-builder/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "760px"
+      }
+    },
+    "gradebook": {
+      "name": "gradebook",
+      "title": "Gradebook",
+      "description": "People by assessments: spreadsheet keys, paste with a check, per-cell saving, absent and excused, weighted averages. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/gradebook/components/gradebook/gradebook.tsx",
+          "type": "registry:component",
+          "target": "components/gradebook/gradebook.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/gradebook/components/gradebook/mark-input.tsx",
+          "type": "registry:component",
+          "target": "components/gradebook/mark-input.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/gradebook/components/gradebook/use-marks.ts",
+          "type": "registry:component",
+          "target": "components/gradebook/use-marks.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/gradebook/components/gradebook/average.ts",
+          "type": "registry:component",
+          "target": "components/gradebook/average.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/gradebook/components/gradebook/marks.ts",
+          "type": "registry:component",
+          "target": "components/gradebook/marks.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/gradebook/components/gradebook/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/gradebook/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/gradebook/components/gradebook/index.ts",
+          "type": "registry:component",
+          "target": "components/gradebook/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "700px"
+      }
     }
   }
 }

@@ -1660,4 +1660,28 @@ export const Components: Record<string, any> = {
       ) || "task-list"
     return { default: mod.default || mod[exportName] }
   }),
+  "quiz": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/quiz/components/quiz/quiz")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "quiz"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "quiz-builder": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/quiz-builder/components/quiz-builder/quiz-builder")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "quiz-builder"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "gradebook": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/gradebook/components/gradebook/gradebook")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "gradebook"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

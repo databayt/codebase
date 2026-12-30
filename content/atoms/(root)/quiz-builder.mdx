@@ -1,0 +1,148 @@
+---
+title: Quiz Builder
+description: Write a quiz with five kinds of question, save it as a draft and publish it once it is complete.
+component: true
+---
+
+<ComponentPreview name="quiz-builder-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+- One choice, several choices, true or false, short text and number.
+- Add, duplicate, delete with a question first, and reorder with the arrow
+  buttons or Alt and the arrow keys.
+- Points and an explanation for each question, and an optional time limit.
+- A draft saves in any state. Publishing lists what is incomplete, question by
+  question.
+- A preview shows the quiz without the right answers.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/quiz-builder
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input textarea
+```
+
+<Step>Copy the six files of `components/quiz-builder` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { QuizBuilder } from "@/components/quiz-builder"
+
+const empty = {
+  status: "draft",
+  title: "",
+  instructions: "",
+  timeLimitMinutes: null,
+  questions: [],
+}
+
+export function NewQuiz() {
+  return <QuizBuilder quiz={empty} onSave={saveQuiz} />
+}
+```
+
+`onSave` gets `{ quiz, intent, idempotencyKey }`, with `intent` `"draft"` or
+`"publish"`. It returns `{ ok: true, id }` or `{ ok: false, error? }`. A throw
+counts as a failure.
+
+When the `quiz` you pass changes, it replaces what is on screen. A refresh that
+only brings back what was just saved keeps newer typing. Keep question and
+choice ids stable.
+
+## Using it with Quiz
+
+The two blocks install on their own and share field names. Map one to the other
+on the server, and leave out everything that gives the answer away.
+
+```ts
+// Server only. Never send a QuizDraft to the person taking the quiz.
+function forTaking(quiz: QuizDraft) {
+  return {
+    id: quiz.id!,
+    title: quiz.title,
+    instructions: quiz.instructions,
+    questions: quiz.questions.map((question) => {
+      const { id, prompt, points } = question
+      if (question.type === "single" || question.type === "multiple") {
+        const choices = question.choices.map(({ id, text }) => ({ id, text }))
+        return { id, type: question.type, prompt, points, choices }
+      }
+      return { id, type: question.type, prompt, points }
+    }),
+  }
+}
+
+// When the person starts:
+const endsAt =
+  quiz.timeLimitMinutes &&
+  new Date(startedAt.getTime() + quiz.timeLimitMinutes * 60_000).toISOString()
+```
+
+Build each question field by field, as above. Spreading the draft question would
+send `correctChoiceIds`, `correct`, `acceptedAnswers`, `correctNumber` and
+`explanation` to the browser.
+
+To mark, compare `correctChoiceIds` as a set, `correct` as a boolean,
+`acceptedAnswers` after trimming and your own case rule, and `correctNumber` as
+a decimal. A short text that matches nothing is a good case for `waiting`.
+
+## What the server must do
+
+- Check that the caller may edit and publish this quiz.
+- Check every field, length and count again, and repeat the publish rules.
+- Store `idempotencyKey`; a repeat returns the first record. Edited content sends
+  a new key, so if a first save got no answer, look for the draft before making
+  another.
+- Decide what may change once people have started taking a quiz.
+
+## API Reference
+
+### `<QuizBuilder />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `quiz` | `QuizDraft` | | what to edit |
+| `onSave` | `(request) => Promise<BuilderSaveResult>` | | draft and publish |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<BuilderStrings>` | | per-key overrides |
+| `className` | `string` | | extra classes |
+
+`validate(toForm(quiz))` returns the same list of problems the block shows.
+
+## Limits
+
+- No question bank, import, images, formulas, sections or drag and drop.
+- No essay, matching or ordering questions.
+- Choices cannot be reordered.
+- Points are whole numbers. No partial marks or negative marks.
+- A published quiz has no way back to draft in the block.
+- It does not save by itself, and it does not warn before leaving the page.

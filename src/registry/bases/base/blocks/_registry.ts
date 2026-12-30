@@ -4276,4 +4276,152 @@ export const blocks: Registry["items"] = [
       iframeHeight: "700px",
     },
   },
+  {
+    name: "quiz",
+    title: "Quiz",
+    description: "Take a quiz: five question kinds, question map and flags, autosave, a server deadline, safe retries and results. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input"],
+    files: [
+      {
+        path: "blocks/quiz/components/quiz/quiz.tsx",
+        type: "registry:component",
+        target: "components/quiz/quiz.tsx",
+      },
+      {
+        path: "blocks/quiz/components/quiz/quiz-question.tsx",
+        type: "registry:component",
+        target: "components/quiz/quiz-question.tsx",
+      },
+      {
+        path: "blocks/quiz/components/quiz/quiz-results.tsx",
+        type: "registry:component",
+        target: "components/quiz/quiz-results.tsx",
+      },
+      {
+        path: "blocks/quiz/components/quiz/use-attempt.ts",
+        type: "registry:component",
+        target: "components/quiz/use-attempt.ts",
+      },
+      {
+        path: "blocks/quiz/components/quiz/types.ts",
+        type: "registry:component",
+        target: "components/quiz/types.ts",
+      },
+      {
+        path: "blocks/quiz/components/quiz/dictionary.ts",
+        type: "registry:component",
+        target: "components/quiz/dictionary.ts",
+      },
+      {
+        path: "blocks/quiz/components/quiz/index.ts",
+        type: "registry:component",
+        target: "components/quiz/index.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "760px",
+    },
+  },
+  {
+    name: "quiz-builder",
+    title: "Quiz Builder",
+    description: "Write a quiz: five question kinds, reorder by keyboard, preview, draft and validated publish with safe retries. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/quiz-builder/components/quiz-builder/quiz-builder.tsx",
+        type: "registry:component",
+        target: "components/quiz-builder/quiz-builder.tsx",
+      },
+      {
+        path: "blocks/quiz-builder/components/quiz-builder/question-editor.tsx",
+        type: "registry:component",
+        target: "components/quiz-builder/question-editor.tsx",
+      },
+      {
+        path: "blocks/quiz-builder/components/quiz-builder/quiz-preview.tsx",
+        type: "registry:component",
+        target: "components/quiz-builder/quiz-preview.tsx",
+      },
+      {
+        path: "blocks/quiz-builder/components/quiz-builder/model.ts",
+        type: "registry:component",
+        target: "components/quiz-builder/model.ts",
+      },
+      {
+        path: "blocks/quiz-builder/components/quiz-builder/dictionary.ts",
+        type: "registry:component",
+        target: "components/quiz-builder/dictionary.ts",
+      },
+      {
+        path: "blocks/quiz-builder/components/quiz-builder/index.ts",
+        type: "registry:component",
+        target: "components/quiz-builder/index.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "760px",
+    },
+  },
+  {
+    name: "gradebook",
+    title: "Gradebook",
+    description: "People by assessments: spreadsheet keys, paste with a check, per-cell saving, absent and excused, weighted averages. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "blocks/gradebook/components/gradebook/gradebook.tsx",
+        type: "registry:component",
+        target: "components/gradebook/gradebook.tsx",
+      },
+      {
+        path: "blocks/gradebook/components/gradebook/mark-input.tsx",
+        type: "registry:component",
+        target: "components/gradebook/mark-input.tsx",
+      },
+      {
+        path: "blocks/gradebook/components/gradebook/use-marks.ts",
+        type: "registry:component",
+        target: "components/gradebook/use-marks.ts",
+      },
+      {
+        path: "blocks/gradebook/components/gradebook/average.ts",
+        type: "registry:component",
+        target: "components/gradebook/average.ts",
+      },
+      {
+        path: "blocks/gradebook/components/gradebook/marks.ts",
+        type: "registry:component",
+        target: "components/gradebook/marks.ts",
+      },
+      {
+        path: "blocks/gradebook/components/gradebook/dictionary.ts",
+        type: "registry:component",
+        target: "components/gradebook/dictionary.ts",
+      },
+      {
+        path: "blocks/gradebook/components/gradebook/index.ts",
+        type: "registry:component",
+        target: "components/gradebook/index.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "700px",
+    },
+  },
 ]

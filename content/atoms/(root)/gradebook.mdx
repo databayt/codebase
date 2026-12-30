@@ -1,0 +1,128 @@
+---
+title: Gradebook
+description: A grid of people by assessments with spreadsheet keys, paste with a check, per-cell saving and weighted averages.
+component: true
+---
+
+<ComponentPreview name="gradebook-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+- The name column and the headers stay in view while the grid scrolls.
+- Typing replaces a mark. Enter goes down, Shift and Enter go up, Tab goes on,
+  arrows move, and Escape restores the mark.
+- While you type, left and right move inside the text.
+- Absent and excused are their own values, not zero.
+- Each cell saves by itself, one write at a time, and shows its state.
+- A refused mark goes back and says why.
+- Paste a column or a block from a spreadsheet, check it, then apply it.
+- On a narrow screen it shows one assessment at a time as a list.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/gradebook
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn component it uses.</Step>
+
+```bash
+npx shadcn@latest add button
+```
+
+<Step>Copy the seven files of `components/gradebook` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+Marks are whole hundredths: 1750 is 17.5.
+
+```tsx
+import { Gradebook } from "@/components/gradebook"
+
+export function Marks({ people, assessments, marks }) {
+  return (
+    <Gradebook
+      people={people}
+      assessments={assessments}
+      marks={marks}
+      onSave={saveMark}
+    />
+  )
+}
+```
+
+`marks` is a list of `{ personId, assessmentId, mark }`. A mark is
+`{ kind: "score", score }`, `{ kind: "absent" }` or `{ kind: "excused" }`. A cell
+with no entry is not marked.
+
+`onSave` gets `{ personId, assessmentId, mark }`, where `mark` is `null` to clear
+it. It returns `{ ok: true }` or `{ ok: false, error? }`. A throw counts as a
+failure. `error` is shown as it is. A request sets one value, so a repeat is
+harmless.
+
+New `marks` from your app replace what is on screen.
+
+## Averages
+
+- Absent counts as zero.
+- Excused and unmarked are left out, with their weight.
+- A person's average is weighted, shown as a percent.
+- An assessment's average is the mean mark.
+- Both round half up to two decimals, once. With nothing to count they show a
+  dash.
+
+`personAverage` and `assessmentAverage` are exported. Use them on your server so
+both sides agree.
+
+## What the server must do
+
+- Check that the caller may mark this person in this assessment.
+- Check the mark: a whole number from 0 to the assessment's maximum, or one of
+  the two other kinds.
+- Refuse changes to results that are closed, and say why in `error`.
+- Keep your own history if marks must be traceable.
+
+## API Reference
+
+### `<Gradebook />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `people` | `Person[]` | | rows: `id`, `name` |
+| `assessments` | `Assessment[]` | | columns: `id`, `title`, `max`, `weight` |
+| `marks` | `MarkEntry[]` | | saved marks |
+| `onSave` | `(request) => Promise<MarkResult>` | | one cell |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<GradebookStrings>` | | per-key overrides |
+| `className` | `string` | | extra classes |
+
+## Limits
+
+- No sorting, filtering, adding columns, export, letter grades or comments.
+- Rows are not virtualized. A few thousand cells is the sensible size.
+- If two people edit the same cell, the last write wins. There is no live update.
+- There is no undo after a save. Type the old mark again.
+- A pasted blank cell leaves the mark as it is.
+- Marks not yet sent are lost if the page closes; the browser asks first.

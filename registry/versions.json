@@ -747,6 +747,20 @@
     },
     "updatedAt": "2026-12-11T15:47:28.688Z"
   },
+  "gradebook": {
+    "version": "1.0.0",
+    "hash": "0a3632bcbda24f26b0c069d36a6780913605690e86d1bf5873b42977f627f7c2",
+    "files": {
+      "src/registry/bases/base/blocks/gradebook/components/gradebook/gradebook.tsx": "cce401d49f87e1987eccce685470d3b14a0bcc9d0fbe14de4f5200408a12e322",
+      "src/registry/bases/base/blocks/gradebook/components/gradebook/mark-input.tsx": "d140277fe9e868dd72c7c0747f89cf5538d0fde864018698b205f2c960e65a2f",
+      "src/registry/bases/base/blocks/gradebook/components/gradebook/use-marks.ts": "981358f975217b3864939f9b5c43befdb0bbdf7ed41bf65e527222f648d583e3",
+      "src/registry/bases/base/blocks/gradebook/components/gradebook/average.ts": "976ce0e1577c902f5b91cc9f3ecaba80842263d31a66d35f54eea693e72baf79",
+      "src/registry/bases/base/blocks/gradebook/components/gradebook/marks.ts": "84079563f58d8c385b1539d479667be10e55b540f4ef4dc41faea2281d32d62b",
+      "src/registry/bases/base/blocks/gradebook/components/gradebook/dictionary.ts": "a3ab2aad2eb895f84f039b73f56ebb3c20647c68f2428a382c5d0146e1699825",
+      "src/registry/bases/base/blocks/gradebook/components/gradebook/index.ts": "8515f46841fbf766f6184171b75def212d669e13b01305e23e58278ba4898586"
+    },
+    "updatedAt": "2026-12-30T19:16:22.589Z"
+  },
   "gradient-animation": {
     "version": "1.0.0",
     "hash": "bc357e6d6e93fe014f3197facfee6de5fd8e891cf23efbc5a4ffbc3d6f03bc62",
@@ -1434,6 +1448,33 @@
       "src/components/atom/prompt-input.tsx": "66a92ec7fe3a6851b2bb310ad2b8fa2edf1e8f06bd266fe98224bcb1caf5722f"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "quiz": {
+    "version": "1.0.0",
+    "hash": "54337122b3f7b71ba32c6793214bec1298f1da2d07540d43b0aee11c1a96169b",
+    "files": {
+      "src/registry/bases/base/blocks/quiz/components/quiz/quiz.tsx": "04a8ed04354d345711b1cb7069d3924bbd3dbb5317d5b919f16e7bdf2bcabf85",
+      "src/registry/bases/base/blocks/quiz/components/quiz/quiz-question.tsx": "bf466c93edd55aafdc3aa269325af7f7c2531ed2d441dcafa273855998f568df",
+      "src/registry/bases/base/blocks/quiz/components/quiz/quiz-results.tsx": "5106c48a249bdbd8616198c554780caa6b0b069d5cd9c1a2be6ed90986dcdba1",
+      "src/registry/bases/base/blocks/quiz/components/quiz/use-attempt.ts": "42609908f186b42469ddc775296754b83746ba5b12d45f4f6acb5b86a303a2e0",
+      "src/registry/bases/base/blocks/quiz/components/quiz/types.ts": "dc954bcfdac33e5caf5298db1b49c80c557d78d0d1495f0eeca92d3a74d1984a",
+      "src/registry/bases/base/blocks/quiz/components/quiz/dictionary.ts": "80123cae71000e0c72750170d411a9dd83e8aaafdfafc8f4f9dc9905f6ae78d7",
+      "src/registry/bases/base/blocks/quiz/components/quiz/index.ts": "cb493eab620bc8d704b55507db4fbb2c21231d5a9c958db61953b758dace71f6"
+    },
+    "updatedAt": "2026-12-30T19:16:22.589Z"
+  },
+  "quiz-builder": {
+    "version": "1.0.0",
+    "hash": "40a500fa6f16863313a8852b61efeac5c266faf0ba5ba5927de678b1e8e10f6e",
+    "files": {
+      "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/quiz-builder.tsx": "053db854465720bccfb0849ccd1c34eb1e229ae3198c09732297f22563648954",
+      "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/question-editor.tsx": "f43506b074b3a9cb4fb587e62ec6cfcba27e9696963a0e697d59453e2c553fe7",
+      "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/quiz-preview.tsx": "edfeb3eaed96529b7b600ee0c82e2db6f2777a222398cff5fdbe28e3090ceec1",
+      "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/model.ts": "9c8034a561c4320a1fbc2fb2b83ef5f83fb99765d7aa52d0340a924a626fa396",
+      "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/dictionary.ts": "1c9aa3246c185202d4fb8c94a2e1ff1f201df36db8e9eb94c59753463d179bcb",
+      "src/registry/bases/base/blocks/quiz-builder/components/quiz-builder/index.ts": "ef0867437dc9763f1165299a8a6c442a721619b9c4259bcafcc0b0d6710cd6d0"
+    },
+    "updatedAt": "2026-12-30T19:16:22.589Z"
   },
   "reasoning": {
     "version": "1.0.0",
