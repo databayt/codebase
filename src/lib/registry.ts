@@ -6,6 +6,7 @@ import { getComponent as getExamplesComponent } from "@/examples/__components__"
 import { ExamplesIndex } from "@/examples/__index__"
 import { registryItemSchema, type RegistryItem } from "shadcn/schema"
 
+import { isBlock } from "@/lib/registry-level"
 import { getComponent as getStylesComponent } from "@/registry/__components__"
 import { Index as StylesIndex } from "@/registry/__index__"
 
@@ -53,7 +54,10 @@ export async function getDemoItem(name: string, styleName: string = DEFAULT_STYL
 // tracing the whole project into the standalone server.
 
 export function getRegistryComponent(name: string, styleName: string = DEFAULT_STYLE) {
-  return getDemoComponent(name, styleName) ?? getStylesComponent(styleName, name)
+  // A block needs props and server calls, so its preview is its docs demo.
+  const item = StylesIndex[styleName]?.[name]
+  const demo = item && isBlock(item) ? `${name}-demo` : name
+  return getDemoComponent(demo, styleName) ?? getStylesComponent(styleName, name)
 }
 
 export async function getRegistryItems(

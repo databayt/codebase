@@ -111,6 +111,11 @@
       "target": "lib/report-client/report.config.ts"
     }
   ],
+  "meta": {
+    "level": "block",
+    "mobile": "component",
+    "iframeHeight": "480px"
+  },
   "categories": [
     "feedback",
     "form"

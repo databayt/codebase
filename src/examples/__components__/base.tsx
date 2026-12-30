@@ -324,6 +324,14 @@ export const Components: Record<string, any> = {
       ) || "form-field-demo"
     return { default: mod.default || mod[exportName] }
   }),
+  "form-wizard-demo": React.lazy(async () => {
+    const mod = await import("@/examples/base/form-wizard-demo")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "form-wizard-demo"
+    return { default: mod.default || mod[exportName] }
+  }),
   "github-button-demo": React.lazy(async () => {
     const mod = await import("@/examples/base/github-button-demo")
     const exportName =

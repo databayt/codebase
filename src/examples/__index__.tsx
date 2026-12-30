@@ -164,6 +164,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "form-field-demo",
       "filePath": "src/examples/base/form-field-demo.tsx"
     },
+    "form-wizard-demo": {
+      "name": "form-wizard-demo",
+      "filePath": "src/examples/base/form-wizard-demo.tsx"
+    },
     "github-button-demo": {
       "name": "github-button-demo",
       "filePath": "src/examples/base/github-button-demo.tsx"

@@ -1,0 +1,154 @@
+---
+title: Form Wizard
+description: A multi-step form that never makes people wait. The next step opens at once while the last one saves behind it, and a failed save brings its step back.
+component: true
+---
+
+<ComponentPreview name="form-wizard-demo" />
+
+The preview fakes the server with a short delay.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/form-wizard
+pnpm codebase adopt form-wizard --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update form-wizard` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/form-wizard/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/form-wizard/components/form-wizard/form-wizard.tsx" title="components/form-wizard/form-wizard.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/form-wizard/components/form-wizard/use-form-wizard.ts" title="components/form-wizard/use-form-wizard.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/form-wizard/components/form-wizard/draft.ts" title="components/form-wizard/draft.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/form-wizard/components/form-wizard/dictionary.ts" title="components/form-wizard/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/form-wizard/components/form-wizard/index.ts" title="components/form-wizard/index.ts" />
+
+<Step>Install the shadcn `button`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You write the fields and the two server calls. The block does the rest.
+
+```tsx
+"use client"
+
+import { z } from "zod"
+
+import { FormWizard, localDraft, type WizardStep } from "@/components/form-wizard"
+import { createWorkshop, saveWorkshopStep } from "./actions"
+
+type Workshop = { title: string; notes: string }
+
+const steps: WizardStep<Workshop>[] = [
+  {
+    id: "about",
+    title: "About",
+    schema: z.object({ title: z.string().min(3, "Enter at least 3 letters.") }),
+    render: ({ values, errors, set }) => (
+      <label>
+        Title
+        <input
+          value={values.title}
+          onChange={(event) => set("title", event.target.value)}
+          aria-invalid={Boolean(errors.title)}
+        />
+        {errors.title}
+      </label>
+    ),
+  },
+  {
+    id: "extra",
+    title: "Extra",
+    optional: true,
+    render: ({ values, set }) => (
+      <textarea value={values.notes} onChange={(event) => set("notes", event.target.value)} />
+    ),
+  },
+]
+
+const draft = localDraft<Workshop>("new-workshop")
+
+export function NewWorkshop() {
+  return (
+    <FormWizard
+      steps={steps}
+      initialValues={{ title: "", notes: "" }}
+      onSaveStep={saveWorkshopStep}
+      onComplete={createWorkshop}
+      draft={draft}
+    />
+  )
+}
+```
+
+Both calls answer `{ ok: true }` or `{ ok: false, error }`. The `error` is shown to the
+user, so send a sentence, not a code. Check the values again on the server: the schema
+here runs in the browser only.
+
+Set `aria-invalid` on a field with an error. The wizard moves focus to the first one.
+
+## Behaviour
+
+- **Next is instant.** The step is checked, the next one opens, and the save runs behind it.
+- **Saves run one at a time**, in the order the user made them.
+- **A failed save brings its step back**, with the message and everything typed.
+- **Finish** checks every step again, waits for every save, then calls `onComplete` once.
+- **An optional step can be skipped.** It is then neither checked nor saved, and its id is
+  passed to `onComplete` as `skipped`. Its values may still hold what the user typed.
+- **Closing the tab during a save** asks for confirmation first.
+
+## Drafts
+
+`localDraft(key)` keeps the draft in this browser, where anyone using it can read it.
+Don't use it for passwords, card numbers or health data. To keep drafts on your server,
+pass your own `{ load, save, clear }`. The form stays locked until `load` answers.
+
+## API Reference
+
+### `<FormWizard />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `steps` | `WizardStep[]` | | at least one |
+| `initialValues` | `T` | | one object for the whole form |
+| `onSaveStep` | `(stepId, values) => Promise<WizardResult>` | | leave out to save only at the end |
+| `onComplete` | `(values, { skipped }) => Promise<WizardResult>` | | |
+| `draft` | `WizardDraftStore` | | `localDraft(key)` or your own |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<FormWizardStrings>` | | per-key overrides |
+| `done` | `ReactNode` | "All done" panel | shown after `onComplete` succeeds |
+
+### `WizardStep`
+
+| Field | Type | |
+| --- | --- | --- |
+| `id` | `string` | passed to `onSaveStep` |
+| `title`, `description` | `string` | |
+| `optional` | `boolean` | adds a Skip button |
+| `schema` | anything with zod's `safeParse` | errors are keyed by path: `address.city` |
+| `render` | `({ values, errors, set }) => ReactNode` | |
+
+`useFormWizard(options)` is the same logic without the markup, for your own layout.

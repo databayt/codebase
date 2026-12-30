@@ -527,14 +527,6 @@
     ]
   },
   {
-    "name": "report-issue",
-    "description": "Thin client for the databayt report service: dialog with screenshot, voice note and console context, server-side proxy, mobile route, My reports.",
-    "categories": [
-      "feedback",
-      "form"
-    ]
-  },
-  {
     "name": "hero-09",
     "description": "Centered full-height hero: a pill link, large headline, lead paragraph and two calls to action.",
     "categories": [

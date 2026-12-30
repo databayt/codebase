@@ -562,6 +562,18 @@
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
+  "form-wizard": {
+    "version": "1.0.0",
+    "hash": "face42be225363df0b04c81ee9bc4651d6d6c8261be3a8cf74a736308efda23d",
+    "files": {
+      "src/registry/bases/base/blocks/form-wizard/components/form-wizard/form-wizard.tsx": "9fd2650d96986926fae3e229b3ca8c79c9a4e9c595b33e96777c0dce134e63ae",
+      "src/registry/bases/base/blocks/form-wizard/components/form-wizard/use-form-wizard.ts": "033832fa67dd29749ef9e578245fbe4377981c222e99b01dae772e0b4aa5c929",
+      "src/registry/bases/base/blocks/form-wizard/components/form-wizard/draft.ts": "96590248f15807fd718903d82da96329f6b8ad212c7bf734cb072c15b0f85ae8",
+      "src/registry/bases/base/blocks/form-wizard/components/form-wizard/dictionary.ts": "c78a358b0efb0b11b16b33ff002ff919f2dec542694c5fd4ddbceba79da6347b",
+      "src/registry/bases/base/blocks/form-wizard/components/form-wizard/index.ts": "574891a8b87e5e9223dc18af347f6de1095bab75bcb4e39ba60f871b6ac8a28b"
+    },
+    "updatedAt": "2026-12-30T14:30:54.415Z"
+  },
   "gallery-01": {
     "version": "1.0.0",
     "hash": "45f26f828f473aed1d9b698953bb850fb9381b69d4ffc0af25078a68db6c6875",

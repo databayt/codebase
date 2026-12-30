@@ -1516,4 +1516,12 @@ export const Components: Record<string, any> = {
       ) || "team-02"
     return { default: mod.default || mod[exportName] }
   }),
+  "form-wizard": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/form-wizard/components/form-wizard/form-wizard")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "form-wizard"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

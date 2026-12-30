@@ -12,6 +12,7 @@ import puppeteer from "puppeteer"
 
 const require = createRequire(import.meta.url)
 const { registry } = require("../src/registry/bases/base/registry")
+const { isTemplate } = require("../src/lib/registry-level")
 
 const STYLE = "base-vega"
 const BASE_URL = process.env.CAPTURE_BASE_URL ?? "http://localhost:3000"
@@ -23,7 +24,7 @@ const shotPath = (block: string, theme: string) =>
 async function captureScreenshots() {
   const requested = process.argv.slice(2)
   const blockIds: string[] = registry.items
-    .filter((item: { type: string }) => item.type === "registry:block")
+    .filter(isTemplate) // blocks show their live demo on phones instead
     .map((item: { name: string }) => item.name)
 
   const blocks = requested.length

@@ -2242,6 +2242,7 @@ export const blocks: Registry["items"] = [
       },
     ],
     categories: ["feedback", "form"],
+    meta: { level: "block", mobile: "component", iframeHeight: "480px" },
   },
   {
     name: "hero-09",
@@ -3324,5 +3325,43 @@ export const blocks: Registry["items"] = [
     meta: {
       iframeHeight: "900px"
     }
+  },
+  {
+    name: "form-wizard",
+    title: "Form Wizard",
+    description:
+      "Multi-step form: per-step checks, saves that run in order behind the next step, a failed save that brings its step back, optional steps and resumable drafts.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "blocks/form-wizard/components/form-wizard/form-wizard.tsx",
+        type: "registry:component",
+        target: "components/form-wizard/form-wizard.tsx",
+      },
+      {
+        path: "blocks/form-wizard/components/form-wizard/use-form-wizard.ts",
+        type: "registry:component",
+        target: "components/form-wizard/use-form-wizard.ts",
+      },
+      {
+        path: "blocks/form-wizard/components/form-wizard/draft.ts",
+        type: "registry:component",
+        target: "components/form-wizard/draft.ts",
+      },
+      {
+        path: "blocks/form-wizard/components/form-wizard/dictionary.ts",
+        type: "registry:component",
+        target: "components/form-wizard/dictionary.ts",
+      },
+      {
+        path: "blocks/form-wizard/components/form-wizard/index.ts",
+        type: "registry:component",
+        target: "components/form-wizard/index.ts",
+      },
+    ],
+    categories: ["form"],
+    meta: { level: "block", mobile: "component", iframeHeight: "640px" },
   },
 ]

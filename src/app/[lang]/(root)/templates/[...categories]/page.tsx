@@ -1,7 +1,7 @@
 import { type Metadata } from "next"
 import { redirect } from "next/navigation"
 
-import { getAllBlockIds, getAllBlocks } from "@/lib/blocks"
+import { getAllBlockIds, getAllBlocks, getInstallableBlocks } from "@/lib/blocks"
 import { registryCategories } from "@/lib/categories"
 import { BlockDisplay } from "@/components/docs/block-display"
 import { type Locale } from "@/components/local/config"
@@ -13,7 +13,10 @@ export const dynamicParams = false
 // Mirrors shadcn's /blocks/[...categories]. Old per-template URLs
 // (/templates/hero-01) redirect to the template inside its category.
 export async function generateStaticParams() {
-  const blocks = await getAllBlocks(["registry:block"])
+  const blocks = [
+    ...(await getAllBlocks(["registry:block"])),
+    ...(await getInstallableBlocks()),
+  ]
   return [
     ...registryCategories.map((category) => ({ categories: [category.slug] })),
     ...blocks.map((block) => ({ categories: [block.name] })),
@@ -41,6 +44,9 @@ export default async function TemplatesCategoryPage({
   const { categories = [], lang } = await params
 
   if (!registryCategories.some(({ slug }) => slug === categories[0])) {
+    if ((await getInstallableBlocks()).some((b) => b.name === categories[0])) {
+      redirect(`/${lang}/blocks/${categories[0]}`)
+    }
     const [block] = await getAllBlocks(["registry:block"])
       .then((blocks) => blocks.filter((b) => b.name === categories[0]))
     const category = block?.categories?.find((slug) =>

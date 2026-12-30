@@ -1,9 +1,18 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/components/local/dictionaries";
 import type { Locale } from "@/components/local/config";
-import { blockRegistry, type BlockEntry } from "@/components/root/block/registry";
+import { BlockDisplay } from "@/components/docs/block-display";
+import { blockRegistry } from "@/components/root/block/registry";
+import { getInstallableBlocks } from "@/lib/blocks";
 
-export const runtime = "nodejs";
+// Installable blocks read their source files, which exist only at build time.
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+async function getInstallable(name: string) {
+  return (await getInstallableBlocks()).find((item) => item.name === name);
+}
 
 interface BlockPageProps {
   params: Promise<{ lang: Locale; name: string }>;
@@ -11,7 +20,7 @@ interface BlockPageProps {
 
 export async function generateMetadata({ params }: BlockPageProps) {
   const { name } = await params;
-  const block = blockRegistry[name];
+  const block = blockRegistry[name] ?? (await getInstallable(name));
 
   if (!block) {
     return { title: "Block Not Found" };
@@ -23,14 +32,34 @@ export async function generateMetadata({ params }: BlockPageProps) {
   };
 }
 
-export function generateStaticParams() {
-  return Object.keys(blockRegistry).map((name) => ({
+export async function generateStaticParams() {
+  const installable = (await getInstallableBlocks()).map((item) => item.name);
+  return [...Object.keys(blockRegistry), ...installable].map((name) => ({
     name,
   }));
 }
 
 export default async function BlockPage({ params }: BlockPageProps) {
   const { lang, name } = await params;
+
+  const installable = await getInstallable(name);
+  if (installable) {
+    return (
+      <div className="px-responsive py-10 lg:px-0">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold tracking-tight">{installable.title}</h1>
+          <Link
+            href={`/${lang}/atoms/${name}`}
+            className="mt-2 inline-block text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          >
+            {lang === "ar" ? "التثبيت وطريقة الاستخدام" : "Installation and usage"}
+          </Link>
+        </div>
+        <BlockDisplay name={name} />
+      </div>
+    );
+  }
+
   const dictionary = await getDictionary(lang);
 
   const block = blockRegistry[name];

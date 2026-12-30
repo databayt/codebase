@@ -4259,7 +4259,12 @@ export const Index: Record<string, Record<string, any>> = {
       "categories": [
         "feedback",
         "form"
-      ]
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "480px"
+      }
     },
     "hero-09": {
       "name": "hero-09",
@@ -5323,6 +5328,50 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       "meta": {
         "iframeHeight": "900px"
+      }
+    },
+    "form-wizard": {
+      "name": "form-wizard",
+      "title": "Form Wizard",
+      "description": "Multi-step form: per-step checks, saves that run in order behind the next step, a failed save that brings its step back, optional steps and resumable drafts.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/form-wizard/components/form-wizard/form-wizard.tsx",
+          "type": "registry:component",
+          "target": "components/form-wizard/form-wizard.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/form-wizard/components/form-wizard/use-form-wizard.ts",
+          "type": "registry:component",
+          "target": "components/form-wizard/use-form-wizard.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/form-wizard/components/form-wizard/draft.ts",
+          "type": "registry:component",
+          "target": "components/form-wizard/draft.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/form-wizard/components/form-wizard/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/form-wizard/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/form-wizard/components/form-wizard/index.ts",
+          "type": "registry:component",
+          "target": "components/form-wizard/index.ts"
+        }
+      ],
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "640px"
       }
     }
   }

@@ -6,6 +6,8 @@ Mirrors shadcn-ui/ui `apps/v4/registry` (see `docs/UPSTREAM.md`).
 
 - `bases/base/components/_registry.ts` — atoms (`registry:component`); sources in `src/components/atom/`
 - `bases/base/blocks/_registry.ts` — templates (`registry:block`); sources in `bases/base/blocks/<name>/`
+- A block (UI + logic) is also `registry:block`, tagged `meta.level: "block"`: no page file, a `target` on every file,
+  server calls passed in as props, preview in `../examples/base/<name>-demo.tsx`, docs in `content/atoms/(root)/<name>.mdx`
 - `bases/base/registry.ts` — aggregates and validates with `shadcn/schema`
 - `../examples/base/*.tsx` — docs demos (`<ComponentPreview name="x-demo" />`)
 
