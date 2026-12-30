@@ -26,7 +26,7 @@ describe("what joins the queue", () => {
     expect(refuse(issue({ author_association: "CONTRIBUTOR" }))).toBe("not from the team");
     expect(refuse(issue({ user: { login: "x", type: "Bot" } }))).toBe("a bot opened it");
     for (const body of ["a\n<!-- kun: task=x -->", "<!-- kun-toolkit: [] -->", "<!-- report-service ref:rp0123456789 -->"]) expect(refuse(issue({ body }))).toBe("written by a script or a session");
-    for (const name of ["report", "needs:human", "queue", "auto:aseel", "claimed:mac"]) expect(refuse(issue({ labels: [{ name }] }))).toBe(`labelled ${name}`);
+    for (const name of ["report", "needs:human", "queue", "auto:aseel", "claimed:mac", "rate:1", "film", "domains", "stage:draft", "engine-decision"]) expect(refuse(issue({ labels: [{ name }] }))).toBe(`labelled ${name}`);
     expect(refuse(issue({ pull_request: {} }))).toBe("a pull request");
   });
   it("is off without its setting, and for a repo the setting does not name", async () => {
@@ -115,6 +115,10 @@ describe("people", () => {
     expect(await onIssueEvent(env, "issues", ev("reopened"))).toBe("queued");
     await next(env, "a");
     expect(await onIssueEvent(env, "issues", ev("closed"))).toBeNull();
+    await call(env, "/v1/issues/state", { repo: "kun", number: 7, by: "a", state: "done" });
+    expect(await onIssueEvent(env, "issues", ev("reopened"))).toBeNull();
+    expect(await onIssueEvent(env, "issues", ev("reopened", { number: 3 }))).toBeNull();
+    expect(await onIssueEvent(env, "issues", ev("opened"))).toBeNull();
   });
   it("the machine's own needs:human label, arriving late, does not hide the issue it asks about", async () => {
     const env = await env0();

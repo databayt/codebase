@@ -46,6 +46,10 @@ const config = async (env: Env): Promise<Config | null> => {
 const KEPT = new Set(["report", "needs:human", "needs-human", "needs-owner", "standing", "paused", "epic", "idea", "question", "data:private", "dispatch", "long", "pool", "queue", "auto", "studio", "job-health", "qa-signoff", "in-progress", "status:in-progress", "status:review"]);
 const kept = (name = "") => KEPT.has(name) || /^(auto|claimed|queue):/.test(name);
 
+/** Labels a program gives an issue as it opens it. Only read then: the machine that takes an issue adds some of these itself. */
+const PROGRAM = new Set(["film", "domains", "config-health", "engine-decision"]);
+const byProgram = (name = "") => PROGRAM.has(name) || /^(rate|stage|to|machine):/.test(name);
+
 /** Why this issue does not join the queue, or null. Pure. */
 export function refuse(i: NonNullable<IssuePayload["issue"]>): string | null {
   if (i.pull_request) return "a pull request";
@@ -54,7 +58,7 @@ export function refuse(i: NonNullable<IssuePayload["issue"]>): string | null {
   if (!["OWNER", "MEMBER", "COLLABORATOR"].includes(i.author_association ?? "")) return "not from the team";
   // Every script and session files through ensure.mjs, which leaves this mark. That work is already being done by whoever filed it.
   if (/<!--\s*(?:kun\b|report-service)/i.test(i.body ?? "")) return "written by a script or a session";
-  const label = (i.labels ?? []).find((l) => kept(l.name));
+  const label = (i.labels ?? []).find((l) => kept(l.name) || byProgram(l.name));
   return label ? `labelled ${label.name}` : null;
 }
 const priorityOf = (i: NonNullable<IssuePayload["issue"]>) => {
@@ -82,11 +86,13 @@ export async function onIssueEvent(env: Env, event: string, p: IssuePayload): Pr
   const add = async () => {
     if (refuse(i)) return null;
     return (await run(
-      "INSERT INTO issues (repo,number,title,author,approved,state,priority,ready_at,created_at,updated_at) VALUES (?,?,?,?,?,'waiting',?,?,?,?) ON CONFLICT(repo,number) DO UPDATE SET state = 'waiting', why = '', tries = 0, ready_at = excluded.ready_at, updated_at = excluded.updated_at WHERE issues.state IN ('gone','done')",
+      "INSERT INTO issues (repo,number,title,author,approved,state,priority,ready_at,created_at,updated_at) VALUES (?,?,?,?,?,'waiting',?,?,?,?) ON CONFLICT(repo,number) DO NOTHING",
       name, i.number, (i.title ?? "").slice(0, 300), i.user?.login ?? "", isLead(i.user?.login) ? 1 : 0, priorityOf(i), ready, now, now,
     )) ? "queued" : null;
   };
-  if (p.action === "opened" || p.action === "reopened") return add();
+  if (p.action === "opened") return add();
+  // Only one a person had closed or kept from here comes back. The accept loop reopens finished work to judge it, which is not a new task.
+  if (p.action === "reopened") return (await run("UPDATE issues SET state = 'waiting', why = '', tries = 0, ready_at = ?, updated_at = ? WHERE repo = ? AND number = ? AND state = 'gone'", ready, now, name, i.number)) ? "queued" : null;
   if (p.action === "edited") {
     // A yes covers the words it was given to: an edit by the author of somebody else's issue asks again.
     // An issue that asked for a detail comes back when it is edited; the half minute keeps the machine's own edit from doing that.
