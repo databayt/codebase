@@ -1,0 +1,135 @@
+---
+title: Event Tickets
+description: Show an event, sell tickets with a timed hold, and give the buyer a code for the door and a calendar file.
+component: true
+---
+
+<ComponentPreview name="event-tickets-demo" />
+
+The preview fakes the server with a short delay. No money is taken.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/event-tickets
+pnpm codebase adopt event-tickets --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update event-tickets` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/event-tickets/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/event-tickets.tsx" title="components/event-tickets/event-tickets.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/use-event-tickets.ts" title="components/event-tickets/use-event-tickets.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/choose.tsx" title="components/event-tickets/choose.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/checkout.tsx" title="components/event-tickets/checkout.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/issued.tsx" title="components/event-tickets/issued.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/rules.ts" title="components/event-tickets/rules.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/format.ts" title="components/event-tickets/format.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/calendar.ts" title="components/event-tickets/calendar.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/types.ts" title="components/event-tickets/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/dictionary.ts" title="components/event-tickets/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-tickets/components/event-tickets/index.ts" title="components/event-tickets/index.ts" />
+
+<Step>Install the shadcn `button` and `input`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { EventTickets } from "@/components/event-tickets"
+import { holdTickets, placeOrder, releaseHold } from "./actions"
+
+export function Tickets({ event, tickets, serverNow }) {
+  return (
+    <EventTickets
+      event={event}
+      tickets={tickets}
+      currency="USD"
+      now={serverNow}
+      hold={holdTickets}
+      order={placeOrder}
+      release={releaseHold}
+    />
+  )
+}
+```
+
+- `hold` gets `{ eventId, items, idempotencyKey }` and answers
+  `{ ok: true, holdId, holdUntil, now }` or `{ ok: false, error, soldOut, left }`.
+- `order` gets `{ eventId, holdId, buyer, tickets, shownTotal, idempotencyKey }` and answers
+  `{ ok: true, orderId, tickets }` or `{ ok: false, error, expired, soldOut, left }`.
+- `left` maps a ticket type id to what remains.
+- Each issued ticket has a `code`, and `qr` when you have an image address for it.
+
+Times are ISO instants. `now` is your clock as an instant, on the page and in every hold.
+
+## What your server must do
+
+- Check the sale window, the limit and what remains inside the same transaction that holds.
+- Price the order from your own data. `shownTotal` is only what the buyer saw.
+- Take payment yourself. This block does not.
+- Store both idempotency keys. A repeat returns the first result, **even when the hold has
+  since run out**: the block asks again after an answer was lost.
+- Allow one order per hold. A second one for the same hold returns the first: after a reload,
+  or when the app shows another event, the page no longer knows the key.
+- Check the buyer and the names, and limit how often one caller can hold.
+- Make codes that cannot be guessed, and accept each once at the door.
+
+## Behaviour
+
+- **Countdown:** it counts the difference between `holdUntil` and your `now`, so a device
+  clock set wrong does not matter.
+- **Expired hold:** what was typed stays, and one button holds the same tickets again.
+- **Lost answer to an order:** the fields lock, and Check again sends the same request with
+  the same key. Leaving the page asks first.
+- **Sold out:** the buyer goes back to the choice with their details kept.
+- **Held tickets** stay as held, even when your figure for what remains drops.
+- **Times** are shown in the event's zone, and in the reader's too when the clocks differ.
+- **Calendar file:** text is escaped, lines are folded at 75 bytes and times are UTC. Ticket
+  codes are left out.
+
+## Limits
+
+- No payment, seat map, discount codes or refunds.
+- Nothing survives a reload, so a hold or an unanswered order is forgotten by the page.
+- No QR picture is drawn here. Send your own image address.
+- No screen for scanning codes at the door.
+
+## API Reference
+
+### `<EventTickets />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `event` | `EventInfo` | | includes `timeZone` |
+| `tickets` | `TicketType[]` | | prices in minor units |
+| `hold`, `order` | async functions | | above |
+| `release` | `(holdId) => unknown` | | called when a hold is let go |
+| `currency` | `string` | | ISO 4217 |
+| `now` | `string` | the device clock | your clock, for sale windows |
+| `readerTimeZone` | `string` | the reader's | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<TicketsStrings>` | | |

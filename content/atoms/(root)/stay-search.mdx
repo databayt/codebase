@@ -1,0 +1,133 @@
+---
+title: Stay Search
+description: Search places to stay by place, dates and guests, narrow with filters, and see the price per night and for the chosen nights.
+component: true
+---
+
+<ComponentPreview name="stay-search-demo" />
+
+The preview searches a list in memory with a short delay.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/stay-search
+pnpm codebase adopt stay-search --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update stay-search` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/stay-search/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/stay-search.tsx" title="components/stay-search/stay-search.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/use-stay-search.ts" title="components/stay-search/use-stay-search.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/search-bar.tsx" title="components/stay-search/search-bar.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/filters.tsx" title="components/stay-search/filters.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/stay-card.tsx" title="components/stay-search/stay-card.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/query.ts" title="components/stay-search/query.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/money.ts" title="components/stay-search/money.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/types.ts" title="components/stay-search/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/dictionary.ts" title="components/stay-search/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/stay-search/components/stay-search/index.ts" title="components/stay-search/index.ts" />
+
+<Step>Install the shadcn `button` and `input`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You give one search call. The rest is optional.
+
+```tsx
+"use client"
+
+import { StaySearch } from "@/components/stay-search"
+import { findStays, setSaved } from "./actions"
+
+export function Explore({ savedIds }: { savedIds: string[] }) {
+  return (
+    <StaySearch
+      currency="USD"
+      timeZone="Europe/London"
+      types={[{ id: "home", label: "Whole home" }]}
+      amenities={[{ id: "wifi", label: "Wireless internet" }]}
+      search={findStays}
+      saved={savedIds}
+      onSave={setSaved}
+    />
+  )
+}
+```
+
+`findStays` receives the query, plus `cursor` for a further page. It answers
+`{ ok: true, stays, total, nextCursor }` or `{ ok: false, error }`. The `error` is shown to
+the user, so send a sentence.
+
+To keep the query in the address, pass `value` and `onChange` and parse the address into a
+partial query. Unknown and broken values are cleaned.
+
+## What your server must do
+
+- Check every field of the query again, and cap the page size.
+- Check availability for the dates yourself. `checkOut` is the day of leaving.
+- Treat the shown price as a display only. Price the booking on the server.
+- Send `total` when the price for the nights is not nights times the nightly price.
+- Check who is asking before changing their saved places.
+
+## Behaviour
+
+- **Newest wins.** An older answer never replaces a newer one, and a further page of an
+  older search is dropped.
+- **Dates** are plain `YYYY-MM-DD` text from end to end.
+- **Where, dates and guests** apply on Search. Filters and sorting apply at once.
+- **Controlled query:** a change shows at once. An earlier change that comes back late is
+  ignored, and any other value from your app wins.
+- **Saving** shows at once, and goes back with a message when the server refuses. Your
+  `saved` list wins when it changes.
+
+## Limits
+
+- A filter in the query that is no longer offered has no checkbox. Clear filters removes it.
+- No map is included. Draw one with `renderMap`; it gets the results and the highlighted id.
+- No date range calendar. The two date fields are the browser's own.
+- One counter for guests, with no split by age.
+- Pages are added with a button, not on scroll.
+- Price limits are typed, not dragged.
+
+## API Reference
+
+### `<StaySearch />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `search` | `(request) => Promise<StaySearchResult>` | | |
+| `currency` | `string` | | ISO 4217; prices are minor units |
+| `value`, `onChange` | `Partial<StayQuery>`, `(query) => void` | | controlled query |
+| `defaultValue` | `Partial<StayQuery>` | | |
+| `types`, `amenities` | `{ id, label }[]` | none | filter choices |
+| `saved`, `onSave` | `string[]`, `(id, saved) => Promise` | | no heart without `onSave` |
+| `onSelect` | `(stay, query) => void` | | |
+| `renderMap` | `({ stays, activeId, onActive }) => ReactNode` | | |
+| `timeZone` | `string` | the reader's | decides today |
+| `maxGuests` | `number` | `16` | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<StayStrings>` | | |

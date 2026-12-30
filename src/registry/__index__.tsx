@@ -7349,6 +7349,217 @@ export const Index: Record<string, Record<string, any>> = {
         "mobile": "component",
         "iframeHeight": "900px"
       }
+    },
+    "stay-search": {
+      "name": "stay-search",
+      "title": "Stay Search",
+      "description": "Find a place to stay: place, dates and guests, filters, sorting, priced result cards, saved places and paging. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/stay-search.tsx",
+          "type": "registry:component",
+          "target": "components/stay-search/stay-search.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/use-stay-search.ts",
+          "type": "registry:component",
+          "target": "components/stay-search/use-stay-search.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/search-bar.tsx",
+          "type": "registry:component",
+          "target": "components/stay-search/search-bar.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/filters.tsx",
+          "type": "registry:component",
+          "target": "components/stay-search/filters.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/stay-card.tsx",
+          "type": "registry:component",
+          "target": "components/stay-search/stay-card.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/query.ts",
+          "type": "registry:component",
+          "target": "components/stay-search/query.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/money.ts",
+          "type": "registry:component",
+          "target": "components/stay-search/money.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/types.ts",
+          "type": "registry:component",
+          "target": "components/stay-search/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/stay-search/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/stay-search/components/stay-search/index.ts",
+          "type": "registry:component",
+          "target": "components/stay-search/index.ts"
+        }
+      ],
+      "categories": [
+        "ordering"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
+    },
+    "listing-editor": {
+      "name": "listing-editor",
+      "title": "Listing Editor",
+      "description": "A host creates or edits a rental listing in sections, with photo uploads, versioned drafts, conflicts and publishing. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/listing-editor/components/listing-editor/listing-editor.tsx",
+          "type": "registry:component",
+          "target": "components/listing-editor/listing-editor.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/listing-editor/components/listing-editor/use-listing-editor.ts",
+          "type": "registry:component",
+          "target": "components/listing-editor/use-listing-editor.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/listing-editor/components/listing-editor/use-photo-uploads.ts",
+          "type": "registry:component",
+          "target": "components/listing-editor/use-photo-uploads.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/listing-editor/components/listing-editor/fields.tsx",
+          "type": "registry:component",
+          "target": "components/listing-editor/fields.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/listing-editor/components/listing-editor/photos.tsx",
+          "type": "registry:component",
+          "target": "components/listing-editor/photos.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/listing-editor/components/listing-editor/logic.ts",
+          "type": "registry:component",
+          "target": "components/listing-editor/logic.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/listing-editor/components/listing-editor/types.ts",
+          "type": "registry:component",
+          "target": "components/listing-editor/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/listing-editor/components/listing-editor/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/listing-editor/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/listing-editor/components/listing-editor/index.ts",
+          "type": "registry:component",
+          "target": "components/listing-editor/index.ts"
+        }
+      ],
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
+    },
+    "event-tickets": {
+      "name": "event-tickets",
+      "title": "Event Tickets",
+      "description": "An event page with ticket types, a timed hold, buyer details, safe ordering, door codes and calendar export. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/event-tickets.tsx",
+          "type": "registry:component",
+          "target": "components/event-tickets/event-tickets.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/use-event-tickets.ts",
+          "type": "registry:component",
+          "target": "components/event-tickets/use-event-tickets.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/choose.tsx",
+          "type": "registry:component",
+          "target": "components/event-tickets/choose.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/checkout.tsx",
+          "type": "registry:component",
+          "target": "components/event-tickets/checkout.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/issued.tsx",
+          "type": "registry:component",
+          "target": "components/event-tickets/issued.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/rules.ts",
+          "type": "registry:component",
+          "target": "components/event-tickets/rules.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/format.ts",
+          "type": "registry:component",
+          "target": "components/event-tickets/format.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/calendar.ts",
+          "type": "registry:component",
+          "target": "components/event-tickets/calendar.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/types.ts",
+          "type": "registry:component",
+          "target": "components/event-tickets/types.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/event-tickets/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-tickets/components/event-tickets/index.ts",
+          "type": "registry:component",
+          "target": "components/event-tickets/index.ts"
+        }
+      ],
+      "categories": [
+        "ordering"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "900px"
+      }
     }
   }
 }

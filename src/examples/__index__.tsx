@@ -188,6 +188,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "event-calendar-demo",
       "filePath": "src/examples/base/event-calendar-demo.tsx"
     },
+    "event-tickets-demo": {
+      "name": "event-tickets-demo",
+      "filePath": "src/examples/base/event-tickets-demo.tsx"
+    },
     "expand-button-demo": {
       "name": "expand-button-demo",
       "filePath": "src/examples/base/expand-button-demo.tsx"
@@ -291,6 +295,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "laurel-rating-demo": {
       "name": "laurel-rating-demo",
       "filePath": "src/examples/base/laurel-rating-demo.tsx"
+    },
+    "listing-editor-demo": {
+      "name": "listing-editor-demo",
+      "filePath": "src/examples/base/listing-editor-demo.tsx"
     },
     "loading-demo": {
       "name": "loading-demo",
@@ -459,6 +467,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "stats-demo": {
       "name": "stats-demo",
       "filePath": "src/examples/base/stats-demo.tsx"
+    },
+    "stay-search-demo": {
+      "name": "stay-search-demo",
+      "filePath": "src/examples/base/stay-search-demo.tsx"
     },
     "stepper-flow-demo": {
       "name": "stepper-flow-demo",

@@ -1,0 +1,139 @@
+---
+title: Listing Editor
+description: Create or edit a place to rent in sections, with photos, pricing, a review of what is missing, safe drafts and publishing.
+component: true
+---
+
+<ComponentPreview name="listing-editor-demo" />
+
+The preview fakes the server with a short delay.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/listing-editor
+pnpm codebase adopt listing-editor --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update listing-editor` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/listing-editor/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/listing-editor/components/listing-editor/listing-editor.tsx" title="components/listing-editor/listing-editor.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/listing-editor/components/listing-editor/use-listing-editor.ts" title="components/listing-editor/use-listing-editor.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/listing-editor/components/listing-editor/use-photo-uploads.ts" title="components/listing-editor/use-photo-uploads.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/listing-editor/components/listing-editor/fields.tsx" title="components/listing-editor/fields.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/listing-editor/components/listing-editor/photos.tsx" title="components/listing-editor/photos.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/listing-editor/components/listing-editor/logic.ts" title="components/listing-editor/logic.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/listing-editor/components/listing-editor/types.ts" title="components/listing-editor/types.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/listing-editor/components/listing-editor/dictionary.ts" title="components/listing-editor/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/listing-editor/components/listing-editor/index.ts" title="components/listing-editor/index.ts" />
+
+<Step>Install the shadcn `button`, `input` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { ListingEditor } from "@/components/listing-editor"
+import { publishListing, saveListing, unpublishListing, uploadPhoto } from "./actions"
+
+export function EditListing({ listing }) {
+  return (
+    <ListingEditor
+      listing={listing}
+      currency="USD"
+      types={[{ id: "home", label: "Whole home" }]}
+      amenities={[{ id: "wifi", label: "Wireless internet" }]}
+      save={saveListing}
+      publish={publishListing}
+      unpublish={unpublishListing}
+      upload={uploadPhoto}
+    />
+  )
+}
+```
+
+Leave `listing` out to create one.
+
+- `save` gets `{ listing, version, idempotencyKey }` and answers `{ ok: true, id, version }`,
+  or `{ ok: false, error, fields, conflict }`.
+- `publish` and `unpublish` get `{ id, version, idempotencyKey }` and answer
+  `{ ok: true, version }` or the same refusal.
+- `upload` gets one `File` and answers `{ ok: true, url, id }` or `{ ok: false, error }`.
+
+`fields` maps a field name to a sentence; it is shown at that field. `conflict` is the newer
+listing as you have it stored.
+
+## What your server must do
+
+- Check that the caller owns the listing, on every call and every upload.
+- Compare `version` with the stored one inside the write. When it differs, answer with
+  `conflict` and change nothing.
+- Store `idempotencyKey`. A repeat returns the first result. This matters most for a new
+  listing, where a repeat must not create a second one.
+- Check every field again, including what publishing needs. Only you can refuse a publish.
+- Check the type and size of each file. Do not trust its name.
+- Price a booking from your own data. The example in the editor is only an example.
+
+## Behaviour
+
+- **Typing during a save** stays, and shows as not yet saved.
+- **A lost answer:** the next Save sends the same request with the same key. Newer changes
+  go with the Save after that.
+- **A conflict** stops saving. The user keeps their changes on top of the newer copy, or
+  loads it. Fields changed in both places are named.
+- **Refreshing `listing`:** an older version is ignored. A newer one is taken when nothing
+  is unsaved, and is a conflict otherwise. Another `id` replaces everything.
+- **Publishing** waits until everything is saved and nothing needed is missing.
+- **Discounts** start at 7 and at 28 nights, and are rounded half up to a minor unit.
+- **Photos** can be moved by dragging or with the arrow buttons. The first is the cover.
+
+## Limits
+
+- A stored amenity that is no longer offered stays in the listing and has no checkbox.
+- No map and no address lookup. The address is text.
+- No automatic saving. Unsaved changes are lost if the page is left, after the browser asks.
+- A photo that is still uploading is not part of a save.
+- Uploads show a spinner and no percentage, and cannot be cancelled on the server.
+- A removed photo is not deleted from your storage. Do that when you save.
+- No availability calendar and no seasonal prices.
+
+## API Reference
+
+### `<ListingEditor />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `listing` | `Listing` | a new one | money in minor units |
+| `save`, `publish`, `unpublish`, `upload` | async functions | | above |
+| `currency` | `string` | | ISO 4217 |
+| `types`, `amenities` | `{ id, label }[]` | | |
+| `minPhotos` | `number` | `1` | needed to publish |
+| `maxPhotos` | `number` | `30` | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<ListingStrings>` | | |
+
+`useListingEditor(options, decimals)` is the save and publish logic without the markup.

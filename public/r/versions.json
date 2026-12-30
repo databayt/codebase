@@ -583,6 +583,24 @@
     },
     "updatedAt": "2026-12-30T20:06:55.010Z"
   },
+  "event-tickets": {
+    "version": "1.0.1",
+    "hash": "dcf13ec0ef61cf722c70441e6bc7438e7c489c21f36bcd5deec90f4ad6ddf704",
+    "files": {
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/event-tickets.tsx": "901fbc5adce17ff364479770c5d5510d866a1b94872d11046af99f3ddbfb91e4",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/use-event-tickets.ts": "a6baac4b33b74b8eacc77e2f6015869037b6cb65348614be9c36d0ff44a4242f",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/choose.tsx": "da5a30e60daeb0addd8aebcad9a2f26d4e51892e038ae9265904d57aede34b13",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/checkout.tsx": "1c7fbf31d2002d5c2eefea50d86e1627d337ff22111e32f83cbc73205058ccf7",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/issued.tsx": "55e00285b491ba88de9b8c4a2344b9cabb4addb1ff0e50e2f55c46c61c7287e6",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/rules.ts": "35eb7b464bc9eb83ac5fba6a3de99566c335272f1eda487ca8c33d305344dc46",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/format.ts": "324a47c29f3489351fcc52d3b5d08f07c135bfe30d3fb3d181c9611ad48d7ad7",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/calendar.ts": "3ceb67e0425b1aa52cae969c25f52d74b89593a032aa6cce6287db542ecfd437",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/types.ts": "0996fc33ee729872c14e717f3bbfd9aa5a90c9903c6a4a5df54618bcd6490dd8",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/dictionary.ts": "419cb4038b7af94964d99842771527c8677341ce9d67eb7f744e094d55e27af4",
+      "src/registry/bases/base/blocks/event-tickets/components/event-tickets/index.ts": "d7c079953146dc6403df666ca7154ebfd11a74b2830906a361586a7e5ac43333"
+    },
+    "updatedAt": "2026-12-30T20:41:57.812Z"
+  },
   "expand-button": {
     "version": "1.0.0",
     "hash": "1af303501b083c180cd0400e4cf5fe77286cc900c44597daa10239d0a1c97ab2",
@@ -1236,6 +1254,22 @@
       "src/registry/bases/base/blocks/listing-01/listing-01-dictionary.ts": "130047c9854ac3733c942fe0d5052b1853a41097dc354b5d37dcd83465dd8fae"
     },
     "updatedAt": "2026-12-29T06:40:13.035Z"
+  },
+  "listing-editor": {
+    "version": "1.0.1",
+    "hash": "f5eaa2b75921eff018aedbbd8738a8ee3565c2d82194ab4dc40a96c3ac91ae0d",
+    "files": {
+      "src/registry/bases/base/blocks/listing-editor/components/listing-editor/listing-editor.tsx": "4c32be31fa92df95302056bd8560579651e3ec4a4124c3ecd558e1698a932064",
+      "src/registry/bases/base/blocks/listing-editor/components/listing-editor/use-listing-editor.ts": "6374836438a4788375870dfe8cd2b2b0a834e2b558ef204829c139422ccd5b44",
+      "src/registry/bases/base/blocks/listing-editor/components/listing-editor/use-photo-uploads.ts": "8d628298e6504034336e1b46c7862406ceaeccf270792e242a99a499ed6f0158",
+      "src/registry/bases/base/blocks/listing-editor/components/listing-editor/fields.tsx": "89e7f0aa9ebf85dfb5da9edc91a9ad6aa1840c5150ea2d6d52d72d49e13dc00e",
+      "src/registry/bases/base/blocks/listing-editor/components/listing-editor/photos.tsx": "fcecdb315b2e086711c076bc28c0913cf5bcb1a63a4fec406ae19329462bbc49",
+      "src/registry/bases/base/blocks/listing-editor/components/listing-editor/logic.ts": "60ddf513dba66260cf666204ec32a5e3b6667774910072662f962d34c3451c76",
+      "src/registry/bases/base/blocks/listing-editor/components/listing-editor/types.ts": "a84547927039dfb125f7231f2c23903787bde33e04a6afeaa4e6eb92fbc16ca4",
+      "src/registry/bases/base/blocks/listing-editor/components/listing-editor/dictionary.ts": "10a9fb354aab58bc6cd381645902c55328552042585b044a64cf228c24d1a9d3",
+      "src/registry/bases/base/blocks/listing-editor/components/listing-editor/index.ts": "dc3aa44a8a27d2b04aaf19a8102c62677dd8116eeef5add7e1d1d590af1a1a37"
+    },
+    "updatedAt": "2026-12-30T20:41:57.812Z"
   },
   "loading": {
     "version": "1.0.0",
@@ -2062,6 +2096,23 @@
       "src/registry/bases/base/blocks/stats-02/stats-02-dictionary.ts": "f1595f83f3c87a2ede5c9473cbce5623500b0fdcd563bb13fc36fedf92e90b45"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "stay-search": {
+    "version": "1.0.0",
+    "hash": "ddf5f73ba2457099ee57295660b35bd51754c3dccf66c3f74c2e8c4828769904",
+    "files": {
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/stay-search.tsx": "dacd68af17148dc84c049e8caa60c3a752417b310a74fa69b232063d9999167a",
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/use-stay-search.ts": "8c77ba01f3d2723a554767ecc3a8de988c5d9d488762d9d6eca50c03b241af79",
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/search-bar.tsx": "83a837e668673b0edcd4be92a0ad0022f1d4b5c2c11a7f19acc02ed1910b0d8a",
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/filters.tsx": "50cd9994af5fba19dd8c67de0f279dd8cb07c6fa4a058daf704cd7d30e6bc9e1",
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/stay-card.tsx": "e9de263194d779a00a93ba2faab44782ab86561098357cb39f47d3e8e0b5fe34",
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/query.ts": "afe82e850a6686d28c1873b9888b3b812f7bd0fed5383b5cb4abb8becc50d4a0",
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/money.ts": "fcfe5ea4bd336093dccea7030ee4add8798b00620e6c8cf007cb1958c4db388d",
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/types.ts": "7b2f00a06d06e1b9a409107438e74a797438dd8ae18edb61950e078c37cbacec",
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/dictionary.ts": "805cc3ad0ebd92880c0fceccbec7ca1495cb275f2726e29b369f5ed406b69298",
+      "src/registry/bases/base/blocks/stay-search/components/stay-search/index.ts": "5ffedf4be4c61ca300a41c0291e7508f6deae6b6aa4ae2242ec16384bdd44caf"
+    },
+    "updatedAt": "2026-12-30T20:37:43.942Z"
   },
   "stepper-flow": {
     "version": "1.0.0",
