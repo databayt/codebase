@@ -61,9 +61,10 @@ export type ReturnResult =
 /** The link if it is relative, `http`, `https` or `mailto`. Script and data addresses are refused. */
 export function safeHref(url: string | undefined): string | undefined {
   if (!url) return undefined
-  // Browsers ignore control characters and spaces inside a scheme, so they go first.
+  // Browsers ignore line breaks and tabs anywhere, and spaces at the ends, so they go first.
   let clean = ""
-  for (const char of url) if (char.charCodeAt(0) > 32) clean += char
+  for (const char of url) if (char.charCodeAt(0) >= 32) clean += char
+  clean = clean.trim()
   const colon = clean.indexOf(":")
   const path = clean.search(/[/?#]/)
   if (colon < 0 || (path >= 0 && path < colon)) return clean || undefined

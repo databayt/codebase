@@ -117,20 +117,20 @@
     "updatedAt": "2026-12-29T06:40:13.035Z"
   },
   "assignments": {
-    "version": "1.0.1",
-    "hash": "bfa28e5aff8f6b5f9a436d5a02af08492f72366556c9ead8bc59d244a56a91f6",
+    "version": "1.0.2",
+    "hash": "237e85c64e2986d6bc2ff9d144d61f41f47f63a8a52c65f31c4dea32f5841de0",
     "files": {
       "src/registry/bases/base/blocks/assignments/components/assignments/assignments.tsx": "879092d940296f46926c4e34f52627d002bd5849408c5afad3eff32b31bdd7fc",
       "src/registry/bases/base/blocks/assignments/components/assignments/dictionary.ts": "213ddee7bc8b55f74c9ed5c563d45059a1023fa09543e92dd87e764762a7570b",
       "src/registry/bases/base/blocks/assignments/components/assignments/index.ts": "8b373bac9c40b29a17d4d922443f49e403f320d33090db6e5723f48789d2a0ed",
-      "src/registry/bases/base/blocks/assignments/components/assignments/logic.ts": "1889f9cc8fd576df19090dc2914f8e1ad560e8eb23e7410c6ada2a6572383cd9",
+      "src/registry/bases/base/blocks/assignments/components/assignments/logic.ts": "2fea4688705cb4fcbe29160c9f345be3cc24abc8d9f38a87c3831cf32075e530",
       "src/registry/bases/base/blocks/assignments/components/assignments/marking.ts": "258bb18287cb538c69425f26d3db150751c722258f88519329dfc2a78f088396",
       "src/registry/bases/base/blocks/assignments/components/assignments/parts.tsx": "8b7190dc2405bc73934cd90e7d7488d31d617bc973fd33e09bdaa371aa1c2b21",
-      "src/registry/bases/base/blocks/assignments/components/assignments/student.tsx": "566e13aff07cdb5d7a03099643ae9582e1da961c8dec24ec02c336b3fe21c1a0",
+      "src/registry/bases/base/blocks/assignments/components/assignments/student.tsx": "2f15e5373df4da24f67040a9c31376268d93a35f0b666b85e5ce0eb619ff6b12",
       "src/registry/bases/base/blocks/assignments/components/assignments/teacher.tsx": "1c4225f795e8aa5fa9132164f5297069598d765d062c7ef561bee576e01a1d55",
-      "src/registry/bases/base/blocks/assignments/components/assignments/work.ts": "de2b8ecb6534c132d7d164f67bf077dba922ba8c42aead24db3e55f4807b9f05"
+      "src/registry/bases/base/blocks/assignments/components/assignments/work.ts": "2fd5e465b138128fe55bdebc931a1d0e0cee5512ff676817f6e2a5a0330260bd"
     },
-    "updatedAt": "2026-12-30T22:44:13.023Z"
+    "updatedAt": "2026-12-30T23:20:04.447Z"
   },
   "attendance": {
     "version": "1.0.0",

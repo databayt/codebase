@@ -28,7 +28,7 @@ export function Student({ lang, t, ...props }: WorkOptions & Shared) {
     const hidden = () => document.visibilityState === "hidden" && work.flush()
     const leave = (event: BeforeUnloadEvent) => {
       const now = work.snapshot()
-      if (now.uploads.length || now.save === "failed") event.preventDefault()
+      if (now.uploads.length || now.sending || now.unstored || now.save === "failed") event.preventDefault()
     }
     document.addEventListener("visibilitychange", hidden)
     window.addEventListener("pagehide", work.flush)
@@ -216,8 +216,8 @@ export function Student({ lang, t, ...props }: WorkOptions & Shared) {
                 .replace("{size}", number((task.maxBytes ?? 10_000_000) / 1_000_000))
                 .replace("{types}", task.fileTypes?.join(", ") || t.anyType)}
             </div>
-            {state.refused.map((item) => (
-              <div key={item.name} role="alert" className="text-sm text-destructive">
+            {state.refused.map((item, i) => (
+              <div key={i} role="alert" className="text-sm text-destructive">
                 <bdi>{item.name}</bdi>: {t[item.why]}
               </div>
             ))}

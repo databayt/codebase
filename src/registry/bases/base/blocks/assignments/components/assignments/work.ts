@@ -44,6 +44,8 @@ export type WorkState = {
   /** What the server holds, as far as known. */
   server: Submission | null
   dirty: boolean
+  /** The device could not keep what is unsaved. */
+  unstored: boolean
   save: "idle" | "saving" | "saved" | "failed"
   conflict: Submission | null
   sending: boolean
@@ -67,6 +69,7 @@ export function createWork(first: WorkOptions) {
     refused: [],
     server: first.submission ?? null,
     dirty: false,
+    unstored: false,
     save: "idle",
     conflict: null,
     sending: false,
@@ -80,17 +83,20 @@ export function createWork(first: WorkOptions) {
   const listeners = new Set<() => void>()
   let attempt: { key: string; content: string } | null = null
   let saving: Promise<void> | null = null
+  /** Grows with each hand-in: a draft answer from before it is history. */
+  let round = 0
   let timer = 0
   let alive = true
 
   function commit(change: Partial<WorkState>) {
     state = { ...state, ...change }
-    writeStored(
+    const kept = writeStored(
       name,
       state.dirty || attempt
         ? { v: 1, text: state.text, files: state.files, version: state.server?.version ?? null, attempt }
         : null
     )
+    state.unstored = !kept && state.dirty
     listeners.forEach((listener) => listener())
   }
 
@@ -108,6 +114,7 @@ export function createWork(first: WorkOptions) {
 
   async function run() {
     let own = 0
+    const mine = round
     while (state.dirty && !state.conflict && !state.sending) {
       const request: DraftRequest = {
         assignmentId: options.task.id,
@@ -125,6 +132,7 @@ export function createWork(first: WorkOptions) {
       } catch {
         result = { ok: false }
       }
+      if (mine !== round) return
       if (!result.ok) {
         const { current } = result
         // Our own earlier draft, whose answer was lost: go on from there.
@@ -235,6 +243,8 @@ export function createWork(first: WorkOptions) {
       return false
     }
     attempt = null
+    round++
+    saving = null
     const { version, submittedAt, late } = result
     const server = { ...state.server, version, submittedAt, late, text: state.text, files: state.files }
     commit({ server: moveTo(server), sending: false, dirty: false, editing: false, save: "idle", conflict: null })
