@@ -438,6 +438,23 @@
     },
     "updatedAt": "2026-12-11T15:47:28.688Z"
   },
+  "event-calendar": {
+    "version": "1.0.0",
+    "hash": "e3ed04585db68466e1154e1c43373c2538c2f923e9fa5562174aab2626dcbe75",
+    "files": {
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/event-calendar.tsx": "554a4e6fa0b28fab7e10ff8f1ea2f57132853c75ab0fbcb5c0b71d6ae052a207",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/use-event-calendar.ts": "0066d125f6f60cf92e1c40cef03088a37f122c15999f10fa3059d7d1dd0d3212",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/dates.ts": "e6ccf2a052bc1de574a6f9613c2e517a7973f9c6fb91fe9edaaaa708cc24b79c",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/shared.ts": "bbdd15ec6c0e86afd472ff29481bda250d0732dfd1790a9195504483e5ec66f7",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/month-view.tsx": "5b5face8e15fd2c3d7ca9fd1d356885b38de104838ec2524586197dc57e7990b",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/week-view.tsx": "a2dc3f8118458b0927fb2f25044454072f7cf2439f2d740468e0f3313a4b7d1d",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/agenda-view.tsx": "0735d91507e04539c2d2e8dd0e3169c10be85b05a73702f82526596acafc389c",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/event-dialog.tsx": "9fc6f22127ab5d873cf3e23ce1c01038769a9a51aadd84d83fbd3f491077bb14",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/dictionary.ts": "43ffedcf4f48d0fc9d56caaaacebe12af9545738ae9c79b28912546f6e5647a0",
+      "src/registry/bases/base/blocks/event-calendar/components/event-calendar/index.ts": "9c36e8f15bc85939de4b749c2c106ddc580916bdaae3ec66b36ef6101f88a28e"
+    },
+    "updatedAt": "2026-12-30T15:35:35.708Z"
+  },
   "expand-button": {
     "version": "1.0.0",
     "hash": "1af303501b083c180cd0400e4cf5fe77286cc900c44597daa10239d0a1c97ab2",
@@ -1071,6 +1088,21 @@
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
   },
+  "mail-inbox": {
+    "version": "1.0.0",
+    "hash": "297b31186e23ead5d1f74ff15bb0454277fa0d742eea6c97211976df8190101e",
+    "files": {
+      "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/mail-inbox.tsx": "b083da4451345fbb176614778186c2f11bf57e926baa7e2c53630b7ac0d184f7",
+      "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/use-mail-inbox.ts": "a7541a8c0d5058fc95ba5a9531e8b44bb78e74f788797445db2c4af5b492d0e9",
+      "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/mail.ts": "19b1f6aee7ea9ee6dd325c6fa75192fc22f1025cbe24dc393205fdcc4a9fb723",
+      "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/message-list.tsx": "e929060df2be255db07729bcc3ac1d29f97d44c57676bec9d4391f2b70956b86",
+      "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/message-reader.tsx": "31515b85e189031e02b0e635ee8ead3a0793cad3eb4192406c3f0f61e9de1996",
+      "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/composer.tsx": "fa020d236c636414e4e8f725378214758354a4aac9537dee0312b3b32dff506e",
+      "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/dictionary.ts": "a307badc972398fc4cd8b66cf892644d20ca3cc99993152421935b39748a664f",
+      "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/index.ts": "b6c55548db562e0ea90513073c94f4108cca354884317483512e54206229e530"
+    },
+    "updatedAt": "2026-12-30T15:35:35.708Z"
+  },
   "media-frame": {
     "version": "1.0.1",
     "hash": "8734a0108653d318e7266f081da6b41a8099a022528c033d929ca8e9f066a78b",
@@ -1135,6 +1167,20 @@
       "src/registry/bases/base/blocks/newsletter-01/newsletter-01-dictionary.ts": "ae99f79b060e527ee4f2464eb49bb61910811f269b3410bfc3b785b21a43f6b5"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "notes": {
+    "version": "1.0.0",
+    "hash": "ed6f120acbf850731088a0e4356d822ae9a251a2270836aadc55341a872139d6",
+    "files": {
+      "src/registry/bases/base/blocks/notes/components/notes/notes.tsx": "a2ee0faebfbf53ee300b1df1577ed9a045e68fc890fe820e046ccb14403fcacb",
+      "src/registry/bases/base/blocks/notes/components/notes/use-notes.ts": "649f55abdf5eef3930a93bd8dd42a8de9ae564fc751545418177a6d453350f27",
+      "src/registry/bases/base/blocks/notes/components/notes/saver.ts": "d8d55ab2771cc37c2bd5ae75e047dde14e52523fdf72614d956aa0857c960903",
+      "src/registry/bases/base/blocks/notes/components/notes/note-list.tsx": "ab079da57a44e95e6de99803566edf5ff53d398c3cc67374d66793b9f2861dd9",
+      "src/registry/bases/base/blocks/notes/components/notes/note-editor.tsx": "cc350c7b87d5a9c48b3eebff1a2f9dbb3ffd08f849fac2a0f47864b7cae8a782",
+      "src/registry/bases/base/blocks/notes/components/notes/dictionary.ts": "965648c4acb6019cb763424aa0c136c93e0dc4029f8795054160803a7d157588",
+      "src/registry/bases/base/blocks/notes/components/notes/index.ts": "d5402973370a3e919166fe05848822862d8c68898b93480a68942410bb8ec964"
+    },
+    "updatedAt": "2026-12-30T15:35:35.708Z"
   },
   "number-stepper": {
     "version": "1.0.0",

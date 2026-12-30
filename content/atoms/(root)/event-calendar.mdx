@@ -1,0 +1,141 @@
+---
+title: Event Calendar
+description: Month, week and agenda views with create, edit and delete. Arabic and English, in a time zone you choose.
+component: true
+---
+
+<ComponentPreview name="event-calendar-demo" />
+
+The preview keeps its events in memory. A phone opens the agenda.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/event-calendar
+pnpm codebase adopt event-calendar --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update event-calendar` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/event-calendar/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/event-calendar.tsx" title="components/event-calendar/event-calendar.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/use-event-calendar.ts" title="components/event-calendar/use-event-calendar.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/dates.ts" title="components/event-calendar/dates.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/shared.ts" title="components/event-calendar/shared.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/month-view.tsx" title="components/event-calendar/month-view.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/week-view.tsx" title="components/event-calendar/week-view.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/agenda-view.tsx" title="components/event-calendar/agenda-view.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/event-dialog.tsx" title="components/event-calendar/event-dialog.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/dictionary.ts" title="components/event-calendar/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/event-calendar/components/event-calendar/index.ts" title="components/event-calendar/index.ts" />
+
+<Step>Install the shadcn `button`, `dialog`, `input` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You write the data calls. The block does the rest.
+
+```tsx
+"use client"
+
+import { EventCalendar } from "@/components/event-calendar"
+import { createEvent, deleteEvent, listEvents, updateEvent } from "./actions"
+
+export function TeamCalendar() {
+  return (
+    <EventCalendar
+      timeZone="Africa/Cairo"
+      loadEvents={listEvents}
+      createEvent={createEvent}
+      updateEvent={updateEvent}
+      deleteEvent={deleteEvent}
+    />
+  )
+}
+```
+
+Every call answers `{ ok: true, ... }` or `{ ok: false, error }`. A thrown error counts as
+a failure. The `error` is shown to the user, so send a sentence, not a code.
+
+- `loadEvents({ from, to, firstDay, lastDay })` answers `{ ok: true, events }`. Return every
+  event that touches the range, including ones that started before it. `from` and `to` are
+  instants (`to` is not included). Use `firstDay` and `lastDay` to find all-day events.
+- `createEvent(input)` and `updateEvent(id, input)` answer `{ ok: true, event }`.
+  `event` is optional: the range is loaded again either way.
+- `deleteEvent(id)` answers `{ ok: true }`.
+
+## Dates and time zones
+
+- A timed event's `start` and `end` are ISO instants, such as `2026-03-04T09:00:00Z`.
+- An all-day event's `start` and `end` are dates, such as `2026-03-04`. **The end date is
+  included.** Calendar file formats usually exclude it, so convert if you import or export them.
+- `timeZone` is required. The grid, the form and the ranges use it, whatever the device says.
+  An unknown zone name throws.
+- A time skipped by a daylight-saving change moves forward. A repeated time means the first one,
+  and an event you don't retime keeps its exact instant.
+
+## Behaviour
+
+- Weeks start on Saturday in Arabic and Sunday in English. Set `weekStart` to change it.
+- A late answer for a range you have left is ignored.
+- A failed save or delete keeps the form and everything typed. Buttons stay locked during a call.
+- Delete asks first. Closing a changed form asks first.
+- In the month and week headers, arrow keys follow what you see, also in Arabic. Home, End,
+  Page Up and Page Down move by week edge and month.
+- Overlapping events in week view sit side by side.
+- The server renders an empty frame. The clock and screen size are read in the browser.
+
+## Your server must
+
+Check who may read, create, change and delete each event. `readOnly` only hides the buttons.
+Validate the title, notes and dates again, and limit how large a range can be asked for.
+
+## Not included
+
+Repeating events, invitations and guests, reminders, drag to move or resize, a day view,
+multiple calendars with colours, and import or export. A repeating event works only if your
+server expands it into one event per date, each with its own `id`.
+
+## API Reference
+
+### `<EventCalendar />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `timeZone` | `string` | | IANA name |
+| `loadEvents` | `(range) => Promise<...>` | | |
+| `createEvent` | `(input) => Promise<CalendarSaveResult>` | | leave out to remove "New event" |
+| `updateEvent` | `(id, input) => Promise<CalendarSaveResult>` | | leave out for read-only |
+| `deleteEvent` | `(id) => Promise<...>` | | leave out to remove Delete |
+| `weekStart` | `0` to `6` | `6` in Arabic, `0` in English | 0 is Sunday |
+| `now` | `number \| string \| Date` | device clock | marks today |
+| `defaultDate` | `"YYYY-MM-DD"` | today | |
+| `defaultView` | `"month" \| "week" \| "agenda"` | agenda on phones, else month | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<EventCalendarStrings>` | | per-key overrides |
+
+The agenda shows 30 days from the chosen date.
+
+`useEventCalendar(options)` is the loading and date logic without the markup.

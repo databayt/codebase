@@ -1,0 +1,133 @@
+---
+title: Mail Inbox
+description: Folders, a message list with search and paging, a plain-text reader, and compose, reply and forward. Arabic and English.
+component: true
+---
+
+<ComponentPreview name="mail-inbox-demo" />
+
+The preview keeps its mail in memory and sends nothing.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/mail-inbox
+pnpm codebase adopt mail-inbox --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update mail-inbox` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/mail-inbox/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/mail-inbox.tsx" title="components/mail-inbox/mail-inbox.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/use-mail-inbox.ts" title="components/mail-inbox/use-mail-inbox.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/mail.ts" title="components/mail-inbox/mail.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/message-list.tsx" title="components/mail-inbox/message-list.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/message-reader.tsx" title="components/mail-inbox/message-reader.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/composer.tsx" title="components/mail-inbox/composer.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/dictionary.ts" title="components/mail-inbox/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/index.ts" title="components/mail-inbox/index.ts" />
+
+<Step>Install the shadcn `button`, `input` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You connect your mail server. The block does the rest.
+
+```tsx
+"use client"
+
+import { MailInbox } from "@/components/mail-inbox"
+import { listFolders, listMessages, readMessage, send, setRead } from "./actions"
+
+export function Inbox({ email }: { email: string }) {
+  return (
+    <MailInbox
+      userAddress={email}
+      loadFolders={listFolders}
+      loadMessages={listMessages}
+      loadMessage={readMessage}
+      sendMail={send}
+      markRead={setRead}
+    />
+  )
+}
+```
+
+Every call answers `{ ok: true, ... }` or `{ ok: false, error }`. A thrown error counts as
+a failure. The `error` is shown to the user, so send a sentence, not a code.
+
+| Call | Answers |
+| --- | --- |
+| `loadFolders()` | `{ folders: [{ id, name, unread? }] }` |
+| `loadMessages({ folderId, query, cursor? })` | `{ messages, nextCursor? }`, newest first |
+| `loadMessage(id, folderId)` | `{ message }` with a plain-text `body` |
+| `sendMail({ to, cc, subject, body, replyTo?, forwardOf? })` | nothing else |
+| `markRead(id)` | nothing else |
+
+## Message bodies
+
+Bodies are shown as **plain text**. HTML is never rendered. Only `http`, `https` and
+`mailto` addresses become links, and they open in a new tab without a referrer. Turn HTML
+mail into text on your server.
+
+## Behaviour
+
+- Three panes when the block is wide, one at a time when it is narrow, with Back buttons.
+- A late answer for a folder, search or message you have left is ignored.
+- A failed send keeps the draft. A double click sends once.
+- Leaving a changed draft asks first, and so does closing the tab. Ctrl or Cmd + Enter sends.
+- Up and Down move through the message list.
+- An unread message is marked read when it opens.
+
+## Your server must
+
+Check who may read each folder and message, and who may send from which address. Validate the
+recipients and subject again, block line breaks in headers, and limit the send rate. Set the
+sender yourself; the block does not send one.
+
+## Not included
+
+HTML bodies, attachments (neither shown nor added), Bcc, saved drafts, delete, move and
+flags, threads, and push updates. There is a Refresh button. After a send the list goes back
+to its first page. The block cannot stop in-app navigation, so a draft is lost if your app
+moves to another route.
+
+## API Reference
+
+### `<MailInbox />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `loadFolders`, `loadMessages`, `loadMessage` | see above | | |
+| `sendMail` | `(mail) => Promise<...>` | | leave out for a read-only inbox |
+| `markRead` | `(id) => Promise<...>` | | |
+| `defaultFolderId` | `string` | first folder | |
+| `userAddress` | `string` | | left out of Reply all |
+| `timeZone` | `string` | device zone | for message dates |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<MailInboxStrings>` | | per-key overrides |
+| `className` | `string` | | on the outer box |
+
+`useMailInbox(options)` is the loading logic without the markup.

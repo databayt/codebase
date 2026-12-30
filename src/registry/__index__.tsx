@@ -5640,6 +5640,195 @@ export const Index: Record<string, Record<string, any>> = {
         "mobile": "component",
         "iframeHeight": "900px"
       }
+    },
+    "event-calendar": {
+      "name": "event-calendar",
+      "title": "Event Calendar",
+      "description": "Month, week and agenda calendar with create, edit and delete, time zone and daylight-saving aware, Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/event-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/event-calendar/event-calendar.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/use-event-calendar.ts",
+          "type": "registry:component",
+          "target": "components/event-calendar/use-event-calendar.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/dates.ts",
+          "type": "registry:component",
+          "target": "components/event-calendar/dates.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/shared.ts",
+          "type": "registry:component",
+          "target": "components/event-calendar/shared.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/month-view.tsx",
+          "type": "registry:component",
+          "target": "components/event-calendar/month-view.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/week-view.tsx",
+          "type": "registry:component",
+          "target": "components/event-calendar/week-view.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/agenda-view.tsx",
+          "type": "registry:component",
+          "target": "components/event-calendar/agenda-view.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/event-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/event-calendar/event-dialog.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/event-calendar/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/event-calendar/components/event-calendar/index.ts",
+          "type": "registry:component",
+          "target": "components/event-calendar/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "760px"
+      }
+    },
+    "mail-inbox": {
+      "name": "mail-inbox",
+      "title": "Mail Inbox",
+      "description": "Folders, searchable message list, plain-text reader and compose, reply and forward. Three panes or one. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/mail-inbox.tsx",
+          "type": "registry:component",
+          "target": "components/mail-inbox/mail-inbox.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/use-mail-inbox.ts",
+          "type": "registry:component",
+          "target": "components/mail-inbox/use-mail-inbox.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/mail.ts",
+          "type": "registry:component",
+          "target": "components/mail-inbox/mail.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/message-list.tsx",
+          "type": "registry:component",
+          "target": "components/mail-inbox/message-list.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/message-reader.tsx",
+          "type": "registry:component",
+          "target": "components/mail-inbox/message-reader.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/composer.tsx",
+          "type": "registry:component",
+          "target": "components/mail-inbox/composer.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/mail-inbox/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/mail-inbox/components/mail-inbox/index.ts",
+          "type": "registry:component",
+          "target": "components/mail-inbox/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "640px"
+      }
+    },
+    "notes": {
+      "name": "notes",
+      "title": "Notes",
+      "description": "Searchable, pinnable notes with a plain-text editor that autosaves in order, handles conflicts and undoes delete. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/notes/components/notes/notes.tsx",
+          "type": "registry:component",
+          "target": "components/notes/notes.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notes/components/notes/use-notes.ts",
+          "type": "registry:component",
+          "target": "components/notes/use-notes.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notes/components/notes/saver.ts",
+          "type": "registry:component",
+          "target": "components/notes/saver.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notes/components/notes/note-list.tsx",
+          "type": "registry:component",
+          "target": "components/notes/note-list.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notes/components/notes/note-editor.tsx",
+          "type": "registry:component",
+          "target": "components/notes/note-editor.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notes/components/notes/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/notes/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/notes/components/notes/index.ts",
+          "type": "registry:component",
+          "target": "components/notes/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "580px"
+      }
     }
   }
 }

@@ -1564,4 +1564,28 @@ export const Components: Record<string, any> = {
       ) || "cashier"
     return { default: mod.default || mod[exportName] }
   }),
+  "event-calendar": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/event-calendar/components/event-calendar/event-calendar")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "event-calendar"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "mail-inbox": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/mail-inbox/components/mail-inbox/mail-inbox")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "mail-inbox"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "notes": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/notes/components/notes/notes")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "notes"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

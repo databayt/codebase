@@ -1,0 +1,131 @@
+---
+title: Notes
+description: A searchable, pinnable list of notes with a plain-text editor that saves as you type. Arabic and English.
+component: true
+---
+
+<ComponentPreview name="notes-demo" />
+
+The preview keeps its notes in memory.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/notes
+pnpm codebase adopt notes --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update notes` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/notes/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/notes/components/notes/notes.tsx" title="components/notes/notes.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/notes/components/notes/use-notes.ts" title="components/notes/use-notes.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/notes/components/notes/saver.ts" title="components/notes/saver.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/notes/components/notes/note-list.tsx" title="components/notes/note-list.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/notes/components/notes/note-editor.tsx" title="components/notes/note-editor.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/notes/components/notes/dictionary.ts" title="components/notes/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/notes/components/notes/index.ts" title="components/notes/index.ts" />
+
+<Step>Install the shadcn `button`, `input` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You write the data calls. The block does the rest.
+
+```tsx
+"use client"
+
+import { Notes } from "@/components/notes"
+import { create, list, read, remove, restore, save, setPin } from "./actions"
+
+export function TeamNotes() {
+  return (
+    <Notes
+      loadNotes={list}
+      loadNote={read}
+      saveNote={save}
+      createNote={create}
+      deleteNote={remove}
+      restoreNote={restore}
+      pinNote={setPin}
+    />
+  )
+}
+```
+
+Every call answers `{ ok: true, ... }` or `{ ok: false, error }`. A thrown error counts as
+a failure. The `error` is shown to the user, so send a sentence, not a code.
+
+| Call | Answers |
+| --- | --- |
+| `loadNotes(query)` | `{ notes: [{ id, title, preview, updatedAt, pinned? }] }` |
+| `loadNote(id)` | `{ note: { id, body, revision?, readOnly? } }` |
+| `saveNote(id, { body, revision })` | `{ revision? }`, or `{ ok: false, conflict: { body, revision? } }` |
+| `createNote()` | `{ note }` |
+| `deleteNote(id)`, `restoreNote(id)`, `pinNote(id, pinned)` | nothing else |
+
+## Saving
+
+- A save starts 800 ms after the last key, and at once when you leave the note.
+- Saves of one note run one at a time, in order.
+- An answer never replaces what was typed after the request.
+- A failed save keeps the text and offers **Try again**. Typing again also retries.
+- To catch two people editing, keep a `revision` with each note. If the one sent is old,
+  answer with `conflict`. Saving stops until the user keeps their text or takes the other.
+- Closing the tab with unsaved text asks first. Unmounting sends what is left, but nothing
+  can show a failure after that, and a reload loses text that was never accepted.
+
+## Your server must
+
+Check who may read, change, delete and restore each note. `readOnly` only locks the editor.
+Limit the size of a body, compare the revision when you write, and build titles and previews
+yourself. `summarize` in `saver.ts` does it the way the list does.
+
+## Undo
+
+Delete asks first. With `restoreNote`, an Undo bar follows, so your server should keep a
+deleted note for a while. Without it, delete is final.
+
+## Not included
+
+Rich text, checklists, attachments, folders, sharing, live co-editing, paging of the list
+and automatic refresh of changes made elsewhere.
+
+## API Reference
+
+### `<Notes />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `loadNotes`, `loadNote`, `saveNote` | see above | | |
+| `createNote`, `deleteNote`, `restoreNote`, `pinNote` | see above | | leave out to remove the action |
+| `delay` | `number` | `800` | milliseconds |
+| `timeZone` | `string` | device zone | for list dates |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | language and direction |
+| `strings` | `Partial<NotesStrings>` | | per-key overrides |
+| `className` | `string` | | on the outer box |
+
+`useNotes(options)` is the logic without the markup. `createSaver(save, delay)` is the
+autosave queue alone, with no React in it.

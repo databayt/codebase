@@ -3609,4 +3609,177 @@ export const blocks: Registry["items"] = [
       iframeHeight: "900px",
     },
   },
+  {
+    name: "event-calendar",
+    title: "Event Calendar",
+    description: "Month, week and agenda calendar with create, edit and delete, time zone and daylight-saving aware, Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "dialog", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/event-calendar/components/event-calendar/event-calendar.tsx",
+        type: "registry:component",
+        target: "components/event-calendar/event-calendar.tsx",
+      },
+      {
+        path: "blocks/event-calendar/components/event-calendar/use-event-calendar.ts",
+        type: "registry:component",
+        target: "components/event-calendar/use-event-calendar.ts",
+      },
+      {
+        path: "blocks/event-calendar/components/event-calendar/dates.ts",
+        type: "registry:component",
+        target: "components/event-calendar/dates.ts",
+      },
+      {
+        path: "blocks/event-calendar/components/event-calendar/shared.ts",
+        type: "registry:component",
+        target: "components/event-calendar/shared.ts",
+      },
+      {
+        path: "blocks/event-calendar/components/event-calendar/month-view.tsx",
+        type: "registry:component",
+        target: "components/event-calendar/month-view.tsx",
+      },
+      {
+        path: "blocks/event-calendar/components/event-calendar/week-view.tsx",
+        type: "registry:component",
+        target: "components/event-calendar/week-view.tsx",
+      },
+      {
+        path: "blocks/event-calendar/components/event-calendar/agenda-view.tsx",
+        type: "registry:component",
+        target: "components/event-calendar/agenda-view.tsx",
+      },
+      {
+        path: "blocks/event-calendar/components/event-calendar/event-dialog.tsx",
+        type: "registry:component",
+        target: "components/event-calendar/event-dialog.tsx",
+      },
+      {
+        path: "blocks/event-calendar/components/event-calendar/dictionary.ts",
+        type: "registry:component",
+        target: "components/event-calendar/dictionary.ts",
+      },
+      {
+        path: "blocks/event-calendar/components/event-calendar/index.ts",
+        type: "registry:component",
+        target: "components/event-calendar/index.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "760px",
+    },
+  },
+  {
+    name: "mail-inbox",
+    title: "Mail Inbox",
+    description: "Folders, searchable message list, plain-text reader and compose, reply and forward. Three panes or one. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/mail-inbox/components/mail-inbox/mail-inbox.tsx",
+        type: "registry:component",
+        target: "components/mail-inbox/mail-inbox.tsx",
+      },
+      {
+        path: "blocks/mail-inbox/components/mail-inbox/use-mail-inbox.ts",
+        type: "registry:component",
+        target: "components/mail-inbox/use-mail-inbox.ts",
+      },
+      {
+        path: "blocks/mail-inbox/components/mail-inbox/mail.ts",
+        type: "registry:component",
+        target: "components/mail-inbox/mail.ts",
+      },
+      {
+        path: "blocks/mail-inbox/components/mail-inbox/message-list.tsx",
+        type: "registry:component",
+        target: "components/mail-inbox/message-list.tsx",
+      },
+      {
+        path: "blocks/mail-inbox/components/mail-inbox/message-reader.tsx",
+        type: "registry:component",
+        target: "components/mail-inbox/message-reader.tsx",
+      },
+      {
+        path: "blocks/mail-inbox/components/mail-inbox/composer.tsx",
+        type: "registry:component",
+        target: "components/mail-inbox/composer.tsx",
+      },
+      {
+        path: "blocks/mail-inbox/components/mail-inbox/dictionary.ts",
+        type: "registry:component",
+        target: "components/mail-inbox/dictionary.ts",
+      },
+      {
+        path: "blocks/mail-inbox/components/mail-inbox/index.ts",
+        type: "registry:component",
+        target: "components/mail-inbox/index.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "640px",
+    },
+  },
+  {
+    name: "notes",
+    title: "Notes",
+    description: "Searchable, pinnable notes with a plain-text editor that autosaves in order, handles conflicts and undoes delete. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/notes/components/notes/notes.tsx",
+        type: "registry:component",
+        target: "components/notes/notes.tsx",
+      },
+      {
+        path: "blocks/notes/components/notes/use-notes.ts",
+        type: "registry:component",
+        target: "components/notes/use-notes.ts",
+      },
+      {
+        path: "blocks/notes/components/notes/saver.ts",
+        type: "registry:component",
+        target: "components/notes/saver.ts",
+      },
+      {
+        path: "blocks/notes/components/notes/note-list.tsx",
+        type: "registry:component",
+        target: "components/notes/note-list.tsx",
+      },
+      {
+        path: "blocks/notes/components/notes/note-editor.tsx",
+        type: "registry:component",
+        target: "components/notes/note-editor.tsx",
+      },
+      {
+        path: "blocks/notes/components/notes/dictionary.ts",
+        type: "registry:component",
+        target: "components/notes/dictionary.ts",
+      },
+      {
+        path: "blocks/notes/components/notes/index.ts",
+        type: "registry:component",
+        target: "components/notes/index.ts",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "580px",
+    },
+  },
 ]
