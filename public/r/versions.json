@@ -138,6 +138,20 @@
     },
     "updatedAt": "2026-12-29T06:09:50.374Z"
   },
+  "booking": {
+    "version": "1.0.0",
+    "hash": "ccd06619fefebb352cff2c9970c0e0e0413df9e928d00101139f9842f51cd777",
+    "files": {
+      "src/registry/bases/base/blocks/booking/components/booking/booking.tsx": "2e5312bde2cce60cde4fa7b385126e08b6532e31b26b65c92c924f4badef7ba8",
+      "src/registry/bases/base/blocks/booking/components/booking/use-booking.ts": "31449ef31a145106cf8e0768bfc1fdaddf372ce6cd9ef83a139742bbd4967469",
+      "src/registry/bases/base/blocks/booking/components/booking/time.ts": "c29472f0ff5803f326fe59d32a48efe265ba9e5eac098704902183860b151798",
+      "src/registry/bases/base/blocks/booking/components/booking/day-picker.tsx": "cdb85fb46b91fc9912195ae5138f7b9df132127acfebfd2d7b8a715939bef1af",
+      "src/registry/bases/base/blocks/booking/components/booking/details.tsx": "638e3314bd5e3777368c2907e9a38e61a3cfa628bb93678b6c52dc3e93e3a1d1",
+      "src/registry/bases/base/blocks/booking/components/booking/dictionary.ts": "051d1104d568b4a791461469999b641e8dbb51d4e07924573f3d582ed570923a",
+      "src/registry/bases/base/blocks/booking/components/booking/index.ts": "4882488b39cc06e48ace4c2ad724426f42522333c94a8db3270d6753be85c461"
+    },
+    "updatedAt": "2026-12-30T17:38:42.614Z"
+  },
   "brochure-01": {
     "version": "1.0.0",
     "hash": "ff754bde86bf68e0d4ccb8e50da9fbacff3777372752405cf374181b896b75de",
@@ -246,6 +260,20 @@
       "src/components/atom/chat.tsx": "073c9dbf2fcc9ff99d8979ecb2940a5d82dacde93252f53f3680da8be89a256a"
     },
     "updatedAt": "2026-12-02T05:07:46.738Z"
+  },
+  "chatbot": {
+    "version": "1.0.0",
+    "hash": "87d7ac2a9467a34b7735643c45b16eedb9e188721f12c0f71c9c6e3b75824c67",
+    "files": {
+      "src/registry/bases/base/blocks/chatbot/components/chatbot/chatbot.tsx": "489ca22c69936cd7df3ff45ed25730966aae88a5863e967df6ef0a4abf136e04",
+      "src/registry/bases/base/blocks/chatbot/components/chatbot/message-list.tsx": "f32b20d798958807d065fd2a98bcee2f763c2f8ad29680748572edc490cd59da",
+      "src/registry/bases/base/blocks/chatbot/components/chatbot/use-chat.ts": "db6b6e05c8132ad54e2e915f51799bcd1854d04442c5fc73a6e32ec5b4782774",
+      "src/registry/bases/base/blocks/chatbot/components/chatbot/rich-text.tsx": "0233e8011305d6480986cbffbd644c99e944dd5de3fd8b659034a6d50eb68f55",
+      "src/registry/bases/base/blocks/chatbot/components/chatbot/safe-text.ts": "a1607ecbff4119c4e63cd5a4424e88118c27585d5b0cd6f0a3523772f7f38605",
+      "src/registry/bases/base/blocks/chatbot/components/chatbot/dictionary.ts": "7ca692aac8b841917f87985127242edb9fa2b4b074c6f243c27ef9fa1d465b2e",
+      "src/registry/bases/base/blocks/chatbot/components/chatbot/index.ts": "2ec2f924946fb85389adfd29ca3b4a4948d9b1635edbe7ccc85d00dfb57666bc"
+    },
+    "updatedAt": "2026-12-30T17:38:42.614Z"
   },
   "confetti": {
     "version": "1.0.0",
@@ -1262,6 +1290,20 @@
       "src/components/atom/phone-input.tsx": "9b42b5746595deb50d131b97eda6689d76f08a48996ab251d80f191a77ba82bc"
     },
     "updatedAt": "2026-12-29T06:09:50.374Z"
+  },
+  "pipeline-board": {
+    "version": "1.0.0",
+    "hash": "bcd8b8c64fd169cad162cc199a79a42a58b2748728134f1eac723a7bf482941b",
+    "files": {
+      "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/pipeline-board.tsx": "91671860ca7a5642ae5e0732ce87c525165fb4646d147275aa71e2a443d1ff91",
+      "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/use-pipeline-moves.ts": "e18ba5fd24ac4a9847ac2260d68ffc24264d5539577dd3ba45047d70f085f620",
+      "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/use-card-drag.ts": "c33f240e2fee3e7ef67d02d111b27d7b839de64becc74d703984e582cb865241",
+      "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/move-menu.tsx": "1cfeb6aa732b5a884fd020f9b7d76bf6ee238847fa1d5ea5f93e341b89cf0f38",
+      "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/reason-dialog.tsx": "5f0f7b995064c5af53a7298d486469e43649d4a43779f3e031616b654048ebd8",
+      "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/dictionary.ts": "cf0cbe14e6b1b6454dcece6e767204847e1de45cf35aafc5bc4cf097c9779222",
+      "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/index.ts": "a271e00bddfe81932199d365289d9f4cb7072c3985ec3feaffb3991bba4ceab4"
+    },
+    "updatedAt": "2026-12-30T17:38:42.614Z"
   },
   "price": {
     "version": "1.0.1",

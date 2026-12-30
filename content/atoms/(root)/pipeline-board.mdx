@@ -1,0 +1,125 @@
+---
+title: Pipeline Board
+description: Cards that move between stages. A move shows at once and is saved behind it, and a refused move puts the card back with the reason.
+component: true
+---
+
+<ComponentPreview name="pipeline-board-demo" />
+
+The preview fakes the server with a short delay. It refuses a move straight from To do to Done.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/pipeline-board
+pnpm codebase adopt pipeline-board --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update pipeline-board` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/pipeline-board/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/pipeline-board.tsx" title="components/pipeline-board/pipeline-board.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/use-pipeline-moves.ts" title="components/pipeline-board/use-pipeline-moves.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/use-card-drag.ts" title="components/pipeline-board/use-card-drag.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/move-menu.tsx" title="components/pipeline-board/move-menu.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/reason-dialog.tsx" title="components/pipeline-board/reason-dialog.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/dictionary.ts" title="components/pipeline-board/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/index.ts" title="components/pipeline-board/index.ts" />
+
+<Step>Install the shadcn `button`, `dialog`, `dropdown-menu`, `input`, `sheet` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You give the stages, the cards and one server call.
+
+```tsx
+"use client"
+
+import { PipelineBoard } from "@/components/pipeline-board"
+import { moveTask } from "./actions"
+
+const stages = [
+  { id: "todo", name: "To do" },
+  { id: "done", name: "Done" },
+  { id: "dropped", name: "Dropped", reason: "required" as const },
+]
+
+export function Tasks({ tasks }) {
+  return (
+    <PipelineBoard
+      stages={stages}
+      cards={tasks}
+      onMove={moveTask}
+      renderDetail={(task) => <p>{task.subtitle}</p>}
+    />
+  )
+}
+```
+
+A card is `{ id, stageId, title, subtitle?, tags? }`. `moveTask` receives
+`{ cardId, from, to, reason? }` and answers `{ ok: true }` or `{ ok: false, error }`. The
+`error` is shown to the user, so send a sentence.
+
+## What your server must do
+
+- Check that the user may move this card.
+- Check that the card is still in `from`. Another person may have moved it.
+- Check the move is allowed, and that a required reason is there and not too long.
+
+## Behaviour
+
+- **Moves show at once.** A spinner stays on the card until the server answers.
+- **One card, one request at a time.** A second move waits for the first.
+- **A refused move** puts the card back and shows your message. If a newer move is
+  already waiting, the card stays with the newer one, which is then sent.
+- **Your data wins.** When a card's `stageId` prop changes, the board follows it.
+- **Reasons** are kept until the server accepts the move, so closing the dialog or a
+  refusal loses nothing.
+- **Every card has a Move menu** for keyboard and touch. Dragging by the grip is an extra
+  for a mouse or pen.
+- **On a phone** one stage shows at a time.
+
+## Limits
+
+- No order inside a column. Cards keep the order of `cards`.
+- No dragging by touch.
+- Search looks at the title, subtitle and tags of the cards you passed.
+- A reload drops moves that have not been answered.
+
+## API Reference
+
+### `<PipelineBoard />`
+
+| Prop | Type | |
+| --- | --- | --- |
+| `stages` | `PipelineStage[]` | `{ id, name, reason?: "required" \| "optional" }` |
+| `cards` | `PipelineCard[]` | |
+| `onMove` | `(move) => Promise<MoveResult>` | |
+| `canMove` | `(card, stageId) => boolean` | hides a stage from a card's menu |
+| `renderDetail` | `(card) => ReactNode` | the body of the card panel |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` |
+| `strings` | `Partial<PipelineBoardStrings>` | per-key overrides |
+
+`usePipelineMoves(cards, onMove, onMoved)` is the move queue without the markup.

@@ -1,0 +1,131 @@
+---
+title: Chatbot
+description: A launcher and chat panel for streaming answers, with stop, retry and suggested questions. You bring the function that answers.
+component: true
+---
+
+<ComponentPreview name="chatbot-demo" />
+
+The preview answers with fixed text.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/chatbot
+pnpm codebase adopt chatbot --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update chatbot` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/chatbot/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/chatbot/components/chatbot/chatbot.tsx" title="components/chatbot/chatbot.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/chatbot/components/chatbot/message-list.tsx" title="components/chatbot/message-list.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/chatbot/components/chatbot/use-chat.ts" title="components/chatbot/use-chat.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/chatbot/components/chatbot/rich-text.tsx" title="components/chatbot/rich-text.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/chatbot/components/chatbot/safe-text.ts" title="components/chatbot/safe-text.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/chatbot/components/chatbot/dictionary.ts" title="components/chatbot/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/chatbot/components/chatbot/index.ts" title="components/chatbot/index.ts" />
+
+<Step>Install the shadcn `button` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+`send` receives the conversation and returns text in pieces.
+
+```tsx
+"use client"
+
+import { Chatbot, type SendChat } from "@/components/chatbot"
+import { askAssistant } from "./ask-assistant"
+
+// `askAssistant` is yours. It calls your server and yields the answer as it arrives.
+const send: SendChat = (messages, { signal }) => askAssistant(messages, signal)
+
+export function Help() {
+  return <Chatbot send={send} suggestions={["How do I change my email?"]} />
+}
+```
+
+## What your server must do
+
+- Keep your keys and instructions on the server.
+- Treat every message as untrusted, including earlier assistant ones. The browser sends
+  them all back.
+- Limit who can call, how often, and how long a message and a history can be.
+- Stop working when the request is cancelled.
+
+## Behaviour
+
+- **Enter sends** and Shift+Enter starts a new line. Enter that ends an input method
+  composition does not send.
+- **Stop** ends the answer at once and keeps what arrived, even if your function ignores
+  the signal.
+- **A thrown error or an empty answer** shows a short notice with Try again. The text of
+  the error is not shown.
+- **Try again** drops the last answer and asks for it once more.
+- **Scrolling** follows the answer only while the reader is at the end.
+- **Screen readers** hear each finished answer once, not every piece.
+- **Closing the panel** keeps the draft and lets the answer finish.
+
+## Text
+
+Answers are shown with paragraphs, headings, lists, bold, inline code, code blocks and
+links. Only `http`, `https` and `mailto` links become links. Nothing is read as HTML.
+Tables, images and italics show as written.
+
+## Keeping the history
+
+It lives in memory. To keep it, pass `initialMessages` and `onMessagesChange`:
+
+```tsx
+<Chatbot send={send} initialMessages={saved} onMessagesChange={save} />
+```
+
+`onMessagesChange` runs when a message is sent and when an answer ends. New chat calls it
+with an empty list. What you load back is shown to the user, so store it per user.
+
+## Limits
+
+- One conversation. No list of past chats, no files and no voice.
+- On a phone the panel fills the screen. The page behind it is not locked.
+- A very long history is all drawn at once.
+
+## API Reference
+
+### `<Chatbot />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `send` | `SendChat` | | `(messages, { signal }) => AsyncIterable<string>` |
+| `initialMessages` | `ChatMessage[]` | `[]` | read once |
+| `onMessagesChange` | `(messages) => void` | | |
+| `suggestions` | `string[]` | `[]` | |
+| `defaultOpen` | `boolean` | `false` | |
+| `maxLength` | `number` | `4000` | characters per message |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<ChatbotStrings>` | | per-key overrides |
+| `className` | `string` | | on the launcher and the panel |
+
+`useChat(options)` is the conversation without the markup.

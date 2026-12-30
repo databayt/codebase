@@ -64,6 +64,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "book-cover-demo",
       "filePath": "src/examples/base/book-cover-demo.tsx"
     },
+    "booking-demo": {
+      "name": "booking-demo",
+      "filePath": "src/examples/base/booking-demo.tsx"
+    },
     "button-group-demo": {
       "name": "button-group-demo",
       "filePath": "src/examples/base/button-group-demo.tsx"
@@ -103,6 +107,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "chat-primitives-demo": {
       "name": "chat-primitives-demo",
       "filePath": "src/examples/base/chat-primitives-demo.tsx"
+    },
+    "chatbot-demo": {
+      "name": "chatbot-demo",
+      "filePath": "src/examples/base/chatbot-demo.tsx"
     },
     "combobox-demo": {
       "name": "combobox-demo",
@@ -311,6 +319,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "phone-input-demo": {
       "name": "phone-input-demo",
       "filePath": "src/examples/base/phone-input-demo.tsx"
+    },
+    "pipeline-board-demo": {
+      "name": "pipeline-board-demo",
+      "filePath": "src/examples/base/pipeline-board-demo.tsx"
     },
     "price-demo": {
       "name": "price-demo",

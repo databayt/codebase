@@ -1588,4 +1588,28 @@ export const Components: Record<string, any> = {
       ) || "notes"
     return { default: mod.default || mod[exportName] }
   }),
+  "booking": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/booking/components/booking/booking")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "booking"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "pipeline-board": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/pipeline-board/components/pipeline-board/pipeline-board")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "pipeline-board"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "chatbot": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/chatbot/components/chatbot/chatbot")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "chatbot"
+    return { default: mod.default || mod[exportName] }
+  }),
 }

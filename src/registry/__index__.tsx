@@ -5829,6 +5829,176 @@ export const Index: Record<string, Record<string, any>> = {
         "mobile": "component",
         "iframeHeight": "580px"
       }
+    },
+    "booking": {
+      "name": "booking",
+      "title": "Booking",
+      "description": "Pick a service, day and time, enter contact details and confirm. Time zone aware, safe to retry, Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/booking/components/booking/booking.tsx",
+          "type": "registry:component",
+          "target": "components/booking/booking.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/booking/components/booking/use-booking.ts",
+          "type": "registry:component",
+          "target": "components/booking/use-booking.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/booking/components/booking/time.ts",
+          "type": "registry:component",
+          "target": "components/booking/time.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/booking/components/booking/day-picker.tsx",
+          "type": "registry:component",
+          "target": "components/booking/day-picker.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/booking/components/booking/details.tsx",
+          "type": "registry:component",
+          "target": "components/booking/details.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/booking/components/booking/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/booking/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/booking/components/booking/index.ts",
+          "type": "registry:component",
+          "target": "components/booking/index.ts"
+        }
+      ],
+      "categories": [
+        "ordering"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "760px"
+      }
+    },
+    "pipeline-board": {
+      "name": "pipeline-board",
+      "title": "Pipeline Board",
+      "description": "Cards in stages, moved by menu or drag. Moves show at once, save in order and roll back when refused. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "dropdown-menu",
+        "input",
+        "sheet",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/pipeline-board.tsx",
+          "type": "registry:component",
+          "target": "components/pipeline-board/pipeline-board.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/use-pipeline-moves.ts",
+          "type": "registry:component",
+          "target": "components/pipeline-board/use-pipeline-moves.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/use-card-drag.ts",
+          "type": "registry:component",
+          "target": "components/pipeline-board/use-card-drag.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/move-menu.tsx",
+          "type": "registry:component",
+          "target": "components/pipeline-board/move-menu.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/reason-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/pipeline-board/reason-dialog.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/pipeline-board/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/pipeline-board/components/pipeline-board/index.ts",
+          "type": "registry:component",
+          "target": "components/pipeline-board/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "640px"
+      }
+    },
+    "chatbot": {
+      "name": "chatbot",
+      "title": "Chatbot",
+      "description": "Chat panel with streaming answers, stop, retry and safe rich text. Bring your own async send function. Arabic and English.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "button",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/bases/base/blocks/chatbot/components/chatbot/chatbot.tsx",
+          "type": "registry:component",
+          "target": "components/chatbot/chatbot.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/chatbot/components/chatbot/message-list.tsx",
+          "type": "registry:component",
+          "target": "components/chatbot/message-list.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/chatbot/components/chatbot/use-chat.ts",
+          "type": "registry:component",
+          "target": "components/chatbot/use-chat.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/chatbot/components/chatbot/rich-text.tsx",
+          "type": "registry:component",
+          "target": "components/chatbot/rich-text.tsx"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/chatbot/components/chatbot/safe-text.ts",
+          "type": "registry:component",
+          "target": "components/chatbot/safe-text.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/chatbot/components/chatbot/dictionary.ts",
+          "type": "registry:component",
+          "target": "components/chatbot/dictionary.ts"
+        },
+        {
+          "path": "src/registry/bases/base/blocks/chatbot/components/chatbot/index.ts",
+          "type": "registry:component",
+          "target": "components/chatbot/index.ts"
+        }
+      ],
+      "categories": [
+        "dashboard"
+      ],
+      "meta": {
+        "level": "block",
+        "mobile": "component",
+        "iframeHeight": "700px"
+      }
     }
   }
 }

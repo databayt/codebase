@@ -1,0 +1,127 @@
+---
+title: Booking
+description: Pick a service, a day and a time, leave contact details and confirm. The block never books the same attempt twice and copes with a time that was just taken.
+component: true
+---
+
+<ComponentPreview name="booking-demo" />
+
+The preview fakes the server with a short delay.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/booking
+pnpm codebase adopt booking --repo .
+```
+
+`adopt` records the install in `codebase.lock.json` so `pnpm codebase status` and
+`pnpm codebase update booking` track it.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy these files into `components/booking/`.</Step>
+
+<ComponentSource src="src/registry/bases/base/blocks/booking/components/booking/booking.tsx" title="components/booking/booking.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/booking/components/booking/use-booking.ts" title="components/booking/use-booking.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/booking/components/booking/time.ts" title="components/booking/time.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/booking/components/booking/day-picker.tsx" title="components/booking/day-picker.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/booking/components/booking/details.tsx" title="components/booking/details.tsx" />
+<ComponentSource src="src/registry/bases/base/blocks/booking/components/booking/dictionary.ts" title="components/booking/dictionary.ts" />
+<ComponentSource src="src/registry/bases/base/blocks/booking/components/booking/index.ts" title="components/booking/index.ts" />
+
+<Step>Install the shadcn `button`, `input` and `textarea`.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+You give the list of things to book and two server calls.
+
+```tsx
+"use client"
+
+import { Booking } from "@/components/booking"
+import { confirmBooking, freeSlots } from "./actions"
+
+export function BookAVisit() {
+  return (
+    <Booking
+      resources={[{ id: "check", name: "Quick check", price: 1000 }]}
+      currency="USD"
+      timeZone="Europe/London"
+      loadSlots={freeSlots}
+      confirm={confirmBooking}
+    />
+  )
+}
+```
+
+`freeSlots` answers `{ ok: true, slots: [{ start, end }] }` or `{ ok: false, error }`.
+`start` and `end` are ISO instants. `confirmBooking` answers `{ ok: true, reference }` or
+`{ ok: false, error, taken }`. The `error` is shown to the user, so send a sentence.
+
+## What your server must do
+
+The browser can send anything, so check it all again.
+
+- Check that the resource exists and the slot is one you offer.
+- Check that the slot is still free, inside the same transaction that books it.
+- Read the price from your own data. `shownPrice` is only what the user saw.
+- Validate the name, email, phone and note, and limit how often one caller can book.
+- Store `idempotencyKey` with the booking. A repeat of a key returns that booking.
+
+## Behaviour
+
+- **One key per booking.** A retry of the same slot and details sends the same key. A
+  change to either sends a new one.
+- **A taken slot** (`taken: true`) returns the user to the times, loads the day again and
+  keeps the contact details.
+- **Late answers are ignored.** Only the newest request for times is shown.
+- **Times** are shown in the `timeZone` you pass. A slot belongs to the day it starts on in
+  that zone. When a clock change repeats an hour, both start times show their offset.
+- **The calendar** works with the arrow, Home, End and Page keys. In Arabic the left arrow
+  goes to the next day.
+
+## Limits
+
+- No payment.
+- Nothing is saved in the browser. A reload starts over, with a new key.
+- One slot per booking. There is no cancel or change screen.
+- A day is only greyed out when `isDayOpen` says it is closed.
+- The calendar is Gregorian, and digits are Latin in both languages.
+
+## API Reference
+
+### `<Booking />`
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `resources` | `BookingResource[]` | | `{ id, name, description?, price? }` |
+| `timeZone` | `string` | | IANA name |
+| `loadSlots` | `(query) => Promise<SlotsResult>` | | `{ resourceId, day, timeZone, from, to }` |
+| `confirm` | `(request) => Promise<ConfirmResult>` | | |
+| `currency` | `string` | | needed to show prices, which are minor units |
+| `daysAhead` | `number` | `90` | |
+| `isDayOpen` | `(day, resourceId) => boolean` | every day | |
+| `weekStartsOn` | `number` | `0` in English, `6` in Arabic | |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<BookingStrings>` | | per-key overrides |
+
+`useBooking(options)` is the same logic without the markup.
