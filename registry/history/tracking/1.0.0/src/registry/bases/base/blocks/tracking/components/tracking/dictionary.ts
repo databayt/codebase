@@ -1,0 +1,58 @@
+const en = {
+  heading: "Tracking", code: "Code",
+  state: { active: "On its way", done: "Arrived", cancelled: "Cancelled" },
+  eta: "Expected between", timesIn: "Times are shown in", progress: "Progress", route: "Route",
+  here: "Last passed", next: "Next", done: "Done", waiting: "Not yet",
+  updated: "Last report", stale: "This may be out of date. No report has come in for a while.",
+  offline: "We cannot get updates right now. Still trying.",
+  refresh: "Refresh", refreshing: "Refreshing",
+  problem: "Problem reported",
+  contact: "Contact", share: "Share", copied: "Link copied.", copyByHand: "Copy this link",
+  lookupTitle: "Follow by code", lookupLabel: "Your tracking code", lookup: "Show", looking: "Looking",
+  lookupEmpty: "Enter your code first.",
+  lookupNothing: "There is nothing we can show for that code. Check it and try again.",
+  lookupFailed: "We could not connect. Try again.",
+  another: "Use another code",
+  nothing: "There is nothing to follow.",
+  operator: "Update this trip", reach: "Mark as reached", confirmReach: "Record that this stop was reached?",
+  confirm: "Yes, record it", cancel: "Cancel",
+  reason: "What is the problem?", report: "Report problem", needReason: "Describe the problem first.",
+  sending: "Sending", reached: "Recorded as reached.", reported: "Problem recorded.",
+  notRecorded: "The server answered but did not record that.",
+  changed: "This changed elsewhere. What you see is current.",
+  failed: "No confirmation came back. Try again; it will not be counted twice.",
+  retry: "Try again",
+  lost: "An update was not confirmed for code",
+}
+
+export type TrackingStrings = typeof en
+export type TrackingLang = "en" | "ar"
+
+const ar: TrackingStrings = {
+  heading: "التتبّع", code: "الرمز",
+  state: { active: "في الطريق", done: "وصل", cancelled: "أُلغي" },
+  eta: "الوصول المتوقع بين", timesIn: "الأوقات معروضة حسب", progress: "مراحل الحالة", route: "خط السير",
+  here: "آخر محطة مرّ بها", next: "التالية", done: "تمّت", waiting: "لم تحن بعد",
+  updated: "آخر إفادة", stale: "قد تكون هذه المعلومات قديمة، فلم تصل إفادة منذ مدة.",
+  offline: "تعذّر جلب التحديثات الآن، وما زلنا نحاول.",
+  refresh: "تحديث", refreshing: "جارٍ التحديث",
+  problem: "أُبلغ عن مشكلة",
+  contact: "تواصل", share: "مشاركة", copied: "نُسخ الرابط.", copyByHand: "انسخ هذا الرابط",
+  lookupTitle: "تتبّع بالرمز", lookupLabel: "رمز التتبّع", lookup: "اعرض", looking: "جارٍ البحث",
+  lookupEmpty: "أدخل الرمز أولًا.",
+  lookupNothing: "لا يوجد ما نعرضه لهذا الرمز. تأكد منه ثم حاول مجددًا.",
+  lookupFailed: "تعذّر الاتصال. حاول مجددًا.",
+  another: "استخدم رمزًا آخر",
+  nothing: "لا يوجد ما يمكن تتبّعه.",
+  operator: "تحديث الرحلة", reach: "سجّل الوصول", confirmReach: "أتسجّل أن هذه المحطة بُلغت؟",
+  confirm: "نعم، سجّل", cancel: "إلغاء",
+  reason: "ما المشكلة؟", report: "أبلغ عن مشكلة", needReason: "صف المشكلة أولًا.",
+  sending: "جارٍ الإرسال", reached: "سُجّل الوصول.", reported: "سُجّلت المشكلة.",
+  notRecorded: "ردّ الخادم لكنه لم يسجّل ذلك.",
+  changed: "تغيّرت البيانات من مكان آخر، وما تراه هو الأحدث.",
+  failed: "لم يصلنا تأكيد. أعد المحاولة، ولن تُحتسب مرتين.",
+  retry: "أعد المحاولة",
+  lost: "لم يُؤكَّد تحديث للرمز",
+}
+
+export const TRACKING_DICTIONARY: Record<TrackingLang, TrackingStrings> = { en, ar }

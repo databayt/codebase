@@ -1,0 +1,126 @@
+---
+title: Timesheet
+description: One person's week of hours by project and day, with a timer, notes, draft saves and approval states.
+component: true
+---
+
+<ComponentPreview name="timesheet-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+A week grid for one person. Each row is a project and task, each column a day.
+
+- Type `7.5`, `7:30` or Arabic digits. Totals are kept in whole minutes.
+- A value that could be read two ways, such as `730` or `7.30`, is refused.
+- On wide screens the arrow keys and Enter move between cells. On phones it shows one day at a time.
+- Each cell can hold a note.
+- The daily limit and overlap warnings come from your app. They warn and do not block.
+- A timer adds to the sheet. Your app keeps it, so it survives a reload.
+- A submitted or approved week is read only. A returned week shows the reason.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/timesheet
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button textarea
+```
+
+<Step>Copy the files of `components/timesheet` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Timesheet } from "@/components/timesheet"
+
+export function MyWeek({ sheet, tasks, timer, serverNow }) {
+  return (
+    <Timesheet
+      sheet={sheet}
+      tasks={tasks}
+      dailyMax={600}
+      timer={timer}
+      serverNow={serverNow}
+      onSave={saveWeek}
+      onSubmit={submitWeek}
+      onStartTimer={startTimer}
+      onStopTimer={stopTimer}
+    />
+  )
+}
+```
+
+`onSave` gets `{ weekStart, version, entries, idempotencyKey }`. `entries` is the
+whole week. `onSubmit` gets `{ weekStart, version, idempotencyKey }`. Both answer
+one of:
+
+- `{ ok: true, sheet }` with the week as recorded and its new version.
+- `{ ok: false, conflict: true, sheet }` with the week as it is now.
+- `{ ok: false, error? }`. A throw counts the same.
+
+`onStartTimer` answers `{ ok: true, timer }`. `onStopTimer` answers like `onSave`,
+with the recorded time already in the sheet.
+
+## What the server must do
+
+- Check that the week belongs to the caller.
+- Refuse a `version` that is not the current one and answer with a conflict.
+- Raise `version` on every change, including a status change.
+- Refuse changes to a submitted or approved week.
+- Check every entry: the task, the day, and whole minutes from 0 to 1440.
+- Enforce your own daily limit and overlap rules.
+- Store `idempotencyKey` with what was recorded. A repeat returns that answer. Do not store a refusal.
+- Keep the timer and work out its length from your own clock.
+
+## API Reference
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `sheet` | `Sheet` | | `weekStart`, `version`, `status`, `reason?`, `entries` |
+| `tasks` | `{ id, project, task? }[]` | | what can be logged |
+| `onSave` | `(request) => Promise<SheetResult>` | | |
+| `onSubmit` | `(request) => Promise<SheetResult>` | | |
+| `lastWeekTasks` | `string[]` | | adds a button that copies these rows, not their hours |
+| `dailyMax` | `number` | | minutes |
+| `warnings` | `{ day, message }[]` | | shown under the grid |
+| `timer` | `{ taskId, startedAt } \| null` | | the running timer |
+| `serverNow` | `string` | | your server's clock, for the elapsed time |
+| `onStartTimer`, `onStopTimer` | functions | | the timer shows when both are given |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<TimesheetStrings>` | | per-key overrides |
+
+## Limits
+
+- Change the `sheet` prop to show another week. There are no week buttons.
+- Unsaved typing is kept in memory only. The browser asks before leaving.
+- A week changed elsewhere is reported cell by cell. Saving again keeps what you typed.
+- Submitting takes two presses. There is no way to take a submission back.
+- A row with no hours and no note is not saved.
+- No overtime split, leave types, rates or export.
+- A call that never answers keeps the buttons busy. Give your calls a time limit.

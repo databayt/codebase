@@ -1,0 +1,124 @@
+---
+title: Tracking
+description: Follow a delivery or a trip with status steps, an arrival range, stops on a line, live updates and an operator mode.
+component: true
+---
+
+<ComponentPreview name="tracking-demo" />
+
+The preview fakes the server with a short delay.
+
+## About
+
+One page for the person waiting, with an optional part for the person on the way.
+
+- Status steps and stops with their times, in the zone you name.
+- Estimated arrival as a range.
+- The route is a simple line of your stops. There is no map library. Pass your own map as `map`.
+- The age of the last report is counted from `serverNow`, not the device clock.
+- Updates are polled. Polling pauses while the tab is hidden and slows down after failures.
+- Without an `item`, a form asks for a code.
+- With `onReach` or `onProblem`, an operator can record the next stop or a problem.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @codebase/tracking
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the shadcn components it uses.</Step>
+
+```bash
+npx shadcn@latest add button input textarea
+```
+
+<Step>Copy the files of `components/tracking` into your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Tracking } from "@/components/tracking"
+
+export function Follow({ item, serverNow }) {
+  return (
+    <Tracking
+      item={item}
+      serverNow={serverNow}
+      timeZone="Africa/Cairo"
+      onRefresh={readItem}
+    />
+  )
+}
+
+export function FollowByCode() {
+  return <Tracking timeZone="Africa/Cairo" onLookup={findByCode} onRefresh={readItem} />
+}
+```
+
+`onLookup(code)` and `onRefresh({ id, code })` answer `{ ok: true, item, serverNow }`
+or `{ ok: false }`. `onReach` gets `{ id, version, stopId, idempotencyKey }` and
+`onProblem` gets `{ id, version, reason, idempotencyKey }`. Both answer one of:
+
+- `{ ok: true, item, serverNow }` with the item as recorded.
+- `{ ok: false, conflict: true, item, serverNow }` with the item as it is now.
+- `{ ok: false, error? }`. A throw counts the same.
+
+## What the server must do
+
+- For a lookup, answer `{ ok: false }` the same way for a code that does not exist
+  and for one the caller may not see. Take about the same time for both. Do not
+  throw for one and return for the other.
+- Limit how often codes can be tried, and make codes hard to guess.
+- Send only what this caller may see. A public page should not carry phone numbers or addresses.
+- Check again on every read, by `id`, that the caller may see the item.
+- Check that the caller is the operator before recording anything.
+- Refuse a `version` that is not the current one and answer with a conflict.
+- Store `idempotencyKey` with what was recorded. A repeat returns that answer. Do not store a refusal.
+- Raise `version` on every change.
+
+## API Reference
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `item` | `TrackingItem` | | leave out to ask for a code |
+| `serverNow` | `string` | | your server's clock when the item was read. Required with `item` |
+| `timeZone` | `string` | | an IANA zone. An unknown one shows UTC |
+| `onRefresh` | `(request) => Promise<ReadResult>` | | turns on polling |
+| `onLookup` | `(code) => Promise<ReadResult>` | | |
+| `onReach` | `(request) => Promise<ChangeResult>` | | |
+| `onProblem` | `(request) => Promise<ChangeResult>` | | |
+| `pollSeconds` | `number` | `30` | |
+| `staleAfter` | `number` | `300` | seconds |
+| `map` | `ReactNode` | | shown above the route |
+| `lang` | `"en" \| "ar"` | `[lang]` param, then `en` | |
+| `strings` | `Partial<TrackingStrings>` | | per-key overrides |
+
+## Limits
+
+- Contact links are http, https, mailto or tel only.
+- A recorded stop cannot be undone here. It asks for confirmation first.
+- A problem cannot be cleared here.
+- An unanswered operator update is kept while the page stays open. It is not sent again on its own.
+- A change to the same item must raise `version`, or arrive with a later `serverNow`.
+- A call that never answers stops further updates. Give your calls a time limit.
+- No notifications, live GPS, or list of several items.

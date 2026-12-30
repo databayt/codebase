@@ -192,6 +192,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "divider-with-text-demo",
       "filePath": "src/examples/base/divider-with-text-demo.tsx"
     },
+    "document-checklist-demo": {
+      "name": "document-checklist-demo",
+      "filePath": "src/examples/base/document-checklist-demo.tsx"
+    },
     "empty-state-demo": {
       "name": "empty-state-demo",
       "filePath": "src/examples/base/empty-state-demo.tsx"
@@ -291,6 +295,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "invoice-editor-demo": {
       "name": "invoice-editor-demo",
       "filePath": "src/examples/base/invoice-editor-demo.tsx"
+    },
+    "job-board-demo": {
+      "name": "job-board-demo",
+      "filePath": "src/examples/base/job-board-demo.tsx"
     },
     "kpi-card-demo": {
       "name": "kpi-card-demo",
@@ -412,6 +420,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "price-demo",
       "filePath": "src/examples/base/price-demo.tsx"
     },
+    "profile-page-demo": {
+      "name": "profile-page-demo",
+      "filePath": "src/examples/base/profile-page-demo.tsx"
+    },
     "progressive-blur-demo": {
       "name": "progressive-blur-demo",
       "filePath": "src/examples/base/progressive-blur-demo.tsx"
@@ -516,6 +528,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       "name": "theme-provider-demo",
       "filePath": "src/examples/base/theme-provider-demo.tsx"
     },
+    "timesheet-demo": {
+      "name": "timesheet-demo",
+      "filePath": "src/examples/base/timesheet-demo.tsx"
+    },
     "timetable-demo": {
       "name": "timetable-demo",
       "filePath": "src/examples/base/timetable-demo.tsx"
@@ -523,6 +539,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "toolbar-demo": {
       "name": "toolbar-demo",
       "filePath": "src/examples/base/toolbar-demo.tsx"
+    },
+    "tracking-demo": {
+      "name": "tracking-demo",
+      "filePath": "src/examples/base/tracking-demo.tsx"
     },
     "two-buttons-demo": {
       "name": "two-buttons-demo",

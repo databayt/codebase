@@ -5868,4 +5868,111 @@ export const blocks: Registry["items"] = [
       iframeHeight: "820px",
     },
   },
+  {
+    name: "timesheet",
+    title: "Timesheet",
+    description: "A week of hours by project and day with a timer, notes, draft saves, submit and approval states. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "textarea"],
+    files: [
+      {
+        path: "blocks/timesheet/components/timesheet/timesheet.tsx",
+        type: "registry:component",
+        target: "components/timesheet/timesheet.tsx",
+      },
+      {
+        path: "blocks/timesheet/components/timesheet/timesheet-timer.tsx",
+        type: "registry:component",
+        target: "components/timesheet/timesheet-timer.tsx",
+      },
+      {
+        path: "blocks/timesheet/components/timesheet/use-timesheet.ts",
+        type: "registry:component",
+        target: "components/timesheet/use-timesheet.ts",
+      },
+      {
+        path: "blocks/timesheet/components/timesheet/time.ts",
+        type: "registry:component",
+        target: "components/timesheet/time.ts",
+      },
+      {
+        path: "blocks/timesheet/components/timesheet/types.ts",
+        type: "registry:component",
+        target: "components/timesheet/types.ts",
+      },
+      {
+        path: "blocks/timesheet/components/timesheet/dictionary.ts",
+        type: "registry:component",
+        target: "components/timesheet/dictionary.ts",
+      },
+      {
+        path: "blocks/timesheet/components/timesheet/index.ts",
+        type: "registry:component",
+        target: "components/timesheet/index.ts",
+      },
+    ],
+    categories: ["productivity"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "900px",
+    },
+  },
+  {
+    name: "tracking",
+    title: "Tracking",
+    description: "Follow a delivery or trip: steps, arrival range, stops on a line, polling and an operator mode. Arabic and English.",
+    type: "registry:block",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "input", "textarea"],
+    files: [
+      {
+        path: "blocks/tracking/components/tracking/tracking.tsx",
+        type: "registry:component",
+        target: "components/tracking/tracking.tsx",
+      },
+      {
+        path: "blocks/tracking/components/tracking/tracking-operator.tsx",
+        type: "registry:component",
+        target: "components/tracking/tracking-operator.tsx",
+      },
+      {
+        path: "blocks/tracking/components/tracking/tracking-lookup.tsx",
+        type: "registry:component",
+        target: "components/tracking/tracking-lookup.tsx",
+      },
+      {
+        path: "blocks/tracking/components/tracking/use-tracking.ts",
+        type: "registry:component",
+        target: "components/tracking/use-tracking.ts",
+      },
+      {
+        path: "blocks/tracking/components/tracking/logic.ts",
+        type: "registry:component",
+        target: "components/tracking/logic.ts",
+      },
+      {
+        path: "blocks/tracking/components/tracking/types.ts",
+        type: "registry:component",
+        target: "components/tracking/types.ts",
+      },
+      {
+        path: "blocks/tracking/components/tracking/dictionary.ts",
+        type: "registry:component",
+        target: "components/tracking/dictionary.ts",
+      },
+      {
+        path: "blocks/tracking/components/tracking/index.ts",
+        type: "registry:component",
+        target: "components/tracking/index.ts",
+      },
+    ],
+    categories: ["ordering"],
+    meta: {
+      level: "block",
+      mobile: "component",
+      iframeHeight: "900px",
+    },
+  },
 ]

@@ -1836,4 +1836,20 @@ export const Components: Record<string, any> = {
       ) || "job-board"
     return { default: mod.default || mod[exportName] }
   }),
+  "timesheet": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/timesheet/components/timesheet/timesheet")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "timesheet"
+    return { default: mod.default || mod[exportName] }
+  }),
+  "tracking": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/blocks/tracking/components/tracking/tracking")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "tracking"
+    return { default: mod.default || mod[exportName] }
+  }),
 }
