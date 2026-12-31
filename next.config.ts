@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: false,
 
+  // The first table and auth pages are gone; these installable blocks took their place.
+  redirects: async () => [
+    { source: "/:lang(en|ar)/blocks/table", destination: "/:lang/blocks/resource-table", permanent: false },
+    { source: "/:lang(en|ar)/blocks/auth", destination: "/:lang/blocks/auth-flow", permanent: false },
+  ],
+
   experimental: {
     optimizePackageImports: ["@assistant-ui/react", "@radix-ui/react-icons"],
   },

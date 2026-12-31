@@ -22,7 +22,9 @@ ENV_FILE=$(cd "$(dirname "$ENV_FILE")" && pwd)/$(basename "$ENV_FILE")
 # Not $TMPDIR: macOS purges /var/folders overnight and silently guts node_modules.
 BUILD_DIR=${CF_BUILD_DIR:-$HOME/.cache/cf-build/codebase-next}
 REF=${CF_DEPLOY_REF:-HEAD}
-MAX_GZIP_KB=${MAX_GZIP_KB:-10240}
+# Only the uncompressed size counts since 2026-09-04; gzip is no longer limited.
+# https://developers.cloudflare.com/workers/platform/limits/#worker-size
+MAX_UPLOAD_KIB=${MAX_UPLOAD_KIB:-65536}
 # Set in wrangler.jsonc "vars" — never pushed as secrets (a secret can't shadow a var).
 NOT_SECRET='^(CF_WORKERS|AUTH_URL|NEXTAUTH_URL|NEXT_TELEMETRY_DISABLED|VERCEL|TURBO_|NX_)'
 
@@ -34,6 +36,11 @@ load_env() {
     [[ -z "$v" ]] && continue
     export "$k=$v"
   done < "$ENV_FILE"
+}
+
+# "Total Upload: 61818.54 KiB / gzip: …" → 61819 (rounded up); nothing when the line is missing.
+upload_kib() {
+  awk '/Total Upload:/ { sub(/.*Total Upload: */, ""); v = $1; if ($2 == "MiB") v *= 1024; n = int(v); print (v > n ? n + 1 : n); exit }' <<< "$1"
 }
 
 build() {
@@ -75,14 +82,17 @@ PY
   pnpm exec opennextjs-cloudflare build
   [[ -f .open-next/worker.js ]] || { echo "ABORT: .open-next/worker.js missing"; exit 1; }
 
-  echo "==> bundle size vs the ${MAX_GZIP_KB} KB Workers Paid limit"
+  echo "==> bundle size vs the ${MAX_UPLOAD_KIB} KiB Workers limit (uncompressed)"
   local out; out=$(pnpm exec wrangler deploy --dry-run 2>&1 || true)
-  echo "$out" | grep -iE 'Total Upload' | sed 's/^/    /'
-  local gz; gz=$(echo "$out" | grep -oE 'gzip: [0-9.]+ [KM]iB' | head -1 | awk '{v=$2; if($3=="MiB") v=v*1024; printf "%d", v}')
-  if [[ -n "$gz" ]] && (( gz > MAX_GZIP_KB )); then
-    echo "ABORT: bundle is ${gz} KB gzip, over the ${MAX_GZIP_KB} KB limit. Not deploying."; exit 1
+  echo "$out" | grep -iE 'Total Upload' | sed 's/^/    /' || true
+  local size; size=$(upload_kib "$out")
+  if [[ -z "$size" ]]; then
+    echo "$out" | tail -20; echo "ABORT: could not read the bundle size. Not deploying."; exit 1
   fi
-  echo "    ok: ${gz:-?} KB gzip"
+  if (( size > MAX_UPLOAD_KIB )); then
+    echo "ABORT: bundle is ${size} KiB, over the ${MAX_UPLOAD_KIB} KiB limit. Not deploying."; exit 1
+  fi
+  echo "    ok: ${size} KiB, $(( MAX_UPLOAD_KIB - size )) KiB left"
 }
 
 secrets_json() {

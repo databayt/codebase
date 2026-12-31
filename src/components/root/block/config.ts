@@ -10,29 +10,6 @@ export interface BlockItem {
 }
 
 export const blocks: BlockItem[] = [
-  // Data Blocks
-  {
-    id: "table",
-    title: "Data Table",
-    description: "Advanced data table with filtering, sorting, and pagination.",
-    icon: "TableIcon",
-    href: "/blocks/table",
-    category: "data",
-    status: "active",
-  },
-
-  // Auth Blocks
-  {
-    id: "auth",
-    title: "Authentication",
-    description: "Complete auth system with login, register, forgot password, and 2FA.",
-    icon: "ShieldIcon",
-    iconFill: true,
-    href: "/blocks/auth",
-    category: "auth",
-    status: "active",
-  },
-
   // Payment Blocks
   {
     id: "invoice",
